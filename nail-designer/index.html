@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Demonstração Konnexy de vitrine digital para nail designer, com escolha de técnica, formato e agenda.">
+  <meta name="theme-color" content="#261a1e">
+  <title>Traço Fino Nail Studio | Demonstração Konnexy</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="strip">
+    <div class="wrap">
+      <span>Vitrine demonstrativa · Konnexy</span>
+      <nav class="demos" aria-label="Exemplos de vitrine">
+        <a href="../index.html">Autopeças</a>
+        <a href="../estetica-automotiva/index.html">Estética</a>
+        <a href="../petshop/index.html">Petshop</a>
+        <a href="./index.html" aria-current="page">Nail Designer</a>
+        <a href="../moveis-planejados/index.html">Planejados</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="wrap header">
+    <a class="brand" href="#inicio" aria-label="Traço Fino Nail Studio, início">
+      <img src="./assets/mark.svg" alt="" width="40" height="40">
+      <span>TRAÇO FINO<small>NAIL DESIGNER</small></span>
+    </a>
+    <nav aria-label="Navegação">
+      <a href="#tecnicas">Técnicas</a>
+      <a href="#consulta">Horários <span class="arrow" aria-hidden="true"></span></a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Estúdio autoral · Biossegurança e hora marcada</p>
+        <h1 id="hero-title">Acabamento leve.<br><em>Feito sob medida.</em></h1>
+        <p>Estrutura fina, materiais esterilizados em autoclave e técnica escolhida conforme a sua rotina. Envie como estão suas unhas para alinharmos tempo e agenda.</p>
+        <a class="button" href="#consulta">Consultar técnica e agenda <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <figure class="plate">
+        <div class="plate-head">
+          <span>ESTUDO DE FORMATO</span>
+          <span>01 / 01</span>
+        </div>
+        <img src="./assets/nails.svg" alt="Estudo técnico comparativo de formatos de unhas e curvatura lateral" width="600" height="440" fetchpriority="high">
+        <figcaption>
+          <span>ARQUITETURA NATURAL</span>
+          <span>FIG. 01</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="process">
+      <ol class="wrap">
+        <li><b>01</b> Escolha a técnica</li>
+        <li><b>02</b> Conte como estão as unhas</li>
+        <li><b>03</b> Reserve seu horário</li>
+      </ol>
+    </div>
+
+    <section id="tecnicas" class="wrap parts" aria-labelledby="parts-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span> Procedimentos</p>
+          <h2 id="parts-title">Qual acabamento você busca?</h2>
+        </div>
+        <p>Selecione uma técnica para preencher sua consulta. Duração da sessão, valores e horários são confirmados pelo estúdio.</p>
+      </div>
+      <div class="catalog">
+        <a href="#consulta" data-category="Alongamento em fibra">
+          <span>01 / EXTENSÃO</span>
+          <h3>Alongamento em fibra</h3>
+          <p>Construção leve, resistente e com curvatura natural.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+        <a href="#consulta" data-category="Banho de gel e blindagem">
+          <span>02 / PROTEÇÃO</span>
+          <h3>Banho de gel e blindagem</h3>
+          <p>Reforço estrutural sobre o comprimento da unha natural.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+        <a href="#consulta" data-category="Esmaltação em gel">
+          <span>03 / COR &amp; BRILHO</span>
+          <h3>Esmaltação em gel</h3>
+          <p>Secagem imediata, brilho espelhado e alta durabilidade.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+        <a href="#consulta" data-category="Manutenção e remoção">
+          <span>04 / CUIDADO CONTÍNUO</span>
+          <h3>Manutenção e remoção</h3>
+          <p>Nivelamento de crescimento ou retirada técnica segura.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+      </div>
+    </section>
+
+    <section id="consulta" class="quote" aria-labelledby="quote-title">
+      <div class="wrap quote-grid">
+        <div>
+          <p class="eyebrow"><span></span> Agenda personalizada</p>
+          <h2 id="quote-title">Consulte seu horário</h2>
+          <p>Informar se você já está com alongamento ou se prefere formato natural ajuda a calcular o tempo exato da sessão.</p>
+          <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
+        </div>
+        <form id="quote-form" aria-describedby="form-note">
+          <div class="row">
+            <label for="current">Como estão suas unhas hoje?
+              <input id="current" name="current" placeholder="Ex.: naturais curtas / alongamento de outro local" maxlength="80" required>
+            </label>
+            <label for="shape">Formato
+              <select id="shape" name="shape">
+                <option value="Ainda não decidi">Ainda não decidi</option>
+                <option>Amendoada</option>
+                <option>Quadrada soft</option>
+                <option>Oval</option>
+                <option>Curta natural</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label for="schedule">Dia ou período preferido <small>(opcional)</small>
+              <input id="schedule" name="schedule" placeholder="Ex.: Sexta à tarde ou sábado" maxlength="60">
+            </label>
+            <label for="category">Procedimento
+              <select id="category" name="category">
+                <option value="">Selecione (opcional)</option>
+                <option>Alongamento em fibra</option>
+                <option>Banho de gel e blindagem</option>
+                <option>Esmaltação em gel</option>
+                <option>Manutenção e remoção</option>
+                <option>Outro</option>
+              </select>
+            </label>
+          </div>
+          <label for="details">Acabamento desejado ou dúvidas
+            <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: quero acabamento nude translúcido natural e saber o tempo de sessão" required></textarea>
+          </label>
+          <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
+          <p id="form-status" role="status"></p>
+          <div id="result" hidden>
+            <label for="message">Mensagem da consulta
+              <textarea id="message" rows="8" readonly></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="secondary" id="copy">Copiar mensagem</button>
+              <a class="button" id="whatsapp" hidden rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <noscript>Ative o JavaScript para preparar sua consulta.</noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <strong>TRAÇO FINO <span>NAIL DESIGNER</span></strong>
+    <p>Marca fictícia. Demonstração de vitrine da Konnexy.</p>
+    <a href="#inicio">Voltar ao topo</a>
+  </footer>
+</body>
+</html>

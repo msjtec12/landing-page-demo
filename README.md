@@ -1,0 +1,35 @@
+# Vitrines demonstrativas · Konnexy
+
+Coleção de vitrines responsivas em português seguindo a mesma estrutura editorial (prancha técnica em SVG, superfície de papel, consulta objetiva e mensagem pronta para WhatsApp em modo demonstração). Todas as marcas e operações são fictícias. Não há catálogo com estoque, pagamento, banco de dados ou backend.
+
+## Páginas disponíveis
+
+- **Autopeças (`./index.html`):** Rédea Autopeças — consulta de peças por veículo, ano e motor.
+- **Estética Automotiva (`./estetica-automotiva/index.html`):** Vértice Estética Automotiva — avaliação por veículo, porte e estado da pintura/cabine.
+- **Banho e Tosa / Petshop (`./petshop/index.html`):** Manso Banho & Tosa — agendamento por porte, pelagem e manejo individual.
+- **Nail Designer (`./nail-designer/index.html`):** Traço Fino Nail Studio — escolha de técnica, formato e disponibilidade de horário.
+- **Móveis Planejados (`./moveis-planejados/index.html`):** Esquadro Marcenaria & Planejados — briefing de projeto por ambiente, imóvel e medidas.
+
+## Rodar localmente
+
+Com Python:
+
+```sh
+python3 -m http.server 8000
+```
+
+Ou com Node.js:
+
+```sh
+node -e "const http=require('http'),fs=require('fs'),path=require('path'),m={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'};http.createServer((q,s)=>{let u=q.url.split('?')[0];let p=path.join('.',u.endsWith('/')?u+'index.html':u);if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');fs.readFile(p,(e,d)=>{if(e){s.writeHead(404);s.end()}else{s.writeHead(200,{'Content-Type':m[path.extname(p)]||'application/octet-stream'});s.end(d)}})}).listen(8000,'127.0.0.1')"
+```
+
+Acesse `http://127.0.0.1:8000`. O projeto funciona em hospedagem estática e não precisa de dependências para rodar.
+
+## Adaptar para uma loja
+
+Em qualquer uma das vitrines, troque nome, texto e ilustração por materiais autorizados. Configure `BALCAO_WHATSAPP` em `site.js` com o número comercial confirmado, incluindo código do país e DDD, apenas dígitos. O site passa a mostrar o botão do WhatsApp depois da revisão. Remova `noindex` de `index.html` só quando a operação real e a indexação forem aprovadas.
+
+## Direção de arte
+
+Pranchas técnicas originais em SVG, fundo de papel, tipografia sem fontes externas e uma ação principal. A abordagem segue critérios de hierarquia editorial, materiais específicos, foco claro e acessibilidade.

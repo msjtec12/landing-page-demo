@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0v22" fill="none" stroke="#637b6c" stroke-width=".7"/>
+    </pattern>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4dcc8"/>
+      <stop offset=".6" stop-color="#b7aa8e"/>
+      <stop offset="1" stop-color="#ded6c2"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffab70"/>
+      <stop offset="1" stop-color="#d96b27"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="440" fill="#24332a"/>
+  <rect x="19" y="19" width="562" height="402" fill="url(#grid)" opacity=".36"/>
+  <path stroke="#758f7f" stroke-dasharray="6 5" d="M300 30v380M32 232h536"/>
+  <path stroke="#91ab9a" fill="none" d="M32 80V46h40M525 46h40v34M32 359v34h40m453 0h40v-34"/>
+
+  <!-- Base da mesa de cuidado -->
+  <path d="M96 346h408" stroke="#91ab9a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 346v18m360-18v18" stroke="#637b6c" stroke-width="3"/>
+
+  <!-- Sombra e contorno geométrico de cão em perfil -->
+  <path d="M174 344v-78c-22-4-36-20-34-44 2-18 14-30 28-34l44-22 24-44c8-14 22-22 38-20 14 2 24 12 28 24l12 22 44 10c14 4 22 14 22 26 0 12-10 22-22 24l-26 6-14 34v96h-26v-70h-74v70h-26v-64c-8 2-16 0-18-6v70z" fill="#17211b" transform="translate(8 6)"/>
+  <path d="M174 344v-78c-22-4-36-20-34-44 2-18 14-30 28-34l44-22 24-44c8-14 22-22 38-20 14 2 24 12 28 24l12 22 44 10c14 4 22 14 22 26 0 12-10 22-22 24l-26 6-14 34v96h-26v-70h-74v70h-26v-64c-8 2-16 0-18-6v70z" fill="url(#coat)" stroke="#f3ede0" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Orelha, focinho e linhas de subpelo -->
+  <path d="M276 112c-16 6-26 24-22 46 4 14 14 20 24 16 10-4 14-20 10-38-2-12-6-20-12-24z" fill="#8f8166" stroke="#f3ede0" stroke-width="2"/>
+  <circle cx="316" cy="144" r="4" fill="#1d2922"/>
+  <path d="M370 162c6 2 10 8 8 14-4 6-12 6-18 2" fill="#1d2922"/>
+  <path d="M190 214c34-10 72-8 104 6m-96 22c30-6 62-4 90 6" fill="none" stroke="#6f634b" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+  <!-- Coleira em destaque -->
+  <path d="M286 184l44 24-8 14-44-24z" fill="url(#collar)" stroke="#1d2922" stroke-width="2"/>
+  <circle cx="328" cy="222" r="6" fill="#ffab70" stroke="#1d2922" stroke-width="2"/>
+
+  <!-- Chamadas técnicas -->
+  <path fill="none" stroke="#f3ede0" d="M232 214l-74-86H84M342 326l74-36h48"/>
+  <circle cx="232" cy="214" r="4" fill="#f28f4b"/>
+  <circle cx="342" cy="326" r="4" fill="#f28f4b"/>
+  <g fill="#f8f4eb" font-family="monospace" font-size="12.5">
+    <text x="64" y="114">PELAGEM &amp;</text>
+    <text x="64" y="130">SUBPELO</text>
+    <text x="468" y="286">HIGIENE</text>
+    <text x="468" y="302">&amp; PATAS</text>
+  </g>
+</svg>

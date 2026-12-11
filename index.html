@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Demonstração Konnexy de uma vitrine digital para autopeças, com consulta por veículo e retirada.">
+  <meta name="theme-color" content="#202923">
+  <title>Rédea Autopeças | Demonstração Konnexy</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="strip">
+    <div class="wrap">
+      <span>Vitrine demonstrativa · Konnexy</span>
+      <nav class="demos" aria-label="Exemplos de vitrine">
+        <a href="./index.html" aria-current="page">Autopeças</a>
+        <a href="./estetica-automotiva/index.html">Estética</a>
+        <a href="./petshop/index.html">Petshop</a>
+        <a href="./nail-designer/index.html">Nail Designer</a>
+        <a href="./moveis-planejados/index.html">Planejados</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="wrap header">
+    <a class="brand" href="#inicio" aria-label="Rédea Autopeças, início">
+      <img src="./assets/mark.svg" alt="" width="40" height="40">
+      <span>RÉDEA<small>AUTOPEÇAS</small></span>
+    </a>
+    <nav aria-label="Navegação">
+      <a href="#pecas">Peças</a>
+      <a href="#consulta">Consulta <span class="arrow" aria-hidden="true"></span></a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Balcão de peças · Linha leve · São Paulo / SP</p>
+        <h1 id="hero-title">A peça certa.<br><em>Sem adivinhação.</em></h1>
+        <p>Informe o modelo, o ano e o motor. A equipe confere a compatibilidade, o estoque e a possibilidade de retirada antes de você sair de casa.</p>
+        <a class="button" href="#consulta">Consultar peça e retirada <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <figure class="plate">
+        <div class="plate-head">
+          <span>PRANCHA TÉCNICA</span>
+          <span>01 / 01</span>
+        </div>
+        <img src="./assets/brake.svg" alt="Ilustração técnica de um disco e uma pinça de freio" width="600" height="440" fetchpriority="high">
+        <figcaption>
+          <span>CONJUNTO DE FREIO</span>
+          <span>FIG. 01</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="process">
+      <ol class="wrap">
+        <li><b>01</b> Informe o veículo</li>
+        <li><b>02</b> Confirme a aplicação</li>
+        <li><b>03</b> Combine a retirada</li>
+      </ol>
+    </div>
+
+    <section id="pecas" class="wrap parts" aria-labelledby="parts-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span> Linhas de peças</p>
+          <h2 id="parts-title">O que você procura?</h2>
+        </div>
+        <p>Escolha uma linha para adiantar sua consulta. Produtos, valores e disponibilidade são confirmados pelo balcão.</p>
+      </div>
+      <div class="catalog">
+        <a href="#consulta" data-category="Freios">
+          <span>01 / SEGURANÇA</span>
+          <h3>Freios</h3>
+          <p>Pastilhas, discos e componentes.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+        <a href="#consulta" data-category="Filtros e revisão">
+          <span>02 / MANUTENÇÃO</span>
+          <h3>Filtros e revisão</h3>
+          <p>Filtros de ar, óleo e cabine.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+        <a href="#consulta" data-category="Suspensão">
+          <span>03 / RODAGEM</span>
+          <h3>Suspensão</h3>
+          <p>Amortecedores, buchas e bieletas.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+        <a href="#consulta" data-category="Ignição e elétrica">
+          <span>04 / PARTIDA</span>
+          <h3>Ignição e elétrica</h3>
+          <p>Velas, bobinas e baterias.</p>
+          <b class="arrow" aria-hidden="true"></b>
+        </a>
+      </div>
+    </section>
+
+    <section id="consulta" class="quote" aria-labelledby="quote-title">
+      <div class="wrap quote-grid">
+        <div>
+          <p class="eyebrow"><span></span> Do celular para o balcão</p>
+          <h2 id="quote-title">Consulte sua peça</h2>
+          <p>Quanto mais detalhes, mais fácil conferir o encaixe. Se já souber o código da peça, inclua na descrição.</p>
+          <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
+        </div>
+        <form id="quote-form" aria-describedby="form-note">
+          <div class="row">
+            <label for="vehicle">Marca e modelo
+              <input id="vehicle" name="vehicle" placeholder="Ex.: Fiat Uno" maxlength="70" required>
+            </label>
+            <label for="year">Ano
+              <input id="year" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Ex.: 2018" required>
+            </label>
+          </div>
+          <div class="row">
+            <label for="engine">Motor <small>(se souber)</small>
+              <input id="engine" name="engine" placeholder="Ex.: 1.0 Fire" maxlength="50">
+            </label>
+            <label for="category">Linha da peça
+              <select id="category" name="category">
+                <option value="">Selecione (opcional)</option>
+                <option>Freios</option>
+                <option>Filtros e revisão</option>
+                <option>Suspensão</option>
+                <option>Ignição e elétrica</option>
+                <option>Outra</option>
+              </select>
+            </label>
+          </div>
+          <label for="part">Peça ou código
+            <textarea id="part" name="part" rows="3" maxlength="250" placeholder="Ex.: pastilhas de freio dianteiras" required></textarea>
+          </label>
+          <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
+          <p id="form-status" role="status"></p>
+          <div id="result" hidden>
+            <label for="message">Mensagem da consulta
+              <textarea id="message" rows="8" readonly></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="secondary" id="copy">Copiar mensagem</button>
+              <a class="button" id="whatsapp" hidden rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <noscript>Ative o JavaScript para preparar sua consulta.</noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <strong>RÉDEA <span>AUTOPEÇAS</span></strong>
+    <p>Marca fictícia. Demonstração de vitrine da Konnexy.</p>
+    <a href="#inicio">Voltar ao topo</a>
+  </footer>
+</body>
+</html>
