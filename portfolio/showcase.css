@@ -160,3 +160,7 @@
  .motion-story .hero-photo-viewport{aspect-ratio:3/2}
  .motion-story .sector-guide{margin-top:0}
 }
+
+@media (prefers-reduced-motion:no-preference){
+ .motion-story [data-segment="pet"] .hero-photo-viewport img{object-position:50% 27%}
+}
