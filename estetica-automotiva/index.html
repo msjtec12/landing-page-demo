@@ -16,8 +16,9 @@
   <script src="../portfolio/work-process.js" defer></script>
   <link rel="stylesheet" href="../portfolio/motion-engine.css">
   <script src="../portfolio/motion-engine.js" defer></script>
+  <link rel="stylesheet" href="../portfolio/editorial.css">
 </head>
-<body class="showcase" data-segment="detail">
+<body class="showcase editorial-demo" data-segment="detail">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <div class="strip showcase-bar">
     <div class="wrap showcase-bar-inner">
@@ -42,57 +43,32 @@
 
   <main id="conteudo">
     <div class="hero-reel motion-hero" id="inicio" data-motion-scene="detail-intro">
-      <section class="hero wrap" aria-labelledby="hero-title" data-motion-stage>
+      <section class="hero" aria-labelledby="hero-title" data-motion-stage>
         <div class="hero-copy" data-motion-part="copy">
-          <p class="eyebrow"><span></span> Estúdio de detalhamento · Hora marcada</p>
+          <p class="eyebrow"><span></span> 02 / CUIDADO AUTOMOTIVO</p>
           <h1 id="hero-title">O tratamento certo<br><em>para o seu carro.</em></h1>
           <p>Comece pelo que quer resolver: recuperar o brilho, proteger a pintura ou cuidar do interior. A avaliação define o serviço.</p>
           <a class="button" href="#consulta">Preparar avaliação <span class="arrow" aria-hidden="true"></span></a>
-          <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
+          <a class="process-jump" href="#guia">Escolher tratamento <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="motion-gallery" data-motion-part="frame">
-          <span class="motion-depth" data-motion-part="depth" aria-hidden="true"></span>
+        <div class="motion-gallery">
           <figure class="plate hero-photo">
             <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/detail.webp"
               srcset="../portfolio/covers/detail-640.webp 640w, ../portfolio/covers/detail-960.webp 960w, ../portfolio/covers/detail.webp 1536w"
-              sizes="(max-width: 650px) calc(100vw - 32px), (min-width: 1210px) 530px, 44vw"
+              sizes="100vw"
               alt="Capô de carro grafite polido sob luzes de inspeção" width="1536" height="1024" fetchpriority="high" decoding="async">
             <span class="motion-reveal" data-motion-part="reveal" data-motion-pending aria-hidden="true">
               <img data-motion-src="../portfolio/covers/detail-reveal.webp" alt="" width="960" height="540" decoding="async">
             </span>
           </figure>
-          <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
         </div>
+        <p class="editorial-hint" aria-hidden="true">Role para revelar o polimento <span>↓</span></p>
+        <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
       </section>
     </div>
 
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="detail" data-cinema>
-      <div class="cinema-scene">
-        <figure class="hero-film cinema-film">
-          <video class="work-video" src="../portfolio/process-media/detail.mp4" poster="../portfolio/process-media/detail.webp" width="1280" height="720" preload="metadata" playsinline muted controls aria-label="Lavagem, polimento e proteção"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
-          <figcaption>
-            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
-            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
-            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
-          </figcaption>
-          <div class="work-progress" aria-hidden="true"></div>
-        </figure>
-        <header class="wrap work-heading">
-          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-          <h2 id="work-title">Do diagnóstico ao acabamento</h2>
-        </header>
-        <div class="wrap">
-          <ol class="work-steps" id="etapas-processo">
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Inspecionar a pintura</h3><p>A iluminação de inspeção ajuda a ver as marcas da superfície.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Tratar a superfície</h3><p>O tratamento é escolhido conforme o estado da pintura e o resultado desejado.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir o reflexo</h3><p>A peça é revisada sob luz para avaliar o acabamento.</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
     <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
-      <div class="guide-head"><p class="studio-kicker">POR RESULTADO</p><h2 id="guia-title">Qual resultado você procura?</h2><p>Se não souber o nome do tratamento, descreva o que percebe no carro.</p></div>
+      <div class="guide-head"><p class="studio-kicker">POR RESULTADO</p><h2 id="guia-title">Comece pelo resultado</h2><p>Marcas de lavagem, perda de brilho ou sujeira no interior? Escolha pelo que você percebe no carro.</p></div>
       <ul class="guide-list"><li><a href="#consulta" data-category="Polimento técnico"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Recuperar o brilho</strong><span>Marcas de lavagem e perda de brilho.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Vitrificação"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Proteger a pintura</strong><span>Acabamento mais fácil de manter.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Higienização interna"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Renovar o interior</strong><span>Manchas, odores ou sujeira acumulada.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
     </section>
     <div class="process">
@@ -139,11 +115,36 @@
       </div>
     </section>
 
+    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="detail" data-cinema data-cinema-flow>
+      <div class="cinema-scene">
+        <figure class="hero-film cinema-film">
+          <video class="work-video" src="../portfolio/process-media/detail.mp4" poster="../portfolio/process-media/detail.webp" width="1280" height="720" preload="none" playsinline muted controls aria-label="Lavagem, polimento e proteção"></video>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
+          <figcaption>
+            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
+            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
+            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
+          </figcaption>
+          <div class="work-progress" aria-hidden="true"></div>
+        </figure>
+        <header class="wrap work-heading">
+          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
+          <h2 id="work-title">Do diagnóstico ao acabamento</h2>
+        </header>
+        <div class="wrap">
+          <ol class="work-steps" id="etapas-processo">
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Inspecionar a pintura</h3><p>A iluminação de inspeção ajuda a ver as marcas da superfície.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Tratar a superfície</h3><p>O tratamento é escolhido conforme o estado da pintura e o resultado desejado.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir o reflexo</h3><p>A peça é revisada sob luz para avaliar o acabamento.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
     <section id="consulta" class="quote" aria-labelledby="quote-title">
       <div class="wrap quote-grid">
         <div>
           <p class="eyebrow"><span></span> Avaliação sem fila</p>
-          <h2 id="quote-title">Consulta de avaliação</h2>
+          <h2 id="quote-title" tabindex="-1">Consulta de avaliação</h2>
           <p>Quanto mais detalhes sobre a pintura ou o interior, mais precisa fica a indicação do protocolo e do tempo de estúdio.</p>
           <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
         </div>

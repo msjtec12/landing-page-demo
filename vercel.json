@@ -11,7 +11,8 @@
       "feat/motion-engine-piloto": false,
       "feat/motion-engine-segmentos": false,
       "feat/esquadro-moveis-planejados": false,
-      "feat/esquadro-rolagem": false
+      "feat/esquadro-rolagem": false,
+      "feat/vitrines-editoriais": false
     }
   }
 }
