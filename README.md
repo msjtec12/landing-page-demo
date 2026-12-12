@@ -4,6 +4,8 @@ Coleção de vitrines responsivas em português seguindo a mesma estrutura edito
 
 ## Páginas disponíveis
 
+- **Portfólio Konnexy (`./portfolio/index.html`):** índice com os cinco exemplos. As URLs originais das vitrines permanecem disponíveis. Os links comerciais levam à Konnexy; as consultas das demos continuam sem envio.
+
 - **Autopeças (`./index.html`):** Rédea Autopeças — consulta de peças por veículo, ano e motor.
 - **Estética Automotiva (`./estetica-automotiva/index.html`):** Vértice Estética Automotiva — avaliação por veículo, porte e estado da pintura/cabine.
 - **Banho e Tosa / Petshop (`./petshop/index.html`):** Manso Banho & Tosa — agendamento por porte, pelagem e manejo individual.
