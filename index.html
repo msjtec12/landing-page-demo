@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./portfolio/showcase.css">
   <script src="./site.js" defer></script>
+  <script src="./portfolio/demo-example.js" defer></script>
 </head>
 <body class="showcase" data-segment="auto">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -39,9 +40,9 @@
     <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Balcão de peças · Linha leve · São Paulo / SP</p>
-        <h1 id="hero-title">A peça certa.<br><em>Sem adivinhação.</em></h1>
-        <p>Informe o modelo, o ano e o motor. A equipe confere a compatibilidade, o estoque e a possibilidade de retirada antes de você sair de casa.</p>
-        <a class="button" href="#consulta">Consultar peça e retirada <span class="arrow" aria-hidden="true"></span></a>
+        <h1 id="hero-title">Encontre a peça certa<br><em>para o seu carro.</em></h1>
+        <p>Comece pelo veículo e pela peça. O balcão confirma aplicação, disponibilidade e retirada.</p>
+        <a class="button" href="#consulta">Consultar disponibilidade <span class="arrow" aria-hidden="true"></span></a>
       </div>
       <figure class="plate">
         <div class="plate-head">
@@ -56,6 +57,10 @@
       </figure>
     </section>
 
+    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
+      <div class="guide-head"><p class="studio-kicker">GUIA DE COMPRA</p><h2 id="guia-title">O que agiliza a conferência</h2><p>Leve o modelo, o ano e, se souber, a motorização ou referência. O balcão confirma a aplicação técnica antes da retirada.</p></div>
+      <ul class="guide-list"><li><a href="#consulta" data-category="Freios"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Freios</strong><span>Discos, pastilhas e componentes.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Filtros e revisão"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Filtros</strong><span>Óleo, ar e cabine.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Suspensão"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Suspensão</strong><span>Amortecedores, buchas e bieletas.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
+    </section>
     <div class="process">
       <ol class="wrap">
         <li><b>01</b> Informe o veículo</li>
@@ -104,7 +109,7 @@
       <div class="wrap quote-grid">
         <div>
           <p class="eyebrow"><span></span> Do celular para o balcão</p>
-          <h2 id="quote-title">Consulte sua peça</h2>
+          <h2 id="quote-title">Consulta de balcão</h2>
           <p>Quanto mais detalhes, mais fácil conferir o encaixe. Se já souber o código da peça, inclua na descrição.</p>
           <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
         </div>
@@ -136,6 +141,7 @@
             <textarea id="part" name="part" rows="3" maxlength="250" placeholder="Ex.: pastilhas de freio dianteiras" required></textarea>
           </label>
           <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="secondary demo-example" data-example="{&quot;vehicle&quot;: &quot;Fiat Uno&quot;, &quot;year&quot;: &quot;2018&quot;, &quot;engine&quot;: &quot;1.0 Fire&quot;, &quot;category&quot;: &quot;Freios&quot;, &quot;part&quot;: &quot;Pastilhas dianteiras&quot;}" hidden>Testar com dados fictícios</button>
           <p id="form-status" role="status"></p>
           <div id="result" hidden>
             <label for="message">Mensagem da consulta

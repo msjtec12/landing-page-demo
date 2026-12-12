@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="../portfolio/showcase.css">
   <script src="./site.js" defer></script>
+  <script src="../portfolio/demo-example.js" defer></script>
 </head>
 <body class="showcase" data-segment="wood">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -39,9 +40,9 @@
     <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Marcenaria sob medida · Projeto e execução</p>
-        <h1 id="hero-title">Cada centímetro.<br><em>Pensado para durar.</em></h1>
-        <p>Compartilhe o ambiente, as medidas aproximadas ou a planta do imóvel. Analisamos o escopo para estimar investimento e agendar a medição técnica.</p>
-        <a class="button" href="#consulta">Iniciar briefing do projeto <span class="arrow" aria-hidden="true"></span></a>
+        <h1 id="hero-title">Mais espaço para<br><em>viver do seu jeito.</em></h1>
+        <p>Explore ideias por ambiente. Depois conte o que precisa organizar, guardar ou aproveitar melhor. Medidas aproximadas já ajudam, mas não são obrigatórias.</p>
+        <a class="button" href="#guia">Explorar ideias por ambiente <span class="arrow" aria-hidden="true"></span></a>
       </div>
       <figure class="plate">
         <div class="plate-head">
@@ -56,6 +57,10 @@
       </figure>
     </section>
 
+    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
+      <div class="guide-head"><p class="studio-kicker">PORTFÓLIO DE CONCEITOS</p><h2 id="guia-title">Ideias para cada ambiente</h2><p>Estudos ilustrativos, não fotos de obras realizadas. Escolha um ambiente para iniciar um briefing.</p></div>
+      <ul class="guide-list"><li><a href="#consulta" data-category="Cozinha e gourmet"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Cozinha compacta</strong><span>Armários altos e bancada livre para cozinhar.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Dormitórios e closets"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Closet funcional</strong><span>Gavetas e cabideiros conforme sua rotina.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Salas e home office"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Home office integrado</strong><span>Bancada e nichos em um espaço compartilhado.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
+    </section>
     <div class="process">
       <ol class="wrap">
         <li><b>01</b> Descreva o ambiente</li>
@@ -104,7 +109,7 @@
       <div class="wrap quote-grid">
         <div>
           <p class="eyebrow"><span></span> Do briefing à medição</p>
-          <h2 id="quote-title">Envie seu escopo</h2>
+          <h2 id="quote-title">Briefing de projeto</h2>
           <p>Mesmo com medidas aproximadas, conseguimos preparar uma primeira leitura de projeto e combinar a visita técnica no local.</p>
           <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
         </div>
@@ -141,6 +146,7 @@
             <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: cozinha linear com armários até o teto, acabamento amadeirado claro e ferragens com amortecimento" required></textarea>
           </label>
           <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="secondary demo-example" data-example="{&quot;property&quot;: &quot;Mooca, apartamento&quot;, &quot;dimensions&quot;: &quot;Parede de 3,40 m&quot;, &quot;category&quot;: &quot;Cozinha e gourmet&quot;, &quot;details&quot;: &quot;Armários altos e espaço de preparo na bancada.&quot;}" hidden>Testar com dados fictícios</button>
           <p id="form-status" role="status"></p>
           <div id="result" hidden>
             <label for="message">Mensagem da consulta

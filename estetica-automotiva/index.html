@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="../portfolio/showcase.css">
   <script src="./site.js" defer></script>
+  <script src="../portfolio/demo-example.js" defer></script>
 </head>
 <body class="showcase" data-segment="detail">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -39,9 +40,9 @@
     <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Estúdio de detalhamento · Hora marcada</p>
-        <h1 id="hero-title">Brilho de vitrine.<br><em>Sem improviso.</em></h1>
-        <p>Informe o modelo, o porte e o estado da pintura ou cabine. A equipe indica o tratamento adequado e confirma a agenda antes de você levar o carro.</p>
-        <a class="button" href="#consulta">Consultar serviço e agenda <span class="arrow" aria-hidden="true"></span></a>
+        <h1 id="hero-title">O tratamento certo<br><em>para o seu carro.</em></h1>
+        <p>Comece pelo que quer resolver: recuperar o brilho, proteger a pintura ou cuidar do interior. A avaliação define o serviço.</p>
+        <a class="button" href="#consulta">Preparar avaliação <span class="arrow" aria-hidden="true"></span></a>
       </div>
       <figure class="plate">
         <div class="plate-head">
@@ -56,6 +57,10 @@
       </figure>
     </section>
 
+    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
+      <div class="guide-head"><p class="studio-kicker">POR RESULTADO</p><h2 id="guia-title">Qual resultado você procura?</h2><p>Se não souber o nome do tratamento, descreva o que percebe no carro.</p></div>
+      <ul class="guide-list"><li><a href="#consulta" data-category="Polimento técnico"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Recuperar o brilho</strong><span>Marcas de lavagem e perda de brilho.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Vitrificação"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Proteger a pintura</strong><span>Acabamento mais fácil de manter.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Higienização interna"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Renovar o interior</strong><span>Manchas, odores ou sujeira acumulada.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
+    </section>
     <div class="process">
       <ol class="wrap">
         <li><b>01</b> Informe o veículo e porte</li>
@@ -104,7 +109,7 @@
       <div class="wrap quote-grid">
         <div>
           <p class="eyebrow"><span></span> Avaliação sem fila</p>
-          <h2 id="quote-title">Consulte seu atendimento</h2>
+          <h2 id="quote-title">Consulta de avaliação</h2>
           <p>Quanto mais detalhes sobre a pintura ou o interior, mais precisa fica a indicação do protocolo e do tempo de estúdio.</p>
           <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
         </div>
@@ -142,6 +147,7 @@
             <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: marcas circulares de lavagem no capô e hidratação dos bancos de couro" required></textarea>
           </label>
           <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="secondary demo-example" data-example="{&quot;vehicle&quot;: &quot;Jeep Compass&quot;, &quot;size&quot;: &quot;SUV / Caminhonete&quot;, &quot;color&quot;: &quot;Preto&quot;, &quot;category&quot;: &quot;Polimento técnico&quot;, &quot;details&quot;: &quot;Marcas de lavagem no capô.&quot;}" hidden>Testar com dados fictícios</button>
           <p id="form-status" role="status"></p>
           <div id="result" hidden>
             <label for="message">Mensagem da consulta

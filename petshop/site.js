@@ -35,9 +35,9 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const get = (name) => String(data.get(name) || '').trim();
-  const blank = ['pet', 'size', 'details'].find((key) => !get(key));
+  const blank = ['pet', 'size'].find((key) => !get(key));
   if (blank) {
-    status.textContent = 'Preencha os dados do pet, o porte e as observações de cuidado.';
+    status.textContent = 'Informe os dados do pet e o porte.';
     form.elements.namedItem(blank).focus();
     return;
   }
@@ -48,7 +48,7 @@ form.addEventListener('submit', (event) => {
     'Porte: ' + get('size'),
     ...(get('care') ? ['Temperamento / saúde: ' + get('care')] : []),
     ...(get('category') ? ['Cuidado desejado: ' + get('category')] : []),
-    'Observações e horário: ' + get('details'),
+    ...(get('details') ? ['Observações e horário: ' + get('details')] : []),
     'Podem confirmar disponibilidade de agenda, duração estimada e valor?'
   ];
 
