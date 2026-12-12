@@ -8,7 +8,8 @@
   const toggle = scene.querySelector('.work-video-toggle');
   const fallback = scene.querySelector('.work-video-error');
   const steps = [...scene.querySelectorAll('.work-step')];
-  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 660px)');
+  const flow = section.hasAttribute('data-cinema-flow');
+  const motion = matchMedia(flow ? '(prefers-reduced-motion: no-preference)' : '(prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 660px)');
   const frameDuration = 1 / 24;
   const clamp = value => Math.max(0, Math.min(1, value));
   let nearby = false;
@@ -25,7 +26,15 @@
 
   function readScroll() {
     const range = section.offsetHeight - scene.offsetHeight;
-    return range > 0 ? clamp(-section.getBoundingClientRect().top / range) : 0;
+    if (!flow) return range > 0 ? clamp(-section.getBoundingClientRect().top / range) : 0;
+    // In a compact scene, measure only the sticky portion. In normal flow, track the film as it enters.
+    const style = getComputedStyle(scene);
+    if (style.position === 'sticky' && range > 0) {
+      const inset = parseFloat(style.top) || 0;
+      return clamp((inset - section.getBoundingClientRect().top) / Math.max(1, range));
+    }
+    const top = video.parentElement.getBoundingClientRect().top;
+    return clamp((innerHeight * .80 - top) / Math.max(1, innerHeight * .68));
   }
 
   function paint(progress) {
@@ -79,7 +88,7 @@
     if (video.error) video.controls = false;
     toggle.hidden = !enabled;
     toggle.textContent = manual ? 'Voltar à rolagem' : 'Reproduzir vídeo';
-    video.preload = enabled && nearby ? 'auto' : 'metadata';
+    video.preload = enabled && nearby ? 'auto' : flow ? 'none' : 'metadata';
     if (!enabled || !manual) video.pause();
     cancelAnimationFrame(job);
     job = 0;
@@ -114,7 +123,7 @@
 
   new IntersectionObserver(([entry]) => {
     nearby = entry.isIntersecting;
-    video.preload = cinematic() && nearby ? 'auto' : 'metadata';
+    video.preload = cinematic() && nearby ? 'auto' : flow ? 'none' : 'metadata';
   }, { rootMargin: '600px' }).observe(section);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
