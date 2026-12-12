@@ -29,8 +29,8 @@ h3{font-size:clamp(1.35rem,2.4vw,2rem)}
 .btn:hover{filter:brightness(1.2)}
 .hero .btn{background:var(--shine);color:var(--stage)}
 figure{margin:0;min-width:0}
-.art-frame{overflow:hidden;border:1px solid #ffffff55;border-radius:48% 48% 3px 3px / 18% 18% 3px 3px;background:#fff1;isolation:isolate}
-.art-frame img{display:block;width:100%;height:auto;scale:1.12;translate:0 0}
+.art-frame{overflow:hidden;border:1px solid #ffffff55;border-radius:6px;background:#fff1;isolation:isolate}
+.art-frame img{display:block;width:100%;height:auto;scale:1.17;translate:0 0}
 [data-kx-motion=on] .art-frame img{translate:0 calc(-7% * var(--hero-progress,0));rotate:calc(-3deg * var(--hero-progress,0))}
 figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font: .72rem/1.4 ui-monospace,monospace;color:var(--shine);text-transform:uppercase;letter-spacing:.08em}
 section[id]{scroll-margin-top:14px}
