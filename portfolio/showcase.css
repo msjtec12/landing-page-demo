@@ -134,7 +134,7 @@
    border:0;border-radius:6px;box-shadow:none;background:#18221e;
  }
  .motion-story .hero-photo-viewport{
-   aspect-ratio:16/9;background:#18221e;
+   width:100%;aspect-ratio:16/9;background:#18221e;
  }
  .motion-story .hero-photo-viewport img{
    width:100%;height:100%;max-height:none;object-fit:cover;
@@ -152,7 +152,7 @@
  .portfolio .card-art{background:#222b25}
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:850px) and (min-height:680px){
- .motion-story .film-sequence{padding-bottom:clamp(110px,23vh,205px)}
+ .motion-story .film-sequence::after{content:"";display:block;height:clamp(110px,23vh,205px)}
  .motion-story .hero .film-sequence .hero-photo{position:sticky;top:8vh}
  .motion-story .hero-photo-viewport{height:clamp(320px,60vh,640px)}
 }
