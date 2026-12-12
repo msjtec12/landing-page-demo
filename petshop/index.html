@@ -16,8 +16,9 @@
   <script src="../portfolio/work-process.js" defer></script>
   <link rel="stylesheet" href="../portfolio/motion-engine.css">
   <script src="../portfolio/motion-engine.js" defer></script>
+  <link rel="stylesheet" href="../portfolio/editorial.css">
 </head>
-<body class="showcase" data-segment="pet">
+<body class="showcase editorial-demo" data-segment="pet">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <div class="strip showcase-bar">
     <div class="wrap showcase-bar-inner">
@@ -42,57 +43,32 @@
 
   <main id="conteudo">
     <div class="hero-reel motion-hero" id="inicio" data-motion-scene="pet-intro">
-      <section class="hero wrap" aria-labelledby="hero-title" data-motion-stage>
+      <section class="hero" aria-labelledby="hero-title" data-motion-stage>
         <div class="hero-copy" data-motion-part="copy">
-          <p class="eyebrow"><span></span> Estética animal · Atendimento individual</p>
+          <p class="eyebrow"><span></span> 03 / BANHO E TOSA</p>
           <h1 id="hero-title">Banho e tosa<br><em>no ritmo do seu pet.</em></h1>
           <p>Conte o porte e o tipo de pelagem. Se o pet é filhote, idoso ou sensível ao soprador, avise a equipe antes da visita.</p>
           <a class="button" href="#consulta">Consultar horário <span class="arrow" aria-hidden="true"></span></a>
-          <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
+          <a class="process-jump" href="#guia">Escolher cuidado <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="motion-gallery" data-motion-part="frame">
-          <span class="motion-depth" data-motion-part="depth" aria-hidden="true"></span>
+        <div class="motion-gallery">
           <figure class="plate hero-photo">
             <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/pet.webp"
               srcset="../portfolio/covers/pet-640.webp 640w, ../portfolio/covers/pet-960.webp 960w, ../portfolio/covers/pet.webp 1536w"
-              sizes="(max-width: 650px) calc(100vw - 32px), (min-width: 1210px) 530px, 44vw"
+              sizes="100vw"
               alt="Shih Tzu sentado sobre uma toalha em um estúdio de banho e tosa" width="1536" height="1024" fetchpriority="high" decoding="async">
             <span class="motion-reveal" data-motion-part="reveal" data-motion-pending aria-hidden="true">
               <img data-motion-src="../portfolio/covers/pet-reveal.webp" alt="" width="960" height="540" decoding="async">
             </span>
           </figure>
-          <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
         </div>
+        <p class="editorial-hint" aria-hidden="true">Role para acompanhar a escovação <span>↓</span></p>
+        <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
       </section>
     </div>
 
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="pet" data-cinema>
-      <div class="cinema-scene">
-        <figure class="hero-film cinema-film">
-          <video class="work-video" src="../portfolio/process-media/pet.mp4" poster="../portfolio/process-media/pet.webp" width="1280" height="720" preload="metadata" playsinline muted controls aria-label="Banho, escovação e tosa"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
-          <figcaption>
-            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
-            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
-            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
-          </figcaption>
-          <div class="work-progress" aria-hidden="true"></div>
-        </figure>
-        <header class="wrap work-heading">
-          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-          <h2 id="work-title">Do banho ao pelo escovado</h2>
-        </header>
-        <div class="wrap">
-          <ol class="work-steps" id="etapas-processo">
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Banhar</h3><p>O banho e o enxágue são feitos com cuidado, respeitando o ritmo do pet.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Escovar</h3><p>Depois da secagem, a escovação organiza a pelagem.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Finalizar</h3><p>Os últimos ajustes de tosa completam o cuidado antes da entrega ao tutor.</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
     <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
-      <div class="guide-head"><p class="studio-kicker">GUIA DE CUIDADO</p><h2 id="guia-title">O primeiro banho começa com conversa</h2><p>Escolha o cuidado. Quem atende confirma o horário e o valor conforme porte, pelagem e condição do pet.</p></div>
+      <div class="guide-head"><p class="studio-kicker">GUIA DE CUIDADO</p><h2 id="guia-title">Cuidado no ritmo de cada pet</h2><p>Porte, pelagem e sensibilidade ao soprador ajudam a preparar o atendimento antes da visita.</p></div>
       <ul class="guide-list"><li><a href="#consulta" data-category="Banho e secagem"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Banho de rotina</strong><span>Para organizar banho e secagem.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Tosa higiênica ou da raça"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Tosa e acabamento</strong><span>Da higiene ao corte da raça.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Filhotes e pets idosos"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Adaptação e cuidado</strong><span>Para filhotes, idosos ou cães sensíveis.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
     </section>
     <div class="process">
@@ -139,11 +115,36 @@
       </div>
     </section>
 
+    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="pet" data-cinema data-cinema-flow>
+      <div class="cinema-scene">
+        <figure class="hero-film cinema-film">
+          <video class="work-video" src="../portfolio/process-media/pet.mp4" poster="../portfolio/process-media/pet.webp" width="1280" height="720" preload="none" playsinline muted controls aria-label="Banho, escovação e tosa"></video>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
+          <figcaption>
+            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
+            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
+            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
+          </figcaption>
+          <div class="work-progress" aria-hidden="true"></div>
+        </figure>
+        <header class="wrap work-heading">
+          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
+          <h2 id="work-title">Do banho ao pelo escovado</h2>
+        </header>
+        <div class="wrap">
+          <ol class="work-steps" id="etapas-processo">
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Banhar</h3><p>O banho e o enxágue são feitos com cuidado, respeitando o ritmo do pet.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Escovar</h3><p>Depois da secagem, a escovação organiza a pelagem.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Finalizar</h3><p>Os últimos ajustes de tosa completam o cuidado antes da entrega ao tutor.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
     <section id="consulta" class="quote" aria-labelledby="quote-title">
       <div class="wrap quote-grid">
         <div>
           <p class="eyebrow"><span></span> Atendimento sob medida</p>
-          <h2 id="quote-title">Consulta de banho e tosa</h2>
+          <h2 id="quote-title" tabindex="-1">Consulta de banho e tosa</h2>
           <p>Saber se há nós no pelo ou sensibilidade ao soprador ajuda a reservar o tempo certo, sem pressa nem estresse.</p>
           <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
         </div>

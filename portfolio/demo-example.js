@@ -19,3 +19,10 @@
     demoForm.requestSubmit();
   });
 })();
+
+// Keep keyboard focus aligned with the selected option's destination.
+document.querySelector('.editorial-demo #conteudo')?.addEventListener('click', event => {
+  if (event.target.closest('a[data-category]')) {
+    document.querySelector('#quote-title')?.focus({ preventScroll: true });
+  }
+});
