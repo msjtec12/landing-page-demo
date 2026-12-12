@@ -17,7 +17,8 @@
       "feat/jornada-animada": false,
       "fix/movimento-ligado-por-padrao": false,
       "feat/vitrines-otica-saude": false,
-      "fix/fotos-editoriais-novas-vitrines": false
+      "fix/fotos-editoriais-novas-vitrines": false,
+      "feat/rolagem-vitrines-otica-saude": false
     }
   }
 }

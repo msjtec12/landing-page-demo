@@ -26,21 +26,31 @@ form.addEventListener('submit', event => {
 
 const motion = window.konnexyMotion;
 const hero = document.querySelector('.hero');
+const nav = [...document.querySelectorAll('header nav a')].map(link => ({
+  link, section: document.querySelector(link.hash)
+})).reverse();
 let frame = 0;
-function drawHero() {
+let currentLink;
+function drawPage() {
   frame = 0;
-  if (!motion?.matches) return;
-  const {top, height} = hero.getBoundingClientRect();
-  if (top < innerHeight && top > -height) {
-    hero.style.setProperty('--hero-progress', Math.max(0, -top / height));
+  // Read geometry before updating styles. The scene starts on the first scroll gesture.
+  const start = Math.max(0, hero.offsetTop - 160);
+  const distance = Math.min(320, Math.max(230, innerHeight * .36));
+  const progress = Math.max(0, Math.min(1, (scrollY - start) / distance));
+  const active = nav.find(({section}) => section.getBoundingClientRect().top <= 116);
+  if (motion?.matches) hero.style.setProperty('--hero-progress', progress.toFixed(4));
+  if (currentLink !== active?.link) {
+    currentLink?.removeAttribute('aria-current');
+    currentLink = active?.link;
+    currentLink?.setAttribute('aria-current', 'location');
   }
 }
-function queueHero() {
-  if (motion?.matches && !frame) frame = requestAnimationFrame(drawHero);
+function queuePage() {
+  if (!frame) frame = requestAnimationFrame(drawPage);
 }
-window.addEventListener('scroll', queueHero, {passive:true});
-window.addEventListener('resize', queueHero, {passive:true});
-window.addEventListener('pageshow', queueHero);
+window.addEventListener('scroll', queuePage, {passive:true});
+window.addEventListener('resize', queuePage, {passive:true});
+window.addEventListener('pageshow', queuePage);
 window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = 0; });
-motion?.addEventListener('change', queueHero);
-queueHero();
+motion?.addEventListener('change', queuePage);
+queuePage();
