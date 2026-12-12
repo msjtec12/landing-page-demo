@@ -115,48 +115,4 @@
 .showcase .hero-photo figcaption{padding:11px 12px;align-items:center;flex-wrap:wrap;gap:4px 11px}
 @media(max-width:540px){.portfolio .card-art{aspect-ratio:3/2}.showcase .hero-photo figcaption{font-size:10px}}
 
-/* The reel separates the photo from its frame, keeping headings and links steady. */
 .hero-photo-viewport{overflow:hidden}
-[data-scroll-depth]{position:relative;isolation:isolate}
-.film-sequence{min-width:0}
-@media (prefers-reduced-motion:no-preference){
- .motion-story .showcase .hero{
-   display:block;padding-block:clamp(30px,5vw,66px) 26px;
- }
- .motion-story .hero-copy{margin-bottom:clamp(23px,4vw,45px)}
- .motion-story .hero-copy h1{max-width:17ch;font-size:clamp(38px,6vw,80px)}
- .motion-story .hero-copy>p:not(.eyebrow){max-width:54ch}
- .motion-story .film-sequence{
-   border-radius:12px;padding:clamp(8px,2vw,22px);
-   background:radial-gradient(ellipse at 49% 42%,var(--sector-dark) 0,#202723 67%);
- }
- .motion-story .showcase .hero .plate.hero-photo{
-   border:0;border-radius:6px;box-shadow:none;background:#18221e;
- }
- .motion-story .hero-photo-viewport{
-   aspect-ratio:16/9;background:#18221e;
- }
- .motion-story .hero-photo-viewport img{
-   width:100%;height:100%;max-height:none;object-fit:cover;
- }
- [data-scroll-depth].depth-active > img{
-   transform:perspective(760px) translateY(var(--film-lift,0%)) rotateX(var(--film-tilt,0deg)) scale(var(--film-zoom,1));
-   clip-path:inset(var(--film-mask,0%) round 5px);
-   transform-origin:50% 58%;
- }
- [data-scroll-depth].depth-active::after{
-   content:"";position:absolute;inset:0;pointer-events:none;
-   opacity:var(--film-shade,0);
-   background:radial-gradient(ellipse at 52% 36%,transparent 17%,#111b16 85%);
- }
- .portfolio .card-art{background:#222b25}
-}
-@media (prefers-reduced-motion:no-preference) and (min-width:850px) and (min-height:680px){
- .motion-story .film-sequence{padding-bottom:clamp(110px,23vh,205px)}
- .motion-story .hero .film-sequence .hero-photo{position:sticky;top:8vh}
- .motion-story .hero-photo-viewport{height:clamp(320px,60vh,640px)}
-}
-@media (prefers-reduced-motion:no-preference) and (max-width:680px){
- .motion-story .hero-photo-viewport{aspect-ratio:3/2}
- .motion-story .sector-guide{margin-top:0}
-}

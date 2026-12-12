@@ -36,6 +36,6 @@ Em qualquer uma das vitrines, troque nome, texto e ilustração por materiais au
 
 Pranchas técnicas originais em SVG, fundo de papel, tipografia sem fontes externas e uma ação principal. A abordagem segue critérios de hierarquia editorial, materiais específicos, foco claro e acessibilidade.
 
-## Efeito de rolagem
+## Bastidores animados
 
-As vitrines usam uma cena fotográfica que se abre progressivamente durante a rolagem, com enquadramento, zoom e perspectiva em planos diferentes. Em telas grandes a foto permanece brevemente em cena; no celular a rolagem segue livre. No portfólio o recorte abre dentro de cada cartão. Sem JavaScript ou com movimento reduzido ativo, aparecem as capas estáticas, sem trecho fixo.
+Cada vitrine tem uma sequência SVG original em três etapas ligada à rolagem. O portfólio e as capas ficam estáticos. Em movimento reduzido ou sem JavaScript, a arte e a lista de etapas continuam disponíveis sem animação.
