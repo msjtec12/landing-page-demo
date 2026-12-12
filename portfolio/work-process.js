@@ -5,71 +5,88 @@
   if (!section || !window.matchMedia) return;
   const timeline = section.querySelector('.work-timeline');
   const steps = [...section.querySelectorAll('.work-step')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const video = section.querySelector('.work-video');
+  const toggle = section.querySelector('.work-video-toggle');
+  const fallback = section.querySelector('.work-video-error');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const tall = matchMedia('(min-height: 620px)');
   let queued = 0;
-  let nearby = false;
-  let observer;
+  let nearby = !('IntersectionObserver' in window);
+  let manual = false;
+  let progress = 0;
 
-  const clamp = (v) => Math.max(0, Math.min(1, v));
-  const phase = (p, a, b) => clamp((p - a) / (b - a));
-  const vars = ['--work-progress', '--action', '--finish', '--tool', '--bubbles', '--marks', '--tool-distance', '--brush-distance', '--part-distance', '--assembly'];
+  const isScrubbing = () => motion.matches && tall.matches && !manual && !video.error;
+
+  function seek() {
+    if (!nearby || !isScrubbing() || video.seeking || !Number.isFinite(video.duration)) return;
+    // Stop on the last decodable frame rather than requesting past the end.
+    const target = Math.min(progress * video.duration, video.duration - 1 / 24);
+    if (Math.abs(video.currentTime - target) > 1 / 24) video.currentTime = target;
+  }
 
   function update() {
     queued = 0;
-    if (!nearby || reduced.matches) return;
+    if (!nearby || !isScrubbing()) return;
+    video.preload = 'auto';
     const first = steps[0].getBoundingClientRect();
     const last = steps.at(-1).getBoundingClientRect();
     const cursor = window.innerHeight * .65;
     const start = first.top + first.height * .36;
     const end = last.top + last.height * .28;
-    const p = phase(cursor, start, end);
-    const perform = phase(p, .17, .77);
-    const finish = phase(p, .75, .97);
-    const tool = phase(p, .14, .26) * (1 - phase(p, .69, .83));
-    const bubbles = phase(p, .12, .33) * (1 - phase(p, .51, .77));
-    const index = p < .23 ? 0 : p < .75 ? 1 : 2;
-
-    const values = [p, perform, finish, tool, bubbles, 1 - perform,
-      `${perform * 165}px`, `${perform * -229}px`, `${(1 - perform) * 65}px`, `${(1 - perform) * 54}px`];
-    vars.forEach((name, i) => section.style.setProperty(name, values[i]));
+    progress = Math.max(0, Math.min(1, (cursor - start) / Math.max(1, end - start)));
+    section.style.setProperty('--work-progress', progress);
+    const index = progress < .29 ? 0 : progress < .73 ? 1 : 2;
     steps.forEach((step, i) => {
       if (i === index) step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
     });
+    seek();
   }
 
   function queue() {
-    if (!queued && nearby) queued = requestAnimationFrame(update);
+    if (!queued && nearby && isScrubbing()) queued = requestAnimationFrame(update);
   }
 
   function configure() {
-    observer?.disconnect();
-    window.removeEventListener('scroll', queue);
-    window.removeEventListener('resize', queue);
-    cancelAnimationFrame(queued);
-    queued = 0;
-    nearby = false;
-    section.classList.toggle('work-motion', !reduced.matches);
-    if (reduced.matches) {
-      vars.forEach((name) => section.style.removeProperty(name));
-      steps.forEach((step) => step.removeAttribute('aria-current'));
-      return;
-    }
-    nearby = true;
-    // Update the starting pose before the first scroll.
-    update();
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(([entry]) => {
-        nearby = entry.isIntersecting;
-        queue();
-      }, { rootMargin: '180px' });
-      observer.observe(timeline);
-    }
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
+    const active = isScrubbing();
+    video.controls = !active;
+    toggle.hidden = !motion.matches || !tall.matches || !!video.error;
+    toggle.textContent = manual ? 'Voltar à rolagem' : 'Reproduzir vídeo';
+    section.classList.toggle('work-motion', active);
+    if (active) video.pause();
+    else steps.forEach(step => step.removeAttribute('aria-current'));
+    queue();
   }
 
-  if (reduced.addEventListener) reduced.addEventListener('change', configure);
-  else if (reduced.addListener) reduced.addListener(configure);
+  toggle.addEventListener('click', () => {
+    manual = !manual;
+    configure();
+    if (manual) {
+      // Manual playback starts from the beginning, even after scrolling to the end.
+      video.currentTime = 0;
+      video.play().catch(() => {}); // Native controls remain available if playback is blocked.
+    }
+  });
+
+  video.addEventListener('loadedmetadata', queue);
+  video.addEventListener('seeked', seek);
+  video.addEventListener('error', () => {
+    fallback.hidden = false;
+    configure();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      queue();
+    }, { rootMargin: '250px' });
+    observer.observe(timeline);
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  if (motion.addEventListener) motion.addEventListener('change', configure);
+  else if (motion.addListener) motion.addListener(configure);
+  if (tall.addEventListener) tall.addEventListener('change', configure);
+  else if (tall.addListener) tall.addListener(configure);
   configure();
 })();
