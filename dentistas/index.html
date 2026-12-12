@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Vitrine fictícia de consultório odontológico com opções de avaliação e simulação de pedido de horário.">
 <title>Clareira Odontologia | Demonstração Konnexy</title>
-<link rel="stylesheet" href="../portfolio/novas/vitrines.css?v=2">
+<link rel="stylesheet" href="../portfolio/novas/vitrines.css?v=3">
 <link rel="stylesheet" href="../portfolio/journey.css">
 <script defer src="../portfolio/journey.js"></script>
 <script defer src="../portfolio/novas/vitrines.js?v=2"></script>
+<script defer src="../portfolio/work-process.js"></script>
 </head>
 <body data-theme="dental">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -18,7 +19,12 @@
 <main id="conteudo">
 <section class="hero" aria-labelledby="titulo">
   <div class="wrap hero-grid">
-    <div class="hero-copy"><p class="kicker">Konnexy / Odontologia / 07</p><h1 id="titulo">Seu sorriso, <em>com cuidado.</em></h1><p>Conheça as áreas de atendimento e saiba como costuma funcionar a primeira consulta odontológica.</p><a class="btn" href="#opcoes">Ver opções de avaliação ↓</a></div>
+    <div class="hero-copy">
+      <p class="kicker">CLAREIRA ODONTOLOGIA</p>
+      <h1 id="titulo">Cuidado que começa <em>com uma conversa.</em></h1>
+      <p>Do primeiro contato à avaliação, conheça o ambiente e descubra por onde começar o cuidado com seu sorriso.</p>
+      <div class="hero-actions"><a class="btn" href="#opcoes">Ver áreas de atendimento <span aria-hidden="true">↓</span></a><a class="hero-film-link" href="#filme"><span aria-hidden="true"></span> Ver filme</a></div>
+    </div>
     <figure><div class="art-frame"><img src="../portfolio/covers/dental.webp" srcset="../portfolio/covers/dental-600.webp 600w, ../portfolio/covers/dental.webp 1200w" sizes="(max-width: 690px) min(440px, calc(100vw - 34px)), (max-width: 1250px) 46vw, 550px" alt="Consultório odontológico com cadeira e luz de atendimento" width="1200" height="800" fetchpriority="high"><span class="scene-mark" aria-hidden="true">O ambiente de atendimento</span></div><figcaption><span>01 / Consultório</span><span>Role para explorar ↓</span></figcaption></figure>
   </div>
 </section>
@@ -28,11 +34,17 @@
 <a href="#servico" data-service="2"><span class="number">/02</span><h3>Prevenção e limpeza</h3><p>Conheça o atendimento voltado à higiene, à prevenção e ao acompanhamento da saúde bucal.</p><span class="choose">Selecionar <span aria-hidden="true">↘</span></span></a>
 <a href="#servico" data-service="3"><span class="number">/03</span><h3>Avaliação ortodôntica</h3><p>Entenda como começa a avaliação do alinhamento dos dentes e da mordida.</p><span class="choose">Selecionar <span aria-hidden="true">↘</span></span></a></div>
 </section>
-<section id="guia" class="guide sections" aria-labelledby="jornada"><div class="wrap guide-grid">
-    <div class="guide-head"><p class="kicker">02 / Como funciona</p><h2 id="jornada">Sua primeira consulta</h2><figure class="guide-image" aria-hidden="true"><div><img src="../portfolio/covers/dental-600.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></div><figcaption>Da chegada à avaliação</figcaption></figure></div>
-    <ol class="guide-list"><li><h3>Escolha uma área</h3><p>Na dúvida, comece pela avaliação odontológica geral.</p></li>
-<li><h3>Consulte os horários</h3><p>Informe o período que funciona melhor para você.</p></li>
-<li><h3>Converse com o profissional</h3><p>As opções de cuidado são discutidas após a avaliação individual.</p></li></ol>
+<section id="guia" class="guide" aria-labelledby="jornada" data-cinema data-cinema-flow><div class="wrap guide-grid cinema-scene sections">
+    <div class="guide-copy"><div class="guide-head"><p class="kicker">02 / Como funciona</p><h2 id="jornada">Sua primeira consulta</h2></div>
+    <ol class="guide-list" id="etapas-processo"><li class="work-step"><h3>Escolha uma área</h3><p>Na dúvida, comece pela avaliação odontológica geral.</p></li>
+<li class="work-step"><h3>Consulte os horários</h3><p>Informe o período que funciona melhor para você.</p></li>
+<li class="work-step"><h3>Converse com o profissional</h3><p>As opções de cuidado são discutidas após a avaliação individual.</p></li></ol></div>
+    <figure class="guide-film" id="filme">
+      <video class="work-video" src="../portfolio/process-media/dental.mp4" poster="../portfolio/process-media/dental.webp" width="768" height="432" preload="none" playsinline muted controls aria-label="Ambiente do consultório e conversa com o dentista."></video>
+      <p class="work-video-error" hidden>O filme não carregou. <a href="#etapas-processo">Veja as etapas em texto.</a></p>
+      <figcaption><span>Do consultório à primeira conversa <span class="film-meta">· 8 s · sem som</span></span><span class="film-scroll" aria-hidden="true">Role para avançar ↓</span><button class="work-video-toggle" type="button" hidden>Reproduzir vídeo</button></figcaption>
+      <div class="film-progress" aria-hidden="true"></div>
+    </figure>
 </div></section>
 <section id="consulta" class="wrap sections quote-grid" aria-labelledby="teste">
   <div><p class="kicker">03 / Teste a experiência</p><h2 id="teste">Consulte um horário.</h2><p>A prévia mostra como seria o primeiro contato. Não é necessário informar nome, telefone ou dados de saúde.</p></div>
