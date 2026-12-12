@@ -7,8 +7,10 @@
   const wide = matchMedia('(min-width: 960px) and (min-height: 700px)');
   const canClip = CSS.supports('clip-path', 'inset(0 0 0 25%)');
   const unit = 1000;
-  const revealStart = .45;
-  const revealEnd = .75;
+  const anticipation = .035;
+  const revealStart = .08;
+  const revealEnd = .55;
+  const revealEase = 'cubic-bezier(.18,.75,.35,1)';
   const clamp = value => Math.max(0, Math.min(1, value));
 
   const scenes = {
@@ -16,7 +18,7 @@
     'detail-intro': { tilt: -3, scale: 1.04, mask: ['inset(0 0 0 100%)', 'inset(0 0 0 0%)'] },
     'pet-intro': { tilt: -1, scale: 1.025 },
     'nail-intro': { tilt: 2, scale: 1.04, mask: ['inset(100% 0 0 0)', 'inset(0% 0 0 0)'] },
-    'wood-intro': { tilt: -2, scale: 1.03, mask: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }
+    'wood-intro': { tilt: -2, scale: 1.03, mask: ['inset(0 0 0 100%)', 'inset(0 0% 0 0)'] }
   };
 
   function keyframesFor(profile, desktop) {
@@ -24,13 +26,13 @@
     return {
       copy: desktop ? [
         { offset: 0, transform: 'translateY(0)' },
-        { offset: .2, transform: 'translateY(0)' },
+        { offset: anticipation, transform: 'translateY(0)' },
         { offset: revealEnd, transform: 'translateY(-8px)' },
         { offset: 1, transform: 'translateY(-16px)' }
       ] : null,
       frame: desktop ? [
         { offset: 0, transform: 'perspective(1000px) rotateY(0deg)' },
-        { offset: .2, transform: 'perspective(1000px) rotateY(0deg)' },
+        { offset: anticipation, transform: 'perspective(1000px) rotateY(0deg)' },
         { offset: revealStart, transform: `perspective(1000px) rotateY(${tilt}deg)` },
         { offset: revealEnd, transform: `perspective(1000px) rotateY(${tilt / 4}deg)` },
         { offset: 1, transform: 'perspective(1000px) translateY(-18px) rotateY(0deg)' }
@@ -42,18 +44,18 @@
       ] : null,
       photo: desktop ? [
         { offset: 0, transform: 'scale(1)' },
-        { offset: .2, transform: 'scale(1)' },
+        { offset: anticipation, transform: 'scale(1)' },
         { offset: revealStart, transform: `scale(${scale})` },
         { offset: revealEnd, transform: `scale(${(scale - 1) * 2 / 3 + 1})` },
         { offset: 1, transform: 'scale(1)' }
       ] : null,
       reveal: desktop && canClip && mask ? [
         { offset: 0, opacity: 0, clipPath: mask[0] },
-        { offset: revealStart, opacity: 0, clipPath: mask[0] },
+        { offset: revealStart, opacity: 0, clipPath: mask[0], easing: revealEase },
         { offset: revealEnd, opacity: 1, clipPath: mask[1] },
         { offset: 1, opacity: 1, clipPath: mask[1] }
       ] : [
-        { offset: 0, opacity: 0 }, { offset: revealStart, opacity: 0 },
+        { offset: 0, opacity: 0 }, { offset: revealStart, opacity: 0, easing: revealEase },
         { offset: revealEnd, opacity: 1 }, { offset: 1, opacity: 1 }
       ],
       progress: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }]
@@ -88,13 +90,15 @@
       queued = 0;
       if (!active || !motion.matches) return;
       if (needsMeasure) {
-        start = wide.matches ? 0 : Math.min(innerHeight * .24, 190);
-        travel = wide.matches ? Math.max(1, root.offsetHeight - stage.offsetHeight)
-          : Math.max(140, stage.offsetHeight * .72);
+        // Count scrolling through the navigation too; otherwise the first few wheel steps
+        // only move the header and visitors can miss the change before leaving the scene.
+        start = clamp((root.getBoundingClientRect().top + window.scrollY) / 200) * 200;
+        travel = wide.matches ? Math.max(1, root.offsetHeight - stage.offsetHeight + start)
+          : Math.max(140, stage.offsetHeight * .48);
         needsMeasure = false;
       }
       const progress = clamp((start - root.getBoundingClientRect().top) / travel);
-      if (media && !media.getAttribute('src') && progress >= .2 && (!cover || cover.complete)) {
+      if (media && !media.getAttribute('src') && progress >= anticipation && (!cover || cover.complete)) {
         media.src = media.dataset.motionSrc;
       }
       if (Math.abs(progress - last) < .001 && progress > 0 && progress < 1) return;
