@@ -104,3 +104,13 @@
  [data-segment="wood"].showcase .guide-list{grid-template-columns:minmax(0,1fr)}
  [data-segment="detail"].showcase .hero{padding-block:26px}
 }
+
+/* Photographic covers fill the cards, with no decorative inner borders. */
+.portfolio .card-art{display:block;padding:0;overflow:hidden;aspect-ratio:16/10}
+.portfolio .card-art img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
+.portfolio [data-segment="pet"] .card-art img{object-position:50% 43%}
+.portfolio [data-segment="wood"] .card-art img{object-position:50% 55%}
+.showcase .hero .plate.hero-photo{padding:0;overflow:hidden;border:1px solid var(--night);border-radius:9px}
+.showcase .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1000/667;object-fit:cover}
+.showcase .hero-photo figcaption{padding:11px 12px;align-items:center;flex-wrap:wrap;gap:4px 11px}
+@media(max-width:540px){.portfolio .card-art{aspect-ratio:3/2}.showcase .hero-photo figcaption{font-size:10px}}
