@@ -38,4 +38,4 @@ Pranchas técnicas originais em SVG, fundo de papel, tipografia sem fontes exter
 
 ## Efeito de rolagem
 
-As capas usam uma inclinação em perspectiva e um deslocamento discreto conforme entram na área visível. Só a imagem se move: cartões, textos e formulários mantêm sua posição. Sem JavaScript ou com a preferência de movimento reduzido ativa, as capas ficam estáticas.
+As vitrines usam uma cena fotográfica que se abre progressivamente durante a rolagem, com enquadramento, zoom e perspectiva em planos diferentes. Em telas grandes a foto permanece brevemente em cena; no celular a rolagem segue livre. No portfólio o recorte abre dentro de cada cartão. Sem JavaScript ou com movimento reduzido ativo, aparecem as capas estáticas, sem trecho fixo.

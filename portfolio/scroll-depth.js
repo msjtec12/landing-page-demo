@@ -1,38 +1,50 @@
 'use strict';
 
 (() => {
-  const surfaces = [...document.querySelectorAll('[data-scroll-depth]')];
+  const surfaces = [...document.querySelectorAll('[data-scroll-depth]')].map((surface) => ({
+    surface,
+    scene: surface.closest('[data-film-sequence]')
+  }));
   if (!surfaces.length || !window.matchMedia) return;
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 680px)');
+  const root = document.documentElement;
   const visible = new Set();
+  const clamp = (v) => Math.min(1, Math.max(0, v));
   let observer;
   let frame = 0;
-  const properties = ['--depth-x', '--depth-y', '--depth-shift'];
+  const props = ['--film-zoom', '--film-lift', '--film-tilt', '--film-mask', '--film-shade'];
 
-  function reset(surface) {
+  function clear({ surface }) {
     surface.classList.remove('depth-active');
-    properties.forEach((property) => surface.style.removeProperty(property));
+    props.forEach((prop) => surface.style.removeProperty(prop));
   }
 
   function paint() {
     frame = 0;
-    if (reducedMotion.matches) return;
-
-    const viewport = window.innerHeight;
+    if (reduced.matches) return;
+    const height = window.innerHeight;
     const mobile = compact.matches;
-    // Read geometry before writing styles. The frame and caption never transform.
-    const samples = [...visible].map((surface) => [surface, surface.getBoundingClientRect()]);
-    for (const [surface, rect] of samples) {
-      if (!rect.height || rect.bottom <= 0 || rect.top >= viewport) continue;
-      const travel = (viewport + rect.height) / 2;
-      const progress = Math.max(-1, Math.min(1, (viewport / 2 - rect.top - rect.height / 2) / travel));
-      const shift = Math.min(mobile ? 8 : 18, rect.height * (mobile ? 0.026 : 0.038));
-      surface.style.setProperty('--depth-x', (progress * (mobile ? 4 : 8)).toFixed(2) + 'deg');
-      surface.style.setProperty('--depth-y', (progress * (mobile ? -1 : -3)).toFixed(2) + 'deg');
-      surface.style.setProperty('--depth-shift', (-progress * shift).toFixed(2) + 'px');
-      surface.classList.add('depth-active');
+    const samples = [...visible].map((entry) => [
+      entry, (entry.scene || entry.surface).getBoundingClientRect()
+    ]);
+    for (const [entry, rect] of samples) {
+      if (rect.bottom <= 0 || rect.top >= height) continue;
+      const isHero = Boolean(entry.scene);
+      // Open the frame while it approaches the middle; hold the finished image briefly.
+      const start = height * (isHero ? (mobile ? .90 : .87) : .96);
+      const distance = height * (isHero ? (mobile ? .69 : .86) : .84);
+      const progress = clamp((start - rect.top) / distance);
+      const eased = .65 * progress + .35 * (1 - (1 - progress) ** 2);
+      const remaining = 1 - eased;
+      const style = entry.surface.style;
+      style.setProperty('--film-zoom', (1 + remaining * (isHero ? .30 : .20)).toFixed(3));
+      style.setProperty('--film-lift', (remaining * (mobile ? 4 : 7)).toFixed(2) + '%');
+      style.setProperty('--film-tilt', (remaining * (mobile ? 5 : 12)).toFixed(2) + 'deg');
+      style.setProperty('--film-mask', (remaining * (isHero ? (mobile ? 9 : 13) : 9)).toFixed(2) + '%');
+      style.setProperty('--film-shade', (remaining * (isHero ? .37 : .23)).toFixed(3));
+      entry.surface.classList.add('depth-active');
     }
   }
 
@@ -48,30 +60,30 @@
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     visible.clear();
-    surfaces.forEach(reset);
-    if (reducedMotion.matches) return;
+    surfaces.forEach(clear);
+    root.classList.toggle('motion-story', !reduced.matches);
+    if (reduced.matches) return;
 
     if ('IntersectionObserver' in window) {
+      const byTarget = new Map(surfaces.map((entry) => [entry.scene || entry.surface, entry]));
       observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else {
-            visible.delete(entry.target);
-            reset(entry.target);
-          }
+        for (const observation of entries) {
+          const entry = byTarget.get(observation.target);
+          if (observation.isIntersecting) visible.add(entry);
+          else visible.delete(entry);
         }
         schedule();
       });
-      surfaces.forEach((surface) => observer.observe(surface));
+      byTarget.forEach((_, target) => observer.observe(target));
     } else {
-      surfaces.forEach((surface) => visible.add(surface));
+      surfaces.forEach((entry) => visible.add(entry));
       schedule();
     }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
   }
 
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', configure);
-  else if (reducedMotion.addListener) reducedMotion.addListener(configure);
+  if (reduced.addEventListener) reduced.addEventListener('change', configure);
+  else if (reduced.addListener) reduced.addListener(configure);
   configure();
 })();
