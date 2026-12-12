@@ -14,6 +14,8 @@
   <script src="../portfolio/demo-example.js" defer></script>
   <link rel="stylesheet" href="../portfolio/work-process.css">
   <script src="../portfolio/work-process.js" defer></script>
+  <link rel="stylesheet" href="../portfolio/motion-engine.css">
+  <script src="../portfolio/motion-engine.js" defer></script>
 </head>
 <body class="showcase" data-segment="wood">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -39,18 +41,28 @@
   </header>
 
   <main id="conteudo">
-    <div class="hero-reel" id="inicio">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy">
+    <div class="hero-reel motion-hero" id="inicio" data-motion-scene="wood-intro">
+      <section class="hero wrap" aria-labelledby="hero-title" data-motion-stage>
+        <div class="hero-copy" data-motion-part="copy">
           <p class="eyebrow"><span></span> Marcenaria sob medida · Projeto e execução</p>
           <h1 id="hero-title">Mais espaço para<br><em>viver do seu jeito.</em></h1>
           <p>Explore ideias por ambiente. Depois conte o que precisa organizar, guardar ou aproveitar melhor. Medidas aproximadas já ajudam, mas não são obrigatórias.</p>
           <a class="button" href="#guia">Explorar ideias por ambiente <span class="arrow" aria-hidden="true"></span></a>
           <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="plate hero-photo">
-          <img src="../portfolio/covers/wood.webp" alt="Cozinha compacta com armários de madeira clara e bancada iluminada" width="1536" height="1024" fetchpriority="high" decoding="async">
-        </figure>
+        <div class="motion-gallery" data-motion-part="frame">
+          <span class="motion-depth" data-motion-part="depth" aria-hidden="true"></span>
+          <figure class="plate hero-photo">
+            <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/wood.webp"
+              srcset="../portfolio/covers/wood-640.webp 640w, ../portfolio/covers/wood-960.webp 960w, ../portfolio/covers/wood.webp 1536w"
+              sizes="(max-width: 650px) calc(100vw - 32px), (min-width: 1210px) 530px, 44vw"
+              alt="Cozinha compacta com armários de madeira clara e bancada iluminada" width="1536" height="1024" fetchpriority="high" decoding="async">
+            <span class="motion-reveal" data-motion-part="reveal" data-motion-pending aria-hidden="true">
+              <img data-motion-src="../portfolio/covers/wood-reveal.webp" alt="" width="960" height="540" decoding="async">
+            </span>
+          </figure>
+          <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
+        </div>
       </section>
     </div>
 
