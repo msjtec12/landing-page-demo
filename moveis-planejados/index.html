@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="./site.css">
   <script src="./site.js" defer></script>
   <script src="../portfolio/demo-example.js" defer></script>
+  <script src="../portfolio/motion-engine.js" defer></script>
+  <script src="../portfolio/work-process.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -24,18 +26,25 @@
   </header>
 
   <main id="conteudo">
-    <section class="hero" aria-labelledby="hero-title">
+    <div class="wood-reel" data-motion-scene="wood-intro">
+    <section class="hero" aria-labelledby="hero-title" data-motion-stage>
       <figure class="hero-picture">
-        <img src="../portfolio/covers/wood.webp" srcset="../portfolio/covers/wood-640.webp 640w, ../portfolio/covers/wood-960.webp 960w, ../portfolio/covers/wood.webp 1536w" sizes="100vw" alt="Cozinha com armários de madeira clara e bancada iluminada" width="1536" height="1024" fetchpriority="high">
+        <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/wood.webp" srcset="../portfolio/covers/wood-640.webp 640w, ../portfolio/covers/wood-960.webp 960w, ../portfolio/covers/wood.webp 1536w" sizes="100vw" alt="Cozinha com armários de madeira clara e bancada iluminada" width="1536" height="1024" fetchpriority="high">
+        <span class="wood-drawing" data-motion-part="reveal" data-motion-pending aria-hidden="true">
+          <img data-motion-src="../portfolio/covers/wood-reveal.webp" alt="" width="960" height="540" decoding="async">
+        </span>
       </figure>
-      <div class="wrap hero-body">
+      <div class="wrap hero-body" data-motion-part="copy">
         <p class="kicker">MARCENARIA SOB MEDIDA</p>
         <h1 id="hero-title">Cabe melhor.<br><em>Vive melhor.</em></h1>
         <p class="hero-lede">Cozinhas, closets e espaços de trabalho desenhados em torno da sua rotina, da primeira medida à montagem.</p>
         <div class="hero-actions"><a class="button" href="#ambientes">Explorar ambientes <span aria-hidden="true">↓</span></a><a class="text-link" href="#consulta">Começar meu projeto <span class="icon-arrow" aria-hidden="true"></span></a></div>
       </div>
       <p class="hero-caption"><span>01</span> / COZINHA EM MADEIRA CLARA <span class="caption-note">· CONCEITO ILUSTRATIVO</span></p>
+      <p class="wood-scroll-hint" aria-hidden="true">ROLE PARA REVELAR O DESENHO <span>↓</span></p>
+      <div class="wood-track" aria-hidden="true"><span data-motion-part="progress"></span></div>
     </section>
+    </div>
 
     <div class="wrap project-strip" aria-label="Etapas do trabalho"><span><b>01</b> Projeto sob medida</span><span><b>02</b> Acabamentos e ferragens</span><span><b>03</b> Fabricação e montagem</span></div>
 
@@ -67,18 +76,24 @@
       <div class="more-projects"><span>Vai planejar outro espaço?</span><a href="#consulta" data-category="Banheiros e lavanderia">Banheiro e lavanderia</a><a href="#consulta" data-category="Imóvel completo">Imóvel completo</a></div>
     </section>
 
-    <section id="processo" class="process" aria-labelledby="process-title">
-      <div class="wrap process-grid">
+    <section id="processo" class="process" aria-labelledby="process-title" data-cinema data-cinema-flow>
+      <div class="wrap process-grid cinema-scene">
         <div class="process-copy"><p class="kicker">02 / COMO FUNCIONA</p><h2 id="process-title">Do primeiro traço<br>à <em>última dobradiça.</em></h2>
-          <ol class="steps">
-            <li><span>01</span><div><h3>Entender e medir</h3><p>Você conta o que quer mudar. As medidas orientam a primeira proposta.</p></div></li>
-            <li><span>02</span><div><h3>Desenhar e escolher</h3><p>Layout, acabamentos e ferragens entram no projeto antes da fabricação.</p></div></li>
-            <li><span>03</span><div><h3>Fabricar e montar</h3><p>As peças são produzidas, instaladas e ajustadas no ambiente.</p></div></li>
+          <ol class="steps" id="etapas-processo">
+            <li class="work-step"><span>01</span><div><h3>Entender e medir</h3><p>Você conta o que quer mudar. As medidas orientam a primeira proposta.</p></div></li>
+            <li class="work-step"><span>02</span><div><h3>Desenhar e escolher</h3><p>Layout, acabamentos e ferragens entram no projeto antes da fabricação.</p></div></li>
+            <li class="work-step"><span>03</span><div><h3>Fabricar e montar</h3><p>As peças são produzidas, instaladas e ajustadas no ambiente.</p></div></li>
           </ol>
         </div>
         <figure class="work-film">
-          <video src="../portfolio/process-media/wood.mp4" poster="../portfolio/process-media/wood.webp" width="960" height="540" preload="none" playsinline controls aria-label="Demonstração visual do desenho à montagem"></video>
-          <figcaption>DO DESENHO À MONTAGEM <span>VÍDEO ILUSTRATIVO</span></figcaption>
+          <video class="work-video" src="../portfolio/process-media/wood.mp4" poster="../portfolio/process-media/wood.webp" width="960" height="540" preload="none" playsinline controls aria-label="Demonstração visual do desenho à montagem"></video>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
+          <figcaption>
+            <span>VÍDEO ILUSTRATIVO</span>
+            <span class="wood-video-hint">ROLE PARA AVANÇAR <span aria-hidden="true">↓</span></span>
+            <button type="button" class="wood-video-toggle work-video-toggle" hidden>Reproduzir vídeo</button>
+          </figcaption>
+          <div class="wood-video-track" aria-hidden="true"></div>
         </figure>
       </div>
     </section>
