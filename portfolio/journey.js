@@ -1,14 +1,12 @@
 'use strict';
 
 (() => {
-  if (!window.matchMedia) return;
-  const system = matchMedia('(prefers-reduced-motion: reduce)');
   const pref = new EventTarget();
   const key = 'konnexy-demo:motion';
   let choice;
   try { choice = sessionStorage.getItem(key); } catch {}
   Object.defineProperty(pref, 'matches', {
-    get: () => choice === 'on' || (choice !== 'off' && !system.matches)
+    get: () => choice !== 'off'
   });
   window.konnexyMotion = pref;
 
@@ -34,8 +32,6 @@
     try { sessionStorage.setItem(key, choice); } catch {}
     updateMode();
   });
-  if (system.addEventListener) system.addEventListener('change', updateMode);
-  else system.addListener(updateMode);
   updateMode();
 
   const groups = [
