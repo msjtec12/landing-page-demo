@@ -124,7 +124,7 @@ form button{margin:0 .28rem .35rem 0}
 .wood-video-toggle{background:#354235;border:1px solid #9a9986;color:#fff6e6;padding:.38rem .65rem;min-height:44px;cursor:pointer;border-radius:3px}
 .wood-video-toggle:focus-visible{outline-color:var(--ochre)}
 .work-video-error{padding:.55rem 0;color:#fff6e6}
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .wood-reel[data-motion-ready] .wood-drawing{display:block;position:absolute;inset:0;opacity:0;pointer-events:none;background:#2f2d25}
   .wood-reel[data-motion-ready] .wood-drawing[data-motion-pending]{visibility:hidden}
   .wood-reel[data-motion-ready] .wood-drawing img{object-position:64% center}

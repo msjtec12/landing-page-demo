@@ -55,7 +55,7 @@
 }
 .editorial-demo .work-step[aria-current=step]{background:#fff4dd1b;border-left-color:var(--editorial-accent)}
 .editorial-demo .work-step h3{font-size:clamp(1.1rem,1.7vw,1.5rem)}
-@media(prefers-reduced-motion:no-preference) and (min-width:960px) and (min-height:700px){
+@media(min-width:960px) and (min-height:700px){
   .editorial-demo[data-segment].showcase .motion-hero[data-motion-ready] .hero{position:sticky;top:0}
   .editorial-demo .work-process.cinema-active::after{content:"";display:block;height:clamp(320px,60svh,610px)}
   .editorial-demo .cinema-active .cinema-scene{

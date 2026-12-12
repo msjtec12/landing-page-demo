@@ -13,7 +13,8 @@
       "feat/esquadro-moveis-planejados": false,
       "feat/esquadro-rolagem": false,
       "feat/vitrines-editoriais": false,
-      "fix/rolagem-primeiro-gesto": false
+      "fix/rolagem-primeiro-gesto": false,
+      "feat/jornada-animada": false
     }
   }
 }

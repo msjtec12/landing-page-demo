@@ -39,7 +39,7 @@
 @media(max-width:650px){
  [data-cinema] .cinema-film{width:calc(100% - 32px)}
 }
-@media(prefers-reduced-motion:no-preference) and (min-width:360px) and (min-height:660px){
+@media(min-width:360px) and (min-height:660px){
  [data-cinema].cinema-active{height:325svh;padding:0;scroll-margin-top:0}
  .cinema-active .cinema-scene{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(72px,13svh,124px)}
  .cinema-active .cinema-film{position:absolute;inset:0;width:100%;max-width:none;margin:0}

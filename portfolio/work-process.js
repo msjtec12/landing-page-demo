@@ -9,7 +9,8 @@
   const fallback = scene.querySelector('.work-video-error');
   const steps = [...scene.querySelectorAll('.work-step')];
   const flow = section.hasAttribute('data-cinema-flow');
-  const motion = matchMedia(flow ? '(prefers-reduced-motion: no-preference)' : '(prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 660px)');
+  const motion = window.konnexyMotion ?? matchMedia('(prefers-reduced-motion: no-preference)');
+  const size = matchMedia('(min-width: 360px) and (min-height: 660px)');
   const frameDuration = 1 / 24;
   const clamp = value => Math.max(0, Math.min(1, value));
   let nearby = false;
@@ -21,7 +22,7 @@
   let changed = true;
   let active = -1;
 
-  const cinematic = () => motion.matches && !video.error;
+  const cinematic = () => motion.matches && (flow || size.matches) && !video.error;
   const scrubbing = () => cinematic() && !manual;
 
   function readScroll() {
@@ -139,6 +140,7 @@
   window.addEventListener('resize', onScroll, { passive: true });
   if (motion.addEventListener) motion.addEventListener('change', configure);
   else if (motion.addListener) motion.addListener(configure);
+  if (!flow) size.addEventListener('change', configure);
   if (video.error) fallback.hidden = false;
   configure();
 })();

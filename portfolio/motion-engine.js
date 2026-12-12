@@ -3,7 +3,7 @@
 (() => {
   if (!window.IntersectionObserver || !Element.prototype.animate || !window.matchMedia) return;
 
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const motion = window.konnexyMotion ?? matchMedia('(prefers-reduced-motion: no-preference)');
   const wide = matchMedia('(min-width: 960px) and (min-height: 700px)');
   const canClip = CSS.supports('clip-path', 'inset(0 0 0 25%)');
   const unit = 1000;
