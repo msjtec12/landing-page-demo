@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="../portfolio/showcase.css">
   <script src="./site.js" defer></script>
+  <script src="../portfolio/demo-example.js" defer></script>
 </head>
 <body class="showcase" data-segment="pet">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -39,9 +40,9 @@
     <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Estética animal · Atendimento individual</p>
-        <h1 id="hero-title">Cuidado calmo.<br><em>Sem gaiola lotada.</em></h1>
-        <p>Conte o porte, o tipo de pelagem e o temperamento do seu pet. Preparamos o atendimento no ritmo dele, com hora certa para entrar e voltar para casa.</p>
-        <a class="button" href="#consulta">Consultar cuidado e horário <span class="arrow" aria-hidden="true"></span></a>
+        <h1 id="hero-title">Banho e tosa<br><em>no ritmo do seu pet.</em></h1>
+        <p>Conte o porte e o tipo de pelagem. Se o pet é filhote, idoso ou sensível ao soprador, avise a equipe antes da visita.</p>
+        <a class="button" href="#consulta">Consultar horário <span class="arrow" aria-hidden="true"></span></a>
       </div>
       <figure class="plate">
         <div class="plate-head">
@@ -56,6 +57,10 @@
       </figure>
     </section>
 
+    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
+      <div class="guide-head"><p class="studio-kicker">GUIA DE CUIDADO</p><h2 id="guia-title">O primeiro banho começa com conversa</h2><p>Escolha o cuidado. Quem atende confirma o horário e o valor conforme porte, pelagem e condição do pet.</p></div>
+      <ul class="guide-list"><li><a href="#consulta" data-category="Banho e secagem"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Banho de rotina</strong><span>Para organizar banho e secagem.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Tosa higiênica ou da raça"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Tosa e acabamento</strong><span>Da higiene ao corte da raça.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Filhotes e pets idosos"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Adaptação e cuidado</strong><span>Para filhotes, idosos ou cães sensíveis.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
+    </section>
     <div class="process">
       <ol class="wrap">
         <li><b>01</b> Conte sobre o pet</li>
@@ -104,7 +109,7 @@
       <div class="wrap quote-grid">
         <div>
           <p class="eyebrow"><span></span> Atendimento sob medida</p>
-          <h2 id="quote-title">Agende o cuidado</h2>
+          <h2 id="quote-title">Consulta de banho e tosa</h2>
           <p>Saber se há nós no pelo ou sensibilidade ao soprador ajuda a reservar o tempo certo, sem pressa nem estresse.</p>
           <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
         </div>
@@ -138,10 +143,11 @@
               </select>
             </label>
           </div>
-          <label for="details">Observações e preferência de horário
-            <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: alguns nós atrás das orelhas; preferência por quinta pela manhã" required></textarea>
+          <label for="details">Observações e preferência de horário <small>(opcional)</small>
+            <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: alguns nós atrás das orelhas; preferência por quinta pela manhã"></textarea>
           </label>
           <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="secondary demo-example" data-example="{&quot;pet&quot;: &quot;Shih Tzu com pelo longo&quot;, &quot;size&quot;: &quot;Mini / Pequeno&quot;, &quot;care&quot;: &quot;Sensível ao soprador&quot;, &quot;category&quot;: &quot;Banho e secagem&quot;, &quot;details&quot;: &quot;Prefiro sábado de manhã.&quot;}" hidden>Testar com dados fictícios</button>
           <p id="form-status" role="status"></p>
           <div id="result" hidden>
             <label for="message">Mensagem da consulta

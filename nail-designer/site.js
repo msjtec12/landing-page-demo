@@ -35,9 +35,9 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const get = (name) => String(data.get(name) || '').trim();
-  const blank = ['current', 'details'].find((key) => !get(key));
+  const blank = ['current'].find((key) => !get(key));
   if (blank) {
-    status.textContent = 'Informe como estão suas unhas hoje e descreva o acabamento desejado.';
+    status.textContent = 'Informe como estão suas unhas hoje.';
     form.elements.namedItem(blank).focus();
     return;
   }
@@ -49,7 +49,7 @@ form.addEventListener('submit', (event) => {
     ...(shape && shape !== 'Ainda não decidi' ? ['Formato desejado: ' + shape] : []),
     ...(get('schedule') ? ['Preferência de horário: ' + get('schedule')] : []),
     ...(get('category') ? ['Procedimento: ' + get('category')] : []),
-    'Acabamento / dúvidas: ' + get('details'),
+    ...(get('details') ? ['Acabamento / dúvidas: ' + get('details')] : []),
     'Podem informar os horários disponíveis, o tempo de sessão e o valor?'
   ];
 
