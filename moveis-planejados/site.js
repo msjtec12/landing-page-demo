@@ -26,6 +26,7 @@ document.querySelectorAll('[data-category]').forEach((link) => {
   link.addEventListener('click', () => {
     categoryField.value = link.dataset.category;
     clearResult();
+    document.querySelector('#quote-title').focus({ preventScroll: true });
   });
 });
 
@@ -45,7 +46,7 @@ form.addEventListener('submit', (event) => {
   const lines = [
     'Olá! Gostaria de iniciar um briefing para móveis planejados.',
     'Imóvel / localização: ' + get('property'),
-    'Prazo desejado: ' + get('timeline'),
+    ...(get('timeline') ? ['Prazo desejado: ' + get('timeline')] : []),
     ...(get('dimensions') ? ['Medidas / planta: ' + get('dimensions')] : []),
     ...(get('category') ? ['Ambiente: ' + get('category')] : []),
     'Escopo do projeto: ' + get('details'),
