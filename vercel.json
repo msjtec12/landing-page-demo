@@ -7,7 +7,8 @@
   "git": {
     "deploymentEnabled": {
       "feat/cinema-cinco-demos": false,
-      "feat/nitidez-das-demos": false
+      "feat/nitidez-das-demos": false,
+      "feat/motion-engine-piloto": false
     }
   }
 }
