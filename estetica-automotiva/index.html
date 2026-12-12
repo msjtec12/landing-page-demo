@@ -39,7 +39,7 @@
   </header>
 
   <main id="conteudo">
-    <div class="hero-reel" data-hero-reel id="inicio">
+    <div class="hero-reel" id="inicio">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> Estúdio de detalhamento · Hora marcada</p>
@@ -48,9 +48,17 @@
           <a class="button" href="#consulta">Preparar avaliação <span class="arrow" aria-hidden="true"></span></a>
           <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="plate hero-photo hero-film">
+        <figure class="plate hero-photo">
+          <img src="../portfolio/covers/detail.webp" alt="Capô de carro grafite polido sob luzes de inspeção" width="1000" height="667" fetchpriority="high" decoding="async">
+        </figure>
+      </section>
+    </div>
+
+    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="detail" data-cinema>
+      <div class="cinema-scene">
+        <figure class="hero-film cinema-film">
           <video class="work-video" src="../portfolio/process-media/detail.mp4" poster="../portfolio/process-media/detail.webp" width="854" height="480" preload="metadata" playsinline muted controls aria-label="Lavagem, polimento e proteção"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#processo">Veja as etapas do processo.</a></p>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
           <figcaption>
             <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
             <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
@@ -58,20 +66,17 @@
           </figcaption>
           <div class="work-progress" aria-hidden="true"></div>
         </figure>
-      </section>
-    </div>
-
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="detail">
-      <header class="wrap work-heading">
-        <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-        <h2 id="work-title">Do diagnóstico ao acabamento</h2>
-      </header>
-      <div class="wrap">
-        <ol class="work-steps">
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Inspecionar a pintura</h3><p>A iluminação de inspeção ajuda a ver as marcas da superfície.</p></li>
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Tratar a superfície</h3><p>O tratamento é escolhido conforme o estado da pintura e o resultado desejado.</p></li>
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir o reflexo</h3><p>A peça é revisada sob luz para avaliar o acabamento.</p></li>
-        </ol>
+        <header class="wrap work-heading">
+          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
+          <h2 id="work-title">Do diagnóstico ao acabamento</h2>
+        </header>
+        <div class="wrap">
+          <ol class="work-steps" id="etapas-processo">
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Inspecionar a pintura</h3><p>A iluminação de inspeção ajuda a ver as marcas da superfície.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Tratar a superfície</h3><p>O tratamento é escolhido conforme o estado da pintura e o resultado desejado.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir o reflexo</h3><p>A peça é revisada sob luz para avaliar o acabamento.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
     <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">

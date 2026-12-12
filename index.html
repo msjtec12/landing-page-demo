@@ -39,7 +39,7 @@
   </header>
 
   <main id="conteudo">
-    <div class="hero-reel" data-hero-reel id="inicio">
+    <div class="hero-reel" id="inicio">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> Balcão de peças · Linha leve · São Paulo / SP</p>
@@ -48,9 +48,17 @@
           <a class="button" href="#consulta">Consultar disponibilidade <span class="arrow" aria-hidden="true"></span></a>
           <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="plate hero-photo hero-film">
+        <figure class="plate hero-photo">
+          <img src="./portfolio/covers/auto.webp" alt="Disco dianteiro, pinça de freio e filtro sobre um balcão de oficina" width="1000" height="667" fetchpriority="high" decoding="async">
+        </figure>
+      </section>
+    </div>
+
+    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="auto" data-cinema>
+      <div class="cinema-scene">
+        <figure class="hero-film cinema-film">
           <video class="work-video" src="portfolio/process-media/auto.mp4" poster="portfolio/process-media/auto.webp" width="854" height="480" preload="metadata" playsinline muted controls aria-label="Peças e compatibilidade"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#processo">Veja as etapas do processo.</a></p>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
           <figcaption>
             <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
             <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
@@ -58,20 +66,17 @@
           </figcaption>
           <div class="work-progress" aria-hidden="true"></div>
         </figure>
-      </section>
-    </div>
-
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="auto">
-      <header class="wrap work-heading">
-        <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-        <h2 id="work-title">Da referência à peça conferida</h2>
-      </header>
-      <div class="wrap">
-        <ol class="work-steps">
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Identificar o veículo</h3><p>Modelo, ano e motorização orientam a busca da peça.</p></li>
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Cruzar a aplicação</h3><p>O balcão compara referência e medidas com o catálogo.</p></li>
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir e separar</h3><p>A peça compatível é separada; a loja confirma disponibilidade e retirada.</p></li>
-        </ol>
+        <header class="wrap work-heading">
+          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
+          <h2 id="work-title">Da referência à peça conferida</h2>
+        </header>
+        <div class="wrap">
+          <ol class="work-steps" id="etapas-processo">
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Identificar o veículo</h3><p>Modelo, ano e motorização orientam a busca da peça.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Cruzar a aplicação</h3><p>O balcão compara referência e medidas com o catálogo.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir e separar</h3><p>A peça compatível é separada; a loja confirma disponibilidade e retirada.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
     <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">

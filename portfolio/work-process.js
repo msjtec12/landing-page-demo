@@ -1,88 +1,135 @@
 'use strict';
 
 (() => {
-  const track = document.querySelector('[data-hero-reel]');
-  if (!track || !window.matchMedia) return;
-  const hero = track.querySelector('.hero');
-  const video = track.querySelector('.work-video');
-  const toggle = track.querySelector('.work-video-toggle');
-  const fallback = track.querySelector('.work-video-error');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 620px)');
-  let queued = 0;
-  let nearby = !('IntersectionObserver' in window);
+  const section = document.querySelector('[data-cinema]');
+  if (!section || !window.matchMedia || !('IntersectionObserver' in window)) return;
+  const scene = section.querySelector('.cinema-scene');
+  const video = scene.querySelector('.work-video');
+  const toggle = scene.querySelector('.work-video-toggle');
+  const fallback = scene.querySelector('.work-video-error');
+  const steps = [...scene.querySelectorAll('.work-step')];
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 660px)');
+  const frameDuration = 1 / 24;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  let nearby = false;
+  let visible = false;
   let manual = false;
-  let pin = 0;
-  let progress = 0;
+  let target = 0;
+  let displayed = 0;
+  let job = 0;
+  let changed = true;
+  let active = -1;
 
-  const hasReel = () => motion.matches && !video.error;
-  const isScrubbing = () => hasReel() && !manual;
+  const cinematic = () => motion.matches && !video.error;
+  const scrubbing = () => cinematic() && !manual;
 
-  function seek() {
-    if (!nearby || !isScrubbing() || video.seeking || !Number.isFinite(video.duration)) return;
-    const target = Math.max(0, Math.min(progress * video.duration, video.duration - 1 / 24));
-    if (Math.abs(video.currentTime - target) > 1 / 24) video.currentTime = target;
+  function readScroll() {
+    const range = section.offsetHeight - scene.offsetHeight;
+    return range > 0 ? clamp(-section.getBoundingClientRect().top / range) : 0;
   }
 
-  function update() {
-    queued = 0;
-    if (!nearby || !isScrubbing()) return;
-    const length = Math.max(1, track.clientHeight - hero.offsetHeight);
-    progress = Math.max(0, Math.min(1, (pin - track.getBoundingClientRect().top) / length));
-    track.style.setProperty('--work-progress', progress);
-    seek();
+  function paint(progress) {
+    section.style.setProperty('--work-progress', progress);
+    section.style.setProperty('--cinema-zoom', 1.08 - .08 * progress);
+    const next = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+    if (next === active) return;
+    steps.forEach((step, i) => {
+      if (i === next) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+    active = next;
   }
 
   function queue() {
-    if (!queued && nearby && isScrubbing()) queued = requestAnimationFrame(update);
+    if (!job && visible && scrubbing()) job = requestAnimationFrame(update);
   }
 
-  function measure() {
-    // Let the copy pass naturally on small screens, then hold the complete film.
-    pin = Math.min(0, window.innerHeight - hero.offsetHeight - 12);
-    track.style.setProperty('--hero-pin-top', `${pin}px`);
+  function update() {
+    job = 0;
+    if (!visible || !scrubbing()) return;
+    if (changed) {
+      target = readScroll();
+      changed = false;
+    }
+    displayed += (target - displayed) * .10;
+    const moving = Math.abs(target - displayed) > .001;
+    if (!moving) displayed = target;
+    if (video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
+      // Render titles and progress from the displayed video time, not the scroll target.
+      if (!video.seeking) {
+        paint(clamp(video.currentTime / video.duration));
+        const time = Math.max(0, Math.min(displayed * video.duration, video.duration - frameDuration));
+        if (Math.abs(video.currentTime - time) > frameDuration) video.currentTime = time;
+      }
+    }
+    if (moving) queue();
+  }
+
+  function onScroll() {
+    changed = true;
     queue();
   }
 
   function configure() {
-    const available = hasReel();
-    video.controls = !isScrubbing() && !video.error;
-    toggle.hidden = !available;
+    const enabled = cinematic();
+    if (!enabled) manual = false;
+    section.classList.toggle('cinema-active', enabled);
+    section.classList.toggle('cinema-manual', manual);
+    video.controls = !enabled || manual;
+    if (video.error) video.controls = false;
+    toggle.hidden = !enabled;
     toggle.textContent = manual ? 'Voltar à rolagem' : 'Reproduzir vídeo';
-    track.classList.toggle('hero-reel-ready', available);
-    track.classList.toggle('hero-reel-scrub', isScrubbing());
-    video.preload = available ? 'auto' : 'metadata';
-    if (!manual || !available) video.pause();
-    measure();
+    video.preload = enabled && nearby ? 'auto' : 'metadata';
+    if (!enabled || !manual) video.pause();
+    cancelAnimationFrame(job);
+    job = 0;
+    if (!enabled) {
+      steps.forEach(step => step.removeAttribute('aria-current'));
+      active = -1;
+      return;
+    }
+    paint(Number.isFinite(video.duration) && video.duration > 0 ? clamp(video.currentTime / video.duration) : 0);
+    onScroll();
   }
 
   toggle.addEventListener('click', () => {
     manual = !manual;
+    if (!manual && Number.isFinite(video.duration) && video.duration > 0) displayed = clamp(video.currentTime / video.duration);
     configure();
     if (manual) {
       video.currentTime = 0;
-      video.play().catch(() => {}); // Native controls remain available if playback is blocked.
+      video.play().catch(() => {});
     }
   });
 
   video.addEventListener('loadedmetadata', queue);
-  video.addEventListener('seeked', seek);
+  video.addEventListener('seeked', queue);
+  video.addEventListener('timeupdate', () => {
+    if (manual && Number.isFinite(video.duration) && video.duration > 0) paint(clamp(video.currentTime / video.duration));
+  });
   video.addEventListener('error', () => {
     fallback.hidden = false;
     configure();
   });
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      nearby = entry.isIntersecting;
-      if (!nearby) video.pause();
-      queue();
-    }, { rootMargin: '160px' });
-    observer.observe(hero);
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(hero);
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', measure);
+  new IntersectionObserver(([entry]) => {
+    nearby = entry.isIntersecting;
+    video.preload = cinematic() && nearby ? 'auto' : 'metadata';
+  }, { rootMargin: '600px' }).observe(section);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) {
+      cancelAnimationFrame(job);
+      job = 0;
+      video.pause();
+    }
+    onScroll();
+  }).observe(section);
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   if (motion.addEventListener) motion.addEventListener('change', configure);
   else if (motion.addListener) motion.addListener(configure);
+  if (video.error) fallback.hidden = false;
   configure();
 })();

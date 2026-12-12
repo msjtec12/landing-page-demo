@@ -39,7 +39,7 @@
   </header>
 
   <main id="conteudo">
-    <div class="hero-reel" data-hero-reel id="inicio">
+    <div class="hero-reel" id="inicio">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> Marcenaria sob medida · Projeto e execução</p>
@@ -48,9 +48,17 @@
           <a class="button" href="#guia">Explorar ideias por ambiente <span class="arrow" aria-hidden="true"></span></a>
           <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="plate hero-photo hero-film">
+        <figure class="plate hero-photo">
+          <img src="../portfolio/covers/wood.webp" alt="Cozinha compacta com armários de madeira clara e bancada iluminada" width="1000" height="667" fetchpriority="high" decoding="async">
+        </figure>
+      </section>
+    </div>
+
+    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="wood" data-cinema>
+      <div class="cinema-scene">
+        <figure class="hero-film cinema-film">
           <video class="work-video" src="../portfolio/process-media/wood.mp4" poster="../portfolio/process-media/wood.webp" width="854" height="480" preload="metadata" playsinline muted controls aria-label="Do desenho à montagem"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#processo">Veja as etapas do processo.</a></p>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
           <figcaption>
             <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
             <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
@@ -58,20 +66,17 @@
           </figcaption>
           <div class="work-progress" aria-hidden="true"></div>
         </figure>
-      </section>
-    </div>
-
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="wood">
-      <header class="wrap work-heading">
-        <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-        <h2 id="work-title">Do esboço ao móvel pronto</h2>
-      </header>
-      <div class="wrap">
-        <ol class="work-steps">
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Medir e planejar</h3><p>O ambiente começa como medidas e linhas que guiam o projeto.</p></li>
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Definir materiais</h3><p>Volumetria, portas e acabamentos dão forma ao desenho.</p></li>
-          <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Montar e ajustar</h3><p>Os módulos são instalados, as ferragens são ajustadas e o ambiente fica pronto.</p></li>
-        </ol>
+        <header class="wrap work-heading">
+          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
+          <h2 id="work-title">Do esboço ao móvel pronto</h2>
+        </header>
+        <div class="wrap">
+          <ol class="work-steps" id="etapas-processo">
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Medir e planejar</h3><p>O ambiente começa como medidas e linhas que guiam o projeto.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Definir materiais</h3><p>Volumetria, portas e acabamentos dão forma ao desenho.</p></li>
+            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Montar e ajustar</h3><p>Os módulos são instalados, as ferragens são ajustadas e o ambiente fica pronto.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
     <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
