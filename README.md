@@ -1,6 +1,6 @@
 # Vitrines demonstrativas · Konnexy
 
-Coleção de vitrines responsivas em português seguindo a mesma estrutura editorial (prancha técnica em SVG, superfície de papel, consulta objetiva e mensagem pronta para WhatsApp em modo demonstração). Todas as marcas e operações são fictícias. Não há catálogo com estoque, pagamento, banco de dados ou backend.
+Coleção de vitrines responsivas em português seguindo a mesma estrutura editorial (capas ilustrativas em WebP, superfície de papel, consulta objetiva e mensagem pronta para WhatsApp em modo demonstração). Todas as marcas e operações são fictícias. As capas em `portfolio/covers/` foram geradas para a demonstração e não retratam instalações, produtos ou trabalhos de clientes reais. Não há catálogo com estoque, pagamento, banco de dados ou backend.
 
 ## Páginas disponíveis
 
