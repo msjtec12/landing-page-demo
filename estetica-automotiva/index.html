@@ -39,35 +39,34 @@
   </header>
 
   <main id="conteudo">
-    <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Estúdio de detalhamento · Hora marcada</p>
-        <h1 id="hero-title">O tratamento certo<br><em>para o seu carro.</em></h1>
-        <p>Comece pelo que quer resolver: recuperar o brilho, proteger a pintura ou cuidar do interior. A avaliação define o serviço.</p>
-        <a class="button" href="#consulta">Preparar avaliação <span class="arrow" aria-hidden="true"></span></a>
-        <a class="process-jump" href="#processo">Ver o processo <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="plate hero-photo">
-        <div class="hero-photo-viewport"><img src="../portfolio/covers/detail.webp" alt="Capô de carro grafite polido sob luzes de inspeção" width="1000" height="667" fetchpriority="high" decoding="async"></div>
-        <figcaption>
-          <span>BRILHO E PROTEÇÃO</span>
-          <span>IMAGEM ILUSTRATIVA</span>
-        </figcaption>
-      </figure>
-    </section>
+    <div class="hero-reel" data-hero-reel id="inicio">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Estúdio de detalhamento · Hora marcada</p>
+          <h1 id="hero-title">O tratamento certo<br><em>para o seu carro.</em></h1>
+          <p>Comece pelo que quer resolver: recuperar o brilho, proteger a pintura ou cuidar do interior. A avaliação define o serviço.</p>
+          <a class="button" href="#consulta">Preparar avaliação <span class="arrow" aria-hidden="true"></span></a>
+          <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="plate hero-photo hero-film">
+          <video class="work-video" src="../portfolio/process-media/detail.mp4" poster="../portfolio/process-media/detail.webp" width="854" height="480" preload="metadata" playsinline muted controls aria-label="Lavagem, polimento e proteção"></video>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#processo">Veja as etapas do processo.</a></p>
+          <figcaption>
+            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
+            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
+            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
+          </figcaption>
+          <div class="work-progress" aria-hidden="true"></div>
+        </figure>
+      </section>
+    </div>
 
     <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="detail">
       <header class="wrap work-heading">
         <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
         <h2 id="work-title">Do diagnóstico ao acabamento</h2>
-        <p class="work-hint">Role para avançar ou voltar no vídeo.</p>
       </header>
-      <div class="wrap work-timeline">
-        <figure class="work-visual">
-          <video class="work-video" src="../portfolio/process-media/detail.mp4" poster="../portfolio/process-media/detail.webp" width="854" height="480" preload="none" playsinline muted controls aria-label="Vídeo do processo"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. As etapas do processo estão descritas abaixo.</p>
-          <figcaption><span>DEMONSTRAÇÃO ILUSTRATIVA</span><span class="work-progress" aria-hidden="true"></span><button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button></figcaption>
-        </figure>
+      <div class="wrap">
         <ol class="work-steps">
           <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Inspecionar a pintura</h3><p>A iluminação de inspeção ajuda a ver as marcas da superfície.</p></li>
           <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Tratar a superfície</h3><p>O tratamento é escolhido conforme o estado da pintura e o resultado desejado.</p></li>

@@ -39,35 +39,34 @@
   </header>
 
   <main id="conteudo">
-    <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Marcenaria sob medida · Projeto e execução</p>
-        <h1 id="hero-title">Mais espaço para<br><em>viver do seu jeito.</em></h1>
-        <p>Explore ideias por ambiente. Depois conte o que precisa organizar, guardar ou aproveitar melhor. Medidas aproximadas já ajudam, mas não são obrigatórias.</p>
-        <a class="button" href="#guia">Explorar ideias por ambiente <span class="arrow" aria-hidden="true"></span></a>
-        <a class="process-jump" href="#processo">Ver o processo <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="plate hero-photo">
-        <div class="hero-photo-viewport"><img src="../portfolio/covers/wood.webp" alt="Cozinha compacta com armários de madeira clara e bancada iluminada" width="1000" height="667" fetchpriority="high" decoding="async"></div>
-        <figcaption>
-          <span>CONCEITO DE COZINHA</span>
-          <span>IMAGEM ILUSTRATIVA</span>
-        </figcaption>
-      </figure>
-    </section>
+    <div class="hero-reel" data-hero-reel id="inicio">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Marcenaria sob medida · Projeto e execução</p>
+          <h1 id="hero-title">Mais espaço para<br><em>viver do seu jeito.</em></h1>
+          <p>Explore ideias por ambiente. Depois conte o que precisa organizar, guardar ou aproveitar melhor. Medidas aproximadas já ajudam, mas não são obrigatórias.</p>
+          <a class="button" href="#guia">Explorar ideias por ambiente <span class="arrow" aria-hidden="true"></span></a>
+          <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="plate hero-photo hero-film">
+          <video class="work-video" src="../portfolio/process-media/wood.mp4" poster="../portfolio/process-media/wood.webp" width="854" height="480" preload="metadata" playsinline muted controls aria-label="Do desenho à montagem"></video>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#processo">Veja as etapas do processo.</a></p>
+          <figcaption>
+            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
+            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
+            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
+          </figcaption>
+          <div class="work-progress" aria-hidden="true"></div>
+        </figure>
+      </section>
+    </div>
 
     <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="wood">
       <header class="wrap work-heading">
         <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
         <h2 id="work-title">Do esboço ao móvel pronto</h2>
-        <p class="work-hint">Role para avançar ou voltar no vídeo.</p>
       </header>
-      <div class="wrap work-timeline">
-        <figure class="work-visual">
-          <video class="work-video" src="../portfolio/process-media/wood.mp4" poster="../portfolio/process-media/wood.webp" width="854" height="480" preload="none" playsinline muted controls aria-label="Vídeo do processo"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. As etapas do processo estão descritas abaixo.</p>
-          <figcaption><span>DEMONSTRAÇÃO ILUSTRATIVA</span><span class="work-progress" aria-hidden="true"></span><button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button></figcaption>
-        </figure>
+      <div class="wrap">
         <ol class="work-steps">
           <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Medir e planejar</h3><p>O ambiente começa como medidas e linhas que guiam o projeto.</p></li>
           <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Definir materiais</h3><p>Volumetria, portas e acabamentos dão forma ao desenho.</p></li>

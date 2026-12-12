@@ -39,35 +39,34 @@
   </header>
 
   <main id="conteudo">
-    <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Estética animal · Atendimento individual</p>
-        <h1 id="hero-title">Banho e tosa<br><em>no ritmo do seu pet.</em></h1>
-        <p>Conte o porte e o tipo de pelagem. Se o pet é filhote, idoso ou sensível ao soprador, avise a equipe antes da visita.</p>
-        <a class="button" href="#consulta">Consultar horário <span class="arrow" aria-hidden="true"></span></a>
-        <a class="process-jump" href="#processo">Ver o processo <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="plate hero-photo">
-        <div class="hero-photo-viewport"><img src="../portfolio/covers/pet.webp" alt="Shih Tzu sentado sobre uma toalha em um estúdio de banho e tosa" width="1000" height="667" fetchpriority="high" decoding="async"></div>
-        <figcaption>
-          <span>BANHO E TOSA</span>
-          <span>IMAGEM ILUSTRATIVA</span>
-        </figcaption>
-      </figure>
-    </section>
+    <div class="hero-reel" data-hero-reel id="inicio">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Estética animal · Atendimento individual</p>
+          <h1 id="hero-title">Banho e tosa<br><em>no ritmo do seu pet.</em></h1>
+          <p>Conte o porte e o tipo de pelagem. Se o pet é filhote, idoso ou sensível ao soprador, avise a equipe antes da visita.</p>
+          <a class="button" href="#consulta">Consultar horário <span class="arrow" aria-hidden="true"></span></a>
+          <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="plate hero-photo hero-film">
+          <video class="work-video" src="../portfolio/process-media/pet.mp4" poster="../portfolio/process-media/pet.webp" width="854" height="480" preload="metadata" playsinline muted controls aria-label="Banho, escovação e tosa"></video>
+          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#processo">Veja as etapas do processo.</a></p>
+          <figcaption>
+            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
+            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
+            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
+          </figcaption>
+          <div class="work-progress" aria-hidden="true"></div>
+        </figure>
+      </section>
+    </div>
 
     <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="pet">
       <header class="wrap work-heading">
         <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
         <h2 id="work-title">Do banho ao pelo escovado</h2>
-        <p class="work-hint">Role para avançar ou voltar no vídeo.</p>
       </header>
-      <div class="wrap work-timeline">
-        <figure class="work-visual">
-          <video class="work-video" src="../portfolio/process-media/pet.mp4" poster="../portfolio/process-media/pet.webp" width="854" height="480" preload="none" playsinline muted controls aria-label="Vídeo do processo"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. As etapas do processo estão descritas abaixo.</p>
-          <figcaption><span>DEMONSTRAÇÃO ILUSTRATIVA</span><span class="work-progress" aria-hidden="true"></span><button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button></figcaption>
-        </figure>
+      <div class="wrap">
         <ol class="work-steps">
           <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Banhar</h3><p>O banho e o enxágue são feitos com cuidado, respeitando o ritmo do pet.</p></li>
           <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Escovar</h3><p>Depois da secagem, a escovação organiza a pelagem.</p></li>
