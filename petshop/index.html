@@ -14,6 +14,8 @@
   <script src="../portfolio/demo-example.js" defer></script>
   <link rel="stylesheet" href="../portfolio/work-process.css">
   <script src="../portfolio/work-process.js" defer></script>
+  <link rel="stylesheet" href="../portfolio/motion-engine.css">
+  <script src="../portfolio/motion-engine.js" defer></script>
 </head>
 <body class="showcase" data-segment="pet">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -39,18 +41,28 @@
   </header>
 
   <main id="conteudo">
-    <div class="hero-reel" id="inicio">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy">
+    <div class="hero-reel motion-hero" id="inicio" data-motion-scene="pet-intro">
+      <section class="hero wrap" aria-labelledby="hero-title" data-motion-stage>
+        <div class="hero-copy" data-motion-part="copy">
           <p class="eyebrow"><span></span> Estética animal · Atendimento individual</p>
           <h1 id="hero-title">Banho e tosa<br><em>no ritmo do seu pet.</em></h1>
           <p>Conte o porte e o tipo de pelagem. Se o pet é filhote, idoso ou sensível ao soprador, avise a equipe antes da visita.</p>
           <a class="button" href="#consulta">Consultar horário <span class="arrow" aria-hidden="true"></span></a>
           <a class="process-jump" href="#processo">Ver as etapas <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="plate hero-photo">
-          <img src="../portfolio/covers/pet.webp" alt="Shih Tzu sentado sobre uma toalha em um estúdio de banho e tosa" width="1536" height="1024" fetchpriority="high" decoding="async">
-        </figure>
+        <div class="motion-gallery" data-motion-part="frame">
+          <span class="motion-depth" data-motion-part="depth" aria-hidden="true"></span>
+          <figure class="plate hero-photo">
+            <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/pet.webp"
+              srcset="../portfolio/covers/pet-640.webp 640w, ../portfolio/covers/pet-960.webp 960w, ../portfolio/covers/pet.webp 1536w"
+              sizes="(max-width: 650px) calc(100vw - 32px), (min-width: 1210px) 530px, 44vw"
+              alt="Shih Tzu sentado sobre uma toalha em um estúdio de banho e tosa" width="1536" height="1024" fetchpriority="high" decoding="async">
+            <span class="motion-reveal" data-motion-part="reveal" data-motion-pending aria-hidden="true">
+              <img data-motion-src="../portfolio/covers/pet-reveal.webp" alt="" width="960" height="540" decoding="async">
+            </span>
+          </figure>
+          <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
+        </div>
       </section>
     </div>
 

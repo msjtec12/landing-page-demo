@@ -1,14 +1,19 @@
 /* Scoped to opt-in scenes. The original hero is the static baseline. */
 .motion-hero .motion-gallery{position:relative;min-width:0;isolation:isolate}
 .motion-hero .hero-photo{position:relative;margin:0}
-.motion-hero .motion-depth,.motion-hero .motion-track,.motion-hero .motion-blueprint{display:none}
+.motion-hero .motion-depth,.motion-hero .motion-track,.motion-hero .motion-reveal{display:none}
 .motion-hero .hero-copy a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 @media(prefers-reduced-motion:no-preference){
- .motion-hero[data-motion-ready] .motion-blueprint{
+ .motion-hero[data-motion-ready] .motion-reveal{
   display:block;position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:var(--night);
+ }
+ .motion-hero[data-motion-ready] .motion-reveal[data-motion-pending]{visibility:hidden}
+ .motion-hero[data-motion-scene="auto-intro"][data-motion-ready] .motion-reveal{
   background:#27342c url('../assets/brake.svg') center/contain no-repeat;
  }
+ .motion-hero[data-motion-ready] .motion-reveal img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
  .motion-hero[data-motion-ready] .motion-track{
   display:block;position:absolute;inset:auto 0 -14px;height:2px;
   background:color-mix(in srgb,var(--night),transparent 75%);pointer-events:none;

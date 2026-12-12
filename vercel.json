@@ -8,7 +8,8 @@
     "deploymentEnabled": {
       "feat/cinema-cinco-demos": false,
       "feat/nitidez-das-demos": false,
-      "feat/motion-engine-piloto": false
+      "feat/motion-engine-piloto": false,
+      "feat/motion-engine-segmentos": false
     }
   }
 }

@@ -12,50 +12,59 @@
   const clamp = value => Math.max(0, Math.min(1, value));
 
   const scenes = {
-    'auto-intro'(desktop) {
-      return {
-        copy: desktop ? [
-          { offset: 0, transform: 'translateY(0)' },
-          { offset: .2, transform: 'translateY(0)' },
-          { offset: revealEnd, transform: 'translateY(-8px)' },
-          { offset: 1, transform: 'translateY(-16px)' }
-        ] : null,
-        frame: desktop ? [
-          { offset: 0, transform: 'perspective(1000px) rotateY(0deg)' },
-          { offset: .2, transform: 'perspective(1000px) rotateY(0deg)' },
-          { offset: revealStart, transform: 'perspective(1000px) rotateY(-4deg)' },
-          { offset: revealEnd, transform: 'perspective(1000px) rotateY(-1deg)' },
-          { offset: 1, transform: 'perspective(1000px) translateY(-18px) rotateY(0deg)' }
-        ] : null,
-        depth: desktop ? [
-          { transform: 'translate3d(0,0,0)', opacity: .26 },
-          { transform: 'translate3d(7px,10px,0)', opacity: .75, offset: revealStart },
-          { transform: 'translate3d(0,-5px,0)', opacity: .22 }
-        ] : null,
-        photo: desktop ? [
-          { offset: 0, transform: 'scale(1)' },
-          { offset: .2, transform: 'scale(1)' },
-          { offset: revealStart, transform: 'scale(1.06)' },
-          { offset: revealEnd, transform: 'scale(1.04)' },
-          { offset: 1, transform: 'scale(1)' }
-        ] : null,
-        blueprint: desktop && canClip ? [
-          { offset: 0, opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-          { offset: revealStart, opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-          { offset: revealEnd, opacity: 1, clipPath: 'inset(0 0% 0 0)' },
-          { offset: 1, opacity: 1, clipPath: 'inset(0 0% 0 0)' }
-        ] : [
-          { offset: 0, opacity: 0 }, { offset: revealStart, opacity: 0 },
-          { offset: revealEnd, opacity: 1 }, { offset: 1, opacity: 1 }
-        ],
-        progress: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }]
-      };
-    }
+    'auto-intro': { tilt: -4, scale: 1.06, mask: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] },
+    'detail-intro': { tilt: -3, scale: 1.04, mask: ['inset(0 0 0 100%)', 'inset(0 0 0 0%)'] },
+    'pet-intro': { tilt: -1, scale: 1.025 },
+    'nail-intro': { tilt: 2, scale: 1.04, mask: ['inset(100% 0 0 0)', 'inset(0% 0 0 0)'] },
+    'wood-intro': { tilt: -2, scale: 1.03, mask: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }
   };
+
+  function keyframesFor(profile, desktop) {
+    const { tilt, scale, mask } = profile;
+    return {
+      copy: desktop ? [
+        { offset: 0, transform: 'translateY(0)' },
+        { offset: .2, transform: 'translateY(0)' },
+        { offset: revealEnd, transform: 'translateY(-8px)' },
+        { offset: 1, transform: 'translateY(-16px)' }
+      ] : null,
+      frame: desktop ? [
+        { offset: 0, transform: 'perspective(1000px) rotateY(0deg)' },
+        { offset: .2, transform: 'perspective(1000px) rotateY(0deg)' },
+        { offset: revealStart, transform: `perspective(1000px) rotateY(${tilt}deg)` },
+        { offset: revealEnd, transform: `perspective(1000px) rotateY(${tilt / 4}deg)` },
+        { offset: 1, transform: 'perspective(1000px) translateY(-18px) rotateY(0deg)' }
+      ] : null,
+      depth: desktop ? [
+        { transform: 'translate3d(0,0,0)', opacity: .26 },
+        { transform: 'translate3d(7px,10px,0)', opacity: .75, offset: revealStart },
+        { transform: 'translate3d(0,-5px,0)', opacity: .22 }
+      ] : null,
+      photo: desktop ? [
+        { offset: 0, transform: 'scale(1)' },
+        { offset: .2, transform: 'scale(1)' },
+        { offset: revealStart, transform: `scale(${scale})` },
+        { offset: revealEnd, transform: `scale(${(scale - 1) * 2 / 3 + 1})` },
+        { offset: 1, transform: 'scale(1)' }
+      ] : null,
+      reveal: desktop && canClip && mask ? [
+        { offset: 0, opacity: 0, clipPath: mask[0] },
+        { offset: revealStart, opacity: 0, clipPath: mask[0] },
+        { offset: revealEnd, opacity: 1, clipPath: mask[1] },
+        { offset: 1, opacity: 1, clipPath: mask[1] }
+      ] : [
+        { offset: 0, opacity: 0 }, { offset: revealStart, opacity: 0 },
+        { offset: revealEnd, opacity: 1 }, { offset: 1, opacity: 1 }
+      ],
+      progress: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }]
+    };
+  }
 
   function mount(root) {
     const definition = scenes[root.dataset.motionScene];
     const stage = root.querySelector('[data-motion-stage]');
+    const media = root.querySelector('[data-motion-src]');
+    const cover = root.querySelector('.motion-product');
     if (!definition || !stage) return () => {};
     const controller = new AbortController();
     const options = { passive: true, signal: controller.signal };
@@ -85,6 +94,9 @@
         needsMeasure = false;
       }
       const progress = clamp((start - root.getBoundingClientRect().top) / travel);
+      if (media && !media.getAttribute('src') && progress >= .2 && (!cover || cover.complete)) {
+        media.src = media.dataset.motionSrc;
+      }
       if (Math.abs(progress - last) < .001 && progress > 0 && progress < 1) return;
       if (progress === last) return;
       last = progress;
@@ -104,7 +116,7 @@
     }
 
     function startEffects() {
-      effects = Object.entries(definition(wide.matches)).flatMap(([name, keyframes]) => {
+      effects = Object.entries(keyframesFor(definition, wide.matches)).flatMap(([name, keyframes]) => {
         const part = root.querySelector(`[data-motion-part="${name}"]`);
         if (!part || !keyframes) return [];
         const effect = part.animate(keyframes, { duration: unit, fill: 'both' });
@@ -129,17 +141,25 @@
     const sizes = window.ResizeObserver ? new ResizeObserver(resize) : null;
     sizes?.observe(stage);
     view.observe(root);
+    if (media) {
+      const loaded = () => {
+        if (media.naturalWidth) media.parentElement.removeAttribute('data-motion-pending');
+      };
+      media.addEventListener('load', loaded, { signal: controller.signal });
+      if (media.complete) loaded();
+      cover?.addEventListener('load', queue, { signal: controller.signal });
+    }
     window.addEventListener('scroll', queue, options);
     window.addEventListener('resize', resize, options);
     motion.addEventListener('change', configure, options);
     wide.addEventListener('change', configure, options);
     configure();
-    return () => {
+    return preserveLayout => {
       controller.abort();
       view.disconnect();
       sizes?.disconnect();
       wipe();
-      root.removeAttribute('data-motion-ready');
+      if (!preserveLayout) root.removeAttribute('data-motion-ready');
     };
   }
 
@@ -148,8 +168,8 @@
     if (!cleanup.length) cleanup = [...document.querySelectorAll('[data-motion-scene]')].map(mount);
   }
   start();
-  window.addEventListener('pagehide', () => {
-    cleanup.forEach(destroy => destroy());
+  window.addEventListener('pagehide', event => {
+    cleanup.forEach(destroy => destroy(event.persisted));
     cleanup = [];
   });
   window.addEventListener('pageshow', start);

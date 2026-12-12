@@ -47,3 +47,32 @@ Limites: INP p75 e LCP/CLS em produção ainda não são conhecidos; não houve 
 ## Como revisar
 
 Baixe a branch como ZIP, extraia, abra `index.html` no navegador e role pela abertura nos dois sentidos. Se quiser comparar em rede, use o mesmo servidor estático com requisições de intervalo para os vídeos nas duas versões. O formulário de exemplo não envia dados.
+
+## Aplicação após a aprovação do piloto
+
+O motor agora atende as cinco aberturas; o índice do portfólio, os vídeos de processo, as rotas, os textos e os formulários não mudaram.
+
+| Cena | Revelação | Capa inicial 960w, antes → depois |
+| --- | --- | ---: |
+| Rédea Autopeças | Foto → desenho do freio, preservando o piloto | 104 → 104 kB |
+| Vértice Estética Automotiva | Reflexo na carroceria → polimento em ação | 223 → 92 kB |
+| Manso Banho & Tosa | Retrato do pet → momento de escovação, com dissolução suave | 158 → 67 kB |
+| Traço Fino Nail Studio | Acabamento natural → esmalte vinho com brilho | 246 → 103 kB |
+| Esquadro Marcenaria | Cozinha instalada → desenho técnico sobre a bancada | 158 → 59 kB |
+
+Cada abertura usa a mesma configuração de papéis do piloto. Os quatro quadros adicionais vêm das mídias originais do projeto, conservam o enquadramento e pesam cerca de 29–49 kB cada. A imagem da segunda cena só é requisitada a partir de 20% da abertura, depois que a capa inicial termina de carregar. Se ela falhar, a capa continua visível. Não se trata de um antes/depois do mesmo item ou animal, e sim de cenas ilustrativas da atividade. As capas de 1536 px continuam disponíveis para densidades altas.
+
+Arquivos desta etapa: `index.html` (padronização do papel de revelação), os quatro `index.html` dos segmentos (ativação do motor), `portfolio/motion-engine.js` (perfis e carregamento), `portfolio/motion-engine.css` (enquadramento e estado de espera), 12 WebPs em `portfolio/covers/`, este guia e `vercel.json` (sem deploy automático nesta branch).
+
+Amostra do rollout no mesmo perfil móvel do piloto (390×844, DPR 2, 150 ms de latência, 200 kB/s, CPU 4×), duas cargas frias por versão e página, após renderizar a capa:
+
+| Demo | LCP medido antes | LCP medido depois |
+| --- | ---: | ---: |
+| Estética automotiva | 744 / 688 ms | 712 / 684 ms |
+| Pet shop | 676 / 696 ms | 640 / 1360 ms |
+| Nail designer | 712 / 700 ms | 688 / 688 ms |
+| Móveis planejados | 684 / 700 ms | 1200 / 1332 ms |
+
+CLS zero nas cargas observadas. Todas as amostras ficaram abaixo de 2,5 s, mas houve aumento no pet shop em uma execução e em móveis planejados nas duas. Capas menores não garantem LCP menor; revalidar candidatos de LCP e variação em aparelhos reais antes de publicar. INP de campo e 60 FPS não foram comprovados nesta etapa.
+
+Validação do rollout: cinco demos em cada largura de 360, 390, 768, 1024, 1440 e 1920 px no Chromium; cinco demos em 390 e 1440 px no WebKit. Ida e volta, orientação, imagem carregada, nenhum overflow, navegação de CTA por teclado, formulário com dados fictícios, movimento reduzido e sem JS. Uma falha simulada da imagem mantém a capa inicial; nos três ciclos de descarte e remontagem a contagem de animações voltou de 0 para 6, sem acumular. Não substitui testes em Safari iOS ou Chrome Android físicos.
