@@ -1,0 +1,28 @@
+/* Scoped to opt-in scenes. The original hero is the static baseline. */
+.motion-hero .motion-gallery{position:relative;min-width:0;isolation:isolate}
+.motion-hero .hero-photo{position:relative;margin:0}
+.motion-hero .motion-depth,.motion-hero .motion-track,.motion-hero .motion-blueprint{display:none}
+.motion-hero .hero-copy a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+@media(prefers-reduced-motion:no-preference){
+ .motion-hero[data-motion-ready] .motion-blueprint{
+  display:block;position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:#27342c url('../assets/brake.svg') center/contain no-repeat;
+ }
+ .motion-hero[data-motion-ready] .motion-track{
+  display:block;position:absolute;inset:auto 0 -14px;height:2px;
+  background:color-mix(in srgb,var(--night),transparent 75%);pointer-events:none;
+ }
+ .motion-track span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+ .motion-hero .hero-copy .button{transition:transform 160ms ease}
+ .motion-hero .hero-copy .button:active{transform:translateY(1px)}
+ @media(hover:hover){.motion-hero .hero-copy .button:hover{transform:translateY(-2px)}}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:960px) and (min-height:700px){
+ .motion-hero[data-motion-ready]::after{content:"";display:block;height:clamp(210px,30svh,320px)}
+ .motion-hero[data-motion-ready] .hero{position:sticky;top:0}
+ .motion-hero[data-motion-ready] .motion-depth{
+  display:block;position:absolute;z-index:-1;inset:11% -9px -9px 9%;
+  border:1px solid var(--accent);border-radius:10px;opacity:.3;pointer-events:none;
+ }
+}
