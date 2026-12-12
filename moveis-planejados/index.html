@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="../portfolio/showcase.css">
   <script src="./site.js" defer></script>
-  <script src="../portfolio/scroll-depth.js" defer></script>
   <script src="../portfolio/demo-example.js" defer></script>
+  <link rel="stylesheet" href="../portfolio/work-process.css">
+  <script src="../portfolio/work-process.js" defer></script>
 </head>
 <body class="showcase" data-segment="wood">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -44,18 +45,43 @@
         <h1 id="hero-title">Mais espaço para<br><em>viver do seu jeito.</em></h1>
         <p>Explore ideias por ambiente. Depois conte o que precisa organizar, guardar ou aproveitar melhor. Medidas aproximadas já ajudam, mas não são obrigatórias.</p>
         <a class="button" href="#guia">Explorar ideias por ambiente <span class="arrow" aria-hidden="true"></span></a>
+        <a class="process-jump" href="#processo">Ver o processo <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="film-sequence" data-film-sequence>
-        <figure class="plate hero-photo">
-          <div class="hero-photo-viewport" data-scroll-depth><img src="../portfolio/covers/wood.webp" alt="Cozinha compacta com armários de madeira clara e bancada iluminada" width="1000" height="667" fetchpriority="high" decoding="async"></div>
-          <figcaption>
-            <span>CONCEITO DE COZINHA</span>
-            <span>IMAGEM ILUSTRATIVA</span>
-          </figcaption>
-        </figure>
-      </div>
+      <figure class="plate hero-photo">
+        <div class="hero-photo-viewport"><img src="../portfolio/covers/wood.webp" alt="Cozinha compacta com armários de madeira clara e bancada iluminada" width="1000" height="667" fetchpriority="high" decoding="async"></div>
+        <figcaption>
+          <span>CONCEITO DE COZINHA</span>
+          <span>IMAGEM ILUSTRATIVA</span>
+        </figcaption>
+      </figure>
     </section>
 
+    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="wood">
+      <header class="wrap work-heading">
+        <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
+        <h2 id="work-title">Do esboço ao móvel pronto</h2>
+        <p class="work-hint">Role para acompanhar a transformação.</p>
+      </header>
+      <div class="wrap work-timeline">
+        <figure class="work-visual">
+          <svg viewBox="0 0 500 480" aria-hidden="true" focusable="false" width="500" height="480"><defs><radialGradient id="scene-bg"><stop stop-color="#624d3b"/><stop offset="1" stop-color="#292721"/></radialGradient><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" stroke="#ecd1ac" stroke-opacity=".18" fill="none"/></pattern><linearGradient id="oak"><stop stop-color="#a97751"/><stop offset=".4" stop-color="#dcc195"/><stop offset="1" stop-color="#ab7e57"/></linearGradient></defs>
+<rect width="500" height="480" fill="url(#scene-bg)"/><rect width="500" height="480" fill="url(#grid)"/>
+<path d="M65 388H434L463 437H36Z" fill="#594b40"/>
+<g class="wood-sketch" fill="none" stroke="#f1d3a6" stroke-width="2"><path d="M91 116H412V383H91ZM91 215H412M91 277H412M205 116V215M306 116V215M215 281V383M303 281V383M60 118V380M89 94H417" stroke-dasharray="7 5"/><path d="M55 122h10m-10 255h10m28-288v10m320-10v10"/></g>
+<g class="wood-units" stroke="#695039" stroke-width="3">
+<g class="wood-upper"><path d="M91 118H412V215H91Z" fill="url(#oak)"/><path d="M203 118V215M309 118V215" fill="none"/><rect x="211" y="122" width="90" height="89" rx="2" fill="#6e5141"/><path d="M220 166h72" stroke="#ab7e54"/></g>
+<g class="wood-lower"><path d="M91 277H412V382H91Z" fill="url(#oak)"/><path d="M205 278V382M307 278V382M205 316h102M205 348h102" fill="none"/><path d="M79 267H421V280H79Z" fill="#ede2ce"/></g>
+</g>
+<g class="wood-finish" fill="none" stroke-linecap="round"><path d="M94 216H410" stroke="#ffd795" stroke-width="6"/><path d="M103 254Q136 238 174 254" stroke="#e5c5ae" stroke-width="7"/><path d="M112 301h32m83 1h58m-58 27h58m-58 31h58m46-58h31m-239-110h35m182 0h35" stroke="#563f32" stroke-width="5"/></g></svg>
+          <figcaption><span>SEQUÊNCIA ILUSTRATIVA</span><span class="work-progress" aria-hidden="true"></span></figcaption>
+        </figure>
+        <ol class="work-steps">
+          <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Medir e planejar</h3><p>O ambiente começa como medidas e linhas que guiam o projeto.</p></li>
+          <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Definir materiais</h3><p>Volumetria, portas e acabamentos dão forma ao desenho.</p></li>
+          <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Montar e ajustar</h3><p>Os módulos se alinham e os detalhes de uso aparecem.</p></li>
+        </ol>
+      </div>
+    </section>
     <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
       <div class="guide-head"><p class="studio-kicker">PORTFÓLIO DE CONCEITOS</p><h2 id="guia-title">Ideias para cada ambiente</h2><p>Estudos ilustrativos, não fotos de obras realizadas. Escolha um ambiente para iniciar um briefing.</p></div>
       <ul class="guide-list"><li><a href="#consulta" data-category="Cozinha e gourmet"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Cozinha compacta</strong><span>Armários altos e bancada livre para cozinhar.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Dormitórios e closets"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Closet funcional</strong><span>Gavetas e cabideiros conforme sua rotina.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Salas e home office"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Home office integrado</strong><span>Bancada e nichos em um espaço compartilhado.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
