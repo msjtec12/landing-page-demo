@@ -114,3 +114,18 @@
 .showcase .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1000/667;object-fit:cover}
 .showcase .hero-photo figcaption{padding:11px 12px;align-items:center;flex-wrap:wrap;gap:4px 11px}
 @media(max-width:540px){.portfolio .card-art{aspect-ratio:3/2}.showcase .hero-photo figcaption{font-size:10px}}
+
+/* Clip moving media independently of the caption, links and layout. */
+.hero-photo-viewport{overflow:hidden}
+[data-scroll-depth]{position:relative;isolation:isolate}
+@media (prefers-reduced-motion:no-preference){
+ [data-scroll-depth].depth-active > img{
+  transform:perspective(900px) translate3d(0,var(--depth-shift,0px),0)
+    rotateX(var(--depth-x,0deg)) rotateY(var(--depth-y,0deg)) scale(1.12);
+  transform-origin:center;
+ }
+ [data-scroll-depth].depth-active::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),transparent 43%,rgba(15,20,17,.07));
+ }
+}

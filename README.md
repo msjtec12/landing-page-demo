@@ -35,3 +35,7 @@ Em qualquer uma das vitrines, troque nome, texto e ilustração por materiais au
 ## Direção de arte
 
 Pranchas técnicas originais em SVG, fundo de papel, tipografia sem fontes externas e uma ação principal. A abordagem segue critérios de hierarquia editorial, materiais específicos, foco claro e acessibilidade.
+
+## Efeito de rolagem
+
+As capas usam uma inclinação em perspectiva e um deslocamento discreto conforme entram na área visível. Só a imagem se move: cartões, textos e formulários mantêm sua posição. Sem JavaScript ou com a preferência de movimento reduzido ativa, as capas ficam estáticas.
