@@ -255,7 +255,7 @@ figcaption {
   grid-template-columns: repeat(3, 1fr);
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin-block: 0;
 }
 
 .process li {
