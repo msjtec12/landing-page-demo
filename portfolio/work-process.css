@@ -2,7 +2,7 @@
 .hero-reel{display:flow-root}
 .hero-reel .hero{padding-block:clamp(24px,4vw,60px)}
 .showcase .hero .hero-film{min-width:0;background:#191916;margin:0}
-.hero-film .work-video{display:block;width:100%;height:auto;aspect-ratio:854/480;object-fit:contain;background:#171716}
+.hero-film .work-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#171716}
 .showcase .hero-film figcaption{background:#191916;color:#f0ddc3;margin:0;border-top:1px solid #ffffff30;min-height:58px;gap:5px 10px}
 .hero-film-label{font-size:10px;white-space:nowrap}
 .hero-film-hint{display:none;color:#f8e7d7}
@@ -55,4 +55,12 @@
  .cinema-active .work-progress{display:block}
  .cinema-active .work-progress{position:absolute;z-index:2;inset:auto 0 0}
  .cinema-manual .work-video{transform:none}
+}
+
+
+/* Keep the original film framing on portrait screens instead of enlarging its center. */
+@media (max-aspect-ratio:4/5) {
+ .cinema-active .cinema-scene{background:linear-gradient(180deg,#191916,transparent 53%,#141313);padding-bottom:clamp(32px,8svh,78px)}
+ .cinema-active .work-video{position:absolute;top:clamp(88px,calc(39svh - 28.125vw),150px);left:0;width:100%;height:auto;object-fit:contain;transform:none}
+ .cinema-active .cinema-scene::after{display:none}
 }

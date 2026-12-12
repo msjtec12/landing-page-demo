@@ -6,7 +6,8 @@
   "outputDirectory": ".",
   "git": {
     "deploymentEnabled": {
-      "feat/cinema-cinco-demos": false
+      "feat/cinema-cinco-demos": false,
+      "feat/nitidez-das-demos": false
     }
   }
 }
