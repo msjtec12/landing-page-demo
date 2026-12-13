@@ -2,169 +2,271 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Conheça a demo Esquadro, uma vitrine de móveis planejados da Konnexy. Explore ambientes e monte um pedido de orçamento sob medida.">
-  <meta name="theme-color" content="#222821">
-  <title>Esquadro | Móveis planejados para a sua rotina</title>
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./site.css">
-  <script src="./site.js" defer></script>
-  <script src="../portfolio/demo-example.js" defer></script>
-  <link rel="stylesheet" href="../portfolio/journey.css">
-  <script src="../portfolio/journey.js" defer></script>
-  <script src="../portfolio/motion-engine.js" defer></script>
-  <script src="../portfolio/work-process.js" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Esquadro Marcenaria | Móveis planejados sob medida (Demo Konnexy)</title>
+  <meta name="description" content="Vitrine demonstrativa de marcenaria sob medida com abertura cinematográfica na rolagem, ambientes em linhas e pedido de orçamento.">
+  <meta property="og:title" content="Esquadro Marcenaria">
+  <meta property="og:description" content="Cozinhas, closets e salas planejados do projeto à montagem.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#12100e">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <div class="studio">
-    <div class="wrap studio-inner"><span>Uma demo da <b>konnexy.</b></span><a href="../portfolio/index.html">Ver todas as demos <span class="icon-arrow" aria-hidden="true"></span></a></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="ribbon">
+  <div class="contem ribbon-inner">
+    <a href="../portfolio/index.html">← Vitrines Konnexy</a>
+    <span>Marca fictícia · Demo 05</span>
   </div>
-  <header id="inicio" class="wrap header">
-    <a class="brand" href="#inicio"><img src="./assets/mark.svg" width="38" height="38" alt=""><span>ESQUADRO<small>MÓVEIS PLANEJADOS</small></span></a>
-    <nav aria-label="Navegação principal"><a href="#ambientes">Ambientes</a><a href="#processo">Como funciona</a></nav>
-    <a class="outline" href="#consulta">Pedir orçamento <span class="icon-arrow" aria-hidden="true"></span></a>
-  </header>
+</div>
 
-  <main id="conteudo">
-    <div class="wood-reel" data-motion-scene="wood-intro">
-    <section class="hero" aria-labelledby="hero-title" data-motion-stage>
-      <figure class="hero-picture">
-        <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/wood.webp" srcset="../portfolio/covers/wood-640.webp 640w, ../portfolio/covers/wood-960.webp 960w, ../portfolio/covers/wood.webp 1536w" sizes="100vw" alt="Cozinha com armários de madeira clara e bancada iluminada" width="1536" height="1024" fetchpriority="high">
-        <span class="wood-drawing" data-motion-part="reveal" data-motion-pending aria-hidden="true">
-          <img data-motion-src="../portfolio/covers/wood-reveal.webp" alt="" width="960" height="540" decoding="async">
-        </span>
-      </figure>
-      <div class="wrap hero-body" data-motion-part="copy">
-        <p class="kicker">MARCENARIA SOB MEDIDA</p>
-        <h1 id="hero-title">Cabe melhor.<br><em>Vive melhor.</em></h1>
-        <p class="hero-lede">Cozinhas, closets e espaços de trabalho desenhados em torno da sua rotina, da primeira medida à montagem.</p>
-        <div class="hero-actions"><a class="button" href="#ambientes">Explorar ambientes <span aria-hidden="true">↓</span></a><a class="text-link" href="#consulta">Começar meu projeto <span class="icon-arrow" aria-hidden="true"></span></a></div>
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Esquadro Marcenaria, início">
+    <img src="assets/mark.svg" alt="" width="32" height="32" class="marca-logo">
+    <span class="marca-texto">Esquadro</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#ambientes">Ambientes</a>
+    <a href="#etapas">Processo</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a href="#visita" class="botao botao--topo">Pedir orçamento</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="conteudo">
+
+  <section id="inicio" class="cine" style="--altura: 420svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="Detalhe de armário aéreo em folha de nogueira com iluminação linear quente sobre bancada de pedra escura" width="1280" height="720" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.32" data-lado="esquerda">
+        <h1>Marcenaria sob medida do projeto à montagem</h1>
+        <p class="apoio">Cozinhas, closets e salas executados em chapas de 18 mm com medição técnica no local.</p>
+        <div class="acoes">
+          <a href="#visita" class="botao">Pedir orçamento</a>
+          <a href="#ambientes" class="botao botao--secundario">Ver ambientes</a>
+        </div>
       </div>
-      <p class="hero-caption"><span>01</span> / COZINHA EM MADEIRA CLARA <span class="caption-note">· CONCEITO ILUSTRATIVO</span></p>
-      <p class="wood-scroll-hint" aria-hidden="true">ROLE PARA REVELAR O DESENHO <span>↓</span></p>
-      <div class="wood-track" aria-hidden="true"><span data-motion-part="progress"></span></div>
-    </section>
+
+      <div class="momento momento--direita" data-de="0.38" data-ate="0.66" data-lado="direita">
+        <p class="destaque">Veios alinhados entre portas e gavetas, iluminação usinada na madeira e ferragens com amortecimento</p>
+      </div>
+
+      <div class="momento" data-de="0.73" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Cada módulo nasce da planta e da rotina da casa, sem frestas junto ao teto</p>
+        <a href="#visita" class="botao">Pedir orçamento</a>
+      </div>
     </div>
+  </section>
 
-    <div class="wrap project-strip" aria-label="Etapas do trabalho"><span><b>01</b> Projeto sob medida</span><span><b>02</b> Acabamentos e ferragens</span><span><b>03</b> Fabricação e montagem</span></div>
+  <section class="secao" data-secao="frase" aria-label="Critério construtivo">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Caixaria em MDF de 18 mm, fundo encaixado e ferragens dimensionadas pelo peso de cada porta. <span class="tom">Sem módulos prontos adaptados na obra.</span></p>
+      <p>O desenho acompanha pontos hidráulicos, elétricos e recortes de marmoraria antes do corte das chapas, evitando improvisos na montagem.</p>
+    </div>
+  </section>
 
-    <section id="ambientes" class="wrap gallery" aria-labelledby="gallery-title">
-      <div class="section-head">
-        <div><p class="kicker">01 / AMBIENTES</p><h2 id="gallery-title">Um projeto para<br>cada <em>jeito de viver.</em></h2></div>
-        <p>Veja onde a marcenaria faz diferença: ganhar bancada, organizar o que você usa todo dia ou transformar um canto em escritório. Imagens de conceito, não fotos de obras realizadas.</p>
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/cozinha-ampla.webp" alt="Cozinha planejada em folha de nogueira até o teto com iluminação embutida e ilha central em mármore claro" width="1280" height="720" loading="lazy">
+  </figure>
+
+  <section id="ambientes" class="secao" data-secao="lista" data-amostra>
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>Ambientes que executamos sob medida</h2>
+        <p>Lista ilustrativa desta demonstração. Prazos de fabricação e acabamentos reais são confirmados no atendimento.</p>
+        <a href="#visita" class="link">Pedir orçamento</a>
       </div>
-      <div class="cards">
-        <article class="card">
-          <a class="card-link" href="#consulta" data-category="Cozinha e gourmet">
-            <img src="../portfolio/covers/wood-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
-            <div class="card-body"><span class="card-index">01 / COZINHA E GOURMET</span><h3>Bancada livre</h3><p>Armários até o teto, torre quente e um lugar para cada utensílio.</p><span class="card-action">Planejar minha cozinha <span class="icon-arrow" aria-hidden="true"></span></span></div>
-          </a>
-        </article>
-        <article class="card">
-          <a class="card-link" href="#consulta" data-category="Dormitórios e closets">
-            <img src="./assets/closet.webp" width="800" height="800" alt="" loading="lazy" decoding="async">
-            <div class="card-body"><span class="card-index">02 / DORMITÓRIOS E CLOSETS</span><h3>Tudo à mão</h3><p>Gavetas, cabideiros e iluminação interna pensados para o que você usa.</p><span class="card-action">Planejar meu closet <span class="icon-arrow" aria-hidden="true"></span></span></div>
-          </a>
-        </article>
-        <article class="card">
-          <a class="card-link" href="#consulta" data-category="Salas e home office">
-            <img src="./assets/office.webp" width="800" height="800" alt="" loading="lazy" decoding="async">
-            <div class="card-body"><span class="card-index">03 / SALAS E HOME OFFICE</span><h3>Trabalho no seu canto</h3><p>Bancada, nichos e soluções para esconder os fios sem ocupar a sala.</p><span class="card-action">Planejar meu escritório <span class="icon-arrow" aria-hidden="true"></span></span></div>
-          </a>
-        </article>
-      </div>
-      <div class="more-projects"><span>Vai planejar outro espaço?</span><a href="#consulta" data-category="Banheiros e lavanderia">Banheiro e lavanderia</a><a href="#consulta" data-category="Imóvel completo">Imóvel completo</a></div>
-    </section>
+      <div data-revelar>
+        <p class="lista-grupo">Área social e serviço (amostra)</p>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Cozinha e espaço gourmet</h3><p>Torre quente, gavetões e painéis até o teto.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-ambiente="Cozinha e espaço gourmet">Simular orçamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Sala de estar e home office</h3><p>Painéis contínuos, bancadas e passagem oculta de cabos.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-ambiente="Sala de estar e home office">Simular orçamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Lavanderia e apoio técnico</h3><p>Armários para tanque, lava e seca e despensa.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-ambiente="Lavanderia e apoio técnico">Simular orçamento</a>
+          </li>
+        </ul>
 
-    <section id="processo" class="process" aria-labelledby="process-title" data-cinema data-cinema-flow>
-      <div class="wrap process-grid cinema-scene">
-        <div class="process-copy"><p class="kicker">02 / COMO FUNCIONA</p><h2 id="process-title">Do primeiro traço<br>à <em>última dobradiça.</em></h2>
-          <ol class="steps" id="etapas-processo">
-            <li class="work-step"><span>01</span><div><h3>Entender e medir</h3><p>Você conta o que quer mudar. As medidas orientam a primeira proposta.</p></div></li>
-            <li class="work-step"><span>02</span><div><h3>Desenhar e escolher</h3><p>Layout, acabamentos e ferragens entram no projeto antes da fabricação.</p></div></li>
-            <li class="work-step"><span>03</span><div><h3>Fabricar e montar</h3><p>As peças são produzidas, instaladas e ajustadas no ambiente.</p></div></li>
-          </ol>
+        <p class="lista-grupo">Área íntima (amostra)</p>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Dormitórios e closets</h3><p>Cabideiros, colmeias e gavetas sob medida.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-ambiente="Dormitórios e closets">Simular orçamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Banheiros e lavabos</h3><p>Gabinetes em chapas resistentes à umidade com recorte de cuba.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-ambiente="Banheiros e lavabos">Simular orçamento</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="materiais" class="secao dupla" data-secao="dupla" data-amostra>
+    <div class="contem dupla-grade">
+      <figure class="dupla-foto" data-revelar>
+        <img src="assets/closet.webp" alt="Closet planejado em madeira clara com gaveteiros e iluminação interna nos nichos" width="800" height="800" loading="lazy">
+      </figure>
+      <div data-revelar>
+        <h2>Estrutura interna feita para uso diário</h2>
+        <p>O que fica por dentro das portas define quanto tempo o móvel permanece alinhado e silencioso após a instalação.</p>
+        <dl class="fatos">
+          <dt>Caixaria</dt><dd><span class="medida-mono">18 mm</span> estrutural com fita de borda em PUR</dd>
+          <dt>Ferragens</dt><dd>Corrediças telescópicas e dobradiças com amortecimento</dd>
+          <dt>Acabamentos</dt><dd>Laminados amadeirados, foscos e laca sob consulta</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="etapas" class="secao" data-secao="passos">
+    <div class="contem">
+      <h2 data-revelar>Do primeiro desenho à montagem limpa</h2>
+      <ol class="passos" data-revelar>
+        <li><h3>Enviar planta ou medidas</h3><p>Você compartilha o ambiente desejado, a região e uma referência de medidas ou planta do imóvel.</p></li>
+        <li><h3>Aprovar layout e materiais</h3><p>Definimos divisão interna, padrão de chapas, puxadores e ferragens para fechar o orçamento.</p></li>
+        <li><h3>Conferir medidas e instalar</h3><p>Fazemos a medição técnica a laser no local antes da produção e entregamos montado e regulado.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="duvidas" class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Dúvidas comuns antes do projeto</h2>
+      <div data-revelar>
+        <details class="pergunta">
+          <summary>Posso pedir orçamento só com medidas aproximadas</summary>
+          <p>Sim. Medidas aproximadas ou a planta de vendas já bastam para estimar o investimento. A medição fina ocorre no local antes do corte.</p>
+        </details>
+        <details class="pergunta">
+          <summary>A marcenaria integra iluminação e pedra</summary>
+          <p>Usinamos os canais para perfil de LED e alinhamos o projeto técnico com a marmoraria para encaixe de bancadas e cubas.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Banheiros e áreas de serviço recebem material específico</summary>
+          <p>Sim. Nessas áreas utilizamos chapas com resistência à umidade e selagem reforçada nas bordas expostas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita" data-amostra>
+    <div class="contem visita-grade">
+      <div class="visita-dados" data-revelar>
+        <h2>Atendimento e medição técnica</h2>
+        <p>Nesta vitrine fictícia, o formulário monta uma prévia de pedido para conferir como o cliente envia o escopo.</p>
+        <dl class="fatos">
+          <dt>Região</dt><dd>São Paulo e região (amostra)</dd>
+          <dt>Atendimento</dt><dd>Segunda a sexta, comercial (amostra)</dd>
+          <dt>Orçamento</dt><dd>Prévia local sem envio automático</dd>
+        </dl>
+        <p class="aviso-demo">Modo demonstração: use dados fictícios. Configure o WhatsApp real em config.js.</p>
+      </div>
+
+      <form id="simulador-form" class="form" novalidate data-revelar>
+        <h3>Pedir orçamento sob medida</h3>
+        <div class="campo">
+          <label for="f-ambiente">Ambiente principal</label>
+          <select id="f-ambiente" name="ambiente" required>
+            <option value="">Selecione um ambiente</option>
+            <option>Cozinha e espaço gourmet</option>
+            <option>Sala de estar e home office</option>
+            <option>Lavanderia e apoio técnico</option>
+            <option>Dormitórios e closets</option>
+            <option>Banheiros e lavabos</option>
+            <option>Imóvel completo</option>
+          </select>
         </div>
-        <figure class="work-film">
-          <video class="work-video" src="../portfolio/process-media/wood.mp4" poster="../portfolio/process-media/wood.webp" width="960" height="540" preload="none" playsinline controls aria-label="Demonstração visual do desenho à montagem"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
-          <figcaption>
-            <span>VÍDEO ILUSTRATIVO</span>
-            <span class="wood-video-hint">ROLE PARA AVANÇAR <span aria-hidden="true">↓</span></span>
-            <button type="button" class="wood-video-toggle work-video-toggle" hidden>Reproduzir vídeo</button>
-          </figcaption>
-          <div class="wood-video-track" aria-hidden="true"></div>
-        </figure>
-      </div>
-    </section>
-    <section id="consulta" class="quote" aria-labelledby="quote-title">
-      <div class="wrap quote-grid">
-        <div>
-          <p class="eyebrow"><span></span> 03 / SEU PROJETO</p>
-          <h2 id="quote-title" tabindex="-1">Vamos planejar seu espaço?</h2>
-          <p>Conte qual ambiente você imagina. Se ainda não tiver medidas ou planta, pode começar mesmo assim.</p>
-          <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
+        <div class="campo">
+          <label for="f-prazo">Prazo desejado</label>
+          <select id="f-prazo" name="prazo">
+            <option value="">Ainda não defini</option>
+            <option>Imediato (até 30 dias)</option>
+            <option>De 1 a 3 meses</option>
+            <option>Acima de 3 meses ou na planta</option>
+          </select>
         </div>
-        <form id="quote-form" aria-describedby="form-note">
-          <div class="row">
-            <label for="property">Bairro/cidade e tipo de imóvel
-              <input id="property" name="property" placeholder="Ex.: Pinheiros, apto 70 m²" maxlength="80" required>
-            </label>
-            <label for="timeline">Prazo desejado
-              <select id="timeline" name="timeline">
-                <option value="">Ainda não defini</option>
-                <option>Imediato (até 30 dias)</option>
-                <option>De 1 a 3 meses</option>
-                <option>Acima de 3 meses / na planta</option>
-                <option>Apenas orçamento inicial</option>
-              </select>
-            </label>
+        <div class="campo">
+          <label for="f-imovel">Bairro e tipo de imóvel</label>
+          <input id="f-imovel" name="imovel" placeholder="Ex.: Pinheiros, apartamento de 78 m²" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-medidas">Medidas ou planta (opcional)</label>
+          <input id="f-medidas" name="medidas" placeholder="Ex.: parede de 3,60 m ou tenho planta" maxlength="80">
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-detalhes">O que precisa planejar</label>
+          <textarea id="f-detalhes" name="detalhes" rows="3" maxlength="250" placeholder="Ex.: cozinha em nogueira até o teto e ferragens com amortecimento" required></textarea>
+        </div>
+        <button type="submit" class="botao">Pedir orçamento</button>
+        <button type="button" class="botao botao--secundario" data-exemplo>Preencher com exemplo</button>
+        <p id="form-status" class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+        <div id="resultado" class="resultado" hidden>
+          <div class="campo campo--inteiro">
+            <label for="previa-mensagem">Prévia da mensagem</label>
+            <textarea id="previa-mensagem" rows="6" readonly></textarea>
           </div>
-          <div class="row">
-            <label for="dimensions">Medidas aprox. ou planta <small>(opcional)</small>
-              <input id="dimensions" name="dimensions" placeholder="Ex.: parede de 3,40 m / tenho planta" maxlength="70">
-            </label>
-            <label for="category">Ambiente principal
-              <select id="category" name="category">
-                <option value="">Selecione (opcional)</option>
-                <option>Cozinha e gourmet</option>
-                <option>Dormitórios e closets</option>
-                <option>Salas e home office</option>
-                <option>Banheiros e lavanderia</option>
-                <option>Imóvel completo</option>
-              </select>
-            </label>
+          <div class="acoes">
+            <button type="button" id="copiar-previa" class="botao botao--secundario">Copiar mensagem</button>
+            <a id="abrir-whats" class="botao" hidden target="_blank" rel="noopener">Abrir no WhatsApp</a>
           </div>
-          <label for="details">O que precisa planejar?
-            <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: cozinha linear com armários até o teto, acabamento amadeirado claro e ferragens com amortecimento" required></textarea>
-          </label>
-          <button class="button" type="submit" disabled>Preparar pedido de orçamento <span class="arrow" aria-hidden="true"></span></button>
-          <button type="button" class="secondary demo-example" data-example="{&quot;property&quot;: &quot;Mooca, apartamento&quot;, &quot;timeline&quot;: &quot;De 1 a 3 meses&quot;, &quot;dimensions&quot;: &quot;Parede de 3,40 m&quot;, &quot;category&quot;: &quot;Cozinha e gourmet&quot;, &quot;details&quot;: &quot;Mais espaço para guardar itens e iluminação integrada.&quot;}" hidden>Testar com dados fictícios</button>
-          <p id="form-status" role="status"></p>
-          <div id="result" hidden>
-            <label for="message">Prévia do pedido
-              <textarea id="message" rows="8" readonly></textarea>
-            </label>
-            <div class="actions">
-              <button type="button" class="secondary" id="copy">Copiar mensagem</button>
-              <a class="button" id="whatsapp" hidden rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true"></span></a>
-            </div>
-          </div>
-          <noscript>Ative o JavaScript para preparar sua consulta.</noscript>
-        </form>
+        </div>
+        <noscript>Ative o JavaScript para montar a prévia do orçamento.</noscript>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Esquadro</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Demonstração</p>
+        <p>Esquadro Marcenaria é uma marca fictícia criada como vitrine da Konnexy.</p>
       </div>
-    </section>
-  </main>
-  <aside class="wrap studio-end" aria-label="Contato comercial da Konnexy">
-    <div><p class="studio-kicker">UM SITE PARA O SEU NEGÓCIO</p><h2>Gostou deste exemplo?</h2><p>A Konnexy adapta a vitrine à sua marca, ao seu catálogo e ao seu atendimento.</p></div>
-    <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20planejados.">Conversar com a Konnexy</a>
-  </aside>
-  <footer class="wrap footer">
-    <strong>ESQUADRO <span>MÓVEIS PLANEJADOS</span></strong>
-    <p>Marca fictícia. Demonstração de vitrine da Konnexy.</p>
-    <a href="#inicio">Voltar ao topo</a>
-  </footer>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <p><a href="../portfolio/index.html">Ver todas as 9 vitrines</a></p>
+        <p><a href="#inicio">Voltar ao topo</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Projeto real</p>
+        <p><a href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy.%20Vi%20a%20vitrine%20de%20M%C3%B3veis%20Planejados%20e%20quero%20conversar%20sobre%20um%20site%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar com a Konnexy</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Ano</p>
+        <p>© <span data-ano>2026</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="controle-movimento" aria-label="Alternar movimento da abertura" aria-pressed="true">Pausar movimento</button>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

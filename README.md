@@ -7,10 +7,10 @@ Coleção de vitrines responsivas em português seguindo a mesma estrutura edito
 - **Portfólio Konnexy (`./portfolio/index.html`):** índice com os cinco exemplos. As URLs originais das vitrines permanecem disponíveis. Os links comerciais levam à Konnexy; as consultas das demos continuam sem envio.
 
 - **Autopeças (`./index.html`):** Rédea Autopeças — consulta de peças por veículo, ano e motor.
-- **Estética Automotiva (`./estetica-automotiva/index.html`):** Vértice Estética Automotiva — avaliação por veículo, porte e estado da pintura/cabine.
-- **Banho e Tosa / Petshop (`./petshop/index.html`):** Manso Banho & Tosa — agendamento por porte, pelagem e manejo individual.
-- **Nail Designer (`./nail-designer/index.html`):** Traço Fino Nail Studio — escolha de técnica, formato e disponibilidade de horário.
-- **Móveis Planejados (`./moveis-planejados/index.html`):** Esquadro Marcenaria & Planejados — briefing de projeto por ambiente, imóvel e medidas.
+- **Estética Automotiva (`./estetica-automotiva/index.html`):** Vértice Estética Automotiva — abertura cinematográfica em Canvas 2D com sequência de quadros na rolagem, tratamentos em linhas e agendamento de avaliação.
+- **Banho e Tosa / Petshop (`./petshop/index.html`):** Manso Banho & Tosa — abertura cinematográfica em Canvas 2D com sequência de quadros na rolagem, cuidados por pelagem e agendamento individual.
+- **Nail Designer (`./nail-designer/index.html`):** Traço Fino Nail Studio — abertura cinematográfica em Canvas 2D com sequência de quadros na rolagem, técnicas em linhas e reserva de horário.
+- **Móveis Planejados (`./moveis-planejados/index.html`):** Esquadro Marcenaria — abertura cinematográfica em Canvas 2D com sequência de quadros na rolagem, ambientes em linhas e simulador de orçamento.
 - **Ótica (`./oticas/index.html`):** Prisma Ótica — armações, solares, lentes e simulação de visita.
 - **Odontologia (`./dentistas/index.html`):** Clareira Odontologia — opções de avaliação e simulação de horário.
 - **Fisioterapia (`./fisioterapia/index.html`):** Elo Fisioterapia — áreas de atendimento e simulação de avaliação.

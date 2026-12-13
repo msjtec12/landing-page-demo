@@ -2,213 +2,266 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Demonstração Konnexy de vitrine digital para banho e tosa e petshop, com agendamento por porte e pelagem.">
-  <meta name="theme-color" content="#1d2922">
-  <title>Manso Banho &amp; Tosa | Demonstração Konnexy</title>
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="../portfolio/showcase.css">
-  <script src="./site.js" defer></script>
-  <script src="../portfolio/demo-example.js" defer></script>
-  <link rel="stylesheet" href="../portfolio/work-process.css">
-  <link rel="stylesheet" href="../portfolio/motion-engine.css">
-  <link rel="stylesheet" href="../portfolio/journey.css">
-  <script src="../portfolio/journey.js" defer></script>
-  <script src="../portfolio/motion-engine.js" defer></script>
-  <link rel="stylesheet" href="../portfolio/editorial.css">
-  <script src="../portfolio/work-process.js" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Manso Banho &amp; Tosa | Atendimento individual para pets (Demo Konnexy)</title>
+  <meta name="description" content="Vitrine demonstrativa de banho e tosa com abertura cinematográfica na rolagem, cuidados por pelagem e agendamento individual.">
+  <meta property="og:title" content="Manso Banho &amp; Tosa">
+  <meta property="og:description" content="Água morna, secagem no ritmo do animal e atendimento sem gaiolas lotadas.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
 </head>
-<body class="showcase editorial-demo" data-segment="pet">
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <div class="strip showcase-bar">
-    <div class="wrap showcase-bar-inner">
-      <a class="studio-lockup" href="../portfolio/index.html"><strong>konnexy<span>.</span></strong><small>Vitrines demonstrativas</small></a>
-      <div class="studio-actions">
-        <a href="../portfolio/index.html">Ver outras demos</a>
-        <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20petshop.">Quero um site assim</a>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="ribbon">
+  <div class="contem ribbon-inner">
+    <a href="../portfolio/index.html">← Vitrines Konnexy</a>
+    <span>Marca fictícia · Demo 03</span>
+  </div>
+</div>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Manso Banho e Tosa, início">
+    <img src="assets/mark.svg" alt="" width="32" height="32" class="marca-logo">
+    <span class="marca-texto">Manso</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#cuidados">Cuidados</a>
+    <a href="#etapas">Primeira visita</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a href="#visita" class="botao botao--topo">Agendar horário</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="conteudo">
+
+  <section id="inicio" class="cine" style="--altura: 420svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="Cão dourado recebendo banho com espuma suave em cuba de inox" width="1280" height="720" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.33" data-lado="esquerda">
+        <h1>Banho e tosa individual com hora marcada</h1>
+        <p class="apoio">Água morna, secagem no ritmo do animal e atendimento sem gaiolas lotadas.</p>
+        <div class="acoes">
+          <a href="#visita" class="botao">Agendar horário</a>
+          <a href="#cuidados" class="botao botao--secundario">Ver cuidados</a>
+        </div>
+      </div>
+
+      <div class="momento momento--direita" data-de="0.40" data-ate="0.68" data-lado="direita">
+        <p class="destaque">Escovação paciente e acabamento na tesoura respeitando a pelagem e a sensibilidade de cada cão</p>
+      </div>
+
+      <div class="momento" data-de="0.74" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Entrada com horário reservado e aviso assim que seu pet estiver pronto para voltar para casa</p>
+        <a href="#visita" class="botao">Agendar horário</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Jeito de atender">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Um pet por vez na bancada, cosméticos suaves e pausas quando o animal precisa respirar. <span class="tom">Sem pressa na secagem nem espera em fila.</span></p>
+      <p>Filhotes em adaptação e cães idosos recebem manejo calmo e tempo reservado conforme a pelagem e o temperamento.</p>
+    </div>
+  </section>
+
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/pet-pronto.webp" alt="Cão dourado escovado e tranquilo usando lenço após o banho e tosa" width="1280" height="720" loading="lazy">
+  </figure>
+
+  <section id="cuidados" class="secao" data-secao="lista" data-amostra>
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>Cuidados preparados por pelagem</h2>
+        <p>Lista ilustrativa desta demonstração. Duração, valores e horários disponíveis são confirmados pela equipe.</p>
+        <a href="#visita" class="link">Agendar horário</a>
+      </div>
+      <div data-revelar>
+        <p class="lista-grupo">Rotina e acabamento (amostra)</p>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Banho e secagem</h3><p>Água morna, xampu suave sem fragrância forte e escovação completa.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Banho e secagem">Simular horário</a>
+          </li>
+          <li class="item">
+            <div><h3>Tosa higiênica ou da raça</h3><p>Acabamento na tesoura ou máquina ajustado ao conforto do dia a dia.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Tosa higiênica ou da raça">Simular horário</a>
+          </li>
+          <li class="item">
+            <div><h3>Hidratação e desembolo</h3><p>Remoção gradual de nós e subpelo sem puxar a pele em fios longos.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Hidratação e desembolo">Simular horário</a>
+          </li>
+        </ul>
+
+        <p class="lista-grupo">Acolhimento (amostra)</p>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Filhotes e pets idosos</h3><p>Tempo estendido na agenda, apoio antiderrapante e secagem silenciosa.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Filhotes e pets idosos">Simular horário</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="etapas" class="secao" data-secao="passos">
+    <div class="contem">
+      <h2 data-revelar>Como funciona a primeira visita</h2>
+      <ol class="passos" data-revelar>
+        <li><h3>Contar porte e temperamento</h3><p>Você avisa a raça, o estado do pelo e se o pet estranha soprador ou toque nas patas.</p></li>
+        <li><h3>Atender na bancada individual</h3><p>O horário fica reservado só para ele, com lavagem suave e secagem em temperatura amena.</p></li>
+        <li><h3>Avisar na hora de buscar</h3><p>Mandamos mensagem assim que terminar para reduzir o tempo longe de casa.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="espaco" class="secao dupla" data-secao="dupla" data-amostra>
+    <div class="contem dupla-grade">
+      <figure class="dupla-foto" data-revelar>
+        <img src="assets/estudio-pet.webp" alt="Shih Tzu sentado sobre toalha clara em mesa de banho e tosa" width="960" height="640" loading="lazy">
+      </figure>
+      <div data-revelar>
+        <h2>Bancada silenciosa higienizada a cada horário</h2>
+        <p>Instrumentos, toalhas e cuba passam por limpeza entre um atendimento e outro para manter o ambiente calmo e seguro.</p>
+        <dl class="fatos">
+          <dt>Secagem</dt><dd>Fluxo regulado e temperatura morna</dd>
+          <dt>Cosméticos</dt><dd>Linha neutra hipoalergênica</dd>
+          <dt>Espera</dt><dd>Sem gaiolas compartilhadas (amostra)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Dúvidas comuns dos tutores</h2>
+      <div data-revelar>
+        <details class="pergunta">
+          <summary>Precisa levar carteira de vacinação</summary>
+          <p>Sim. Para segurança de todos os animais, pedimos vacinas e antipulgas em dia antes do primeiro atendimento.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Meu cão tem medo do soprador</summary>
+          <p>Avise no agendamento para reservarmos mais tempo com secador em baixa rotação e toalhas aquecidas.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Pelo muito embolado pode ser desembolado no banho</summary>
+          <p>Avaliamos na chegada. Quando o nó está colado à pele, priorizamos o alívio sem dor, combinando o corte antes com o tutor.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita" data-amostra>
+    <div class="contem visita-grade">
+      <div class="visita-dados" data-revelar>
+        <h2>Atendimento e horários</h2>
+        <p>Nesta vitrine fictícia, o formulário monta uma prévia de agendamento para testar como o tutor envia os dados do pet.</p>
+        <dl class="fatos">
+          <dt>Atendimento</dt><dd>Horário reservado por pet (amostra)</dd>
+          <dt>Horário</dt><dd>Terça a sábado, comercial (amostra)</dd>
+          <dt>Consulta</dt><dd>Prévia local sem envio automático</dd>
+        </dl>
+        <p class="aviso-demo">Modo demonstração: use dados fictícios. Configure o WhatsApp real em config.js.</p>
+      </div>
+
+      <form id="simulador-form" class="form" novalidate data-revelar>
+        <h3>Agendar horário do pet</h3>
+        <div class="campo">
+          <label for="f-cuidado">Cuidado desejado</label>
+          <select id="f-cuidado" name="cuidado" required>
+            <option value="">Selecione um cuidado</option>
+            <option>Banho e secagem</option>
+            <option>Tosa higiênica ou da raça</option>
+            <option>Hidratação e desembolo</option>
+            <option>Filhotes e pets idosos</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-porte">Porte do pet</label>
+          <select id="f-porte" name="porte" required>
+            <option value="">Selecione o porte</option>
+            <option>Mini / Pequeno</option>
+            <option>Médio</option>
+            <option>Grande</option>
+            <option>Gigante</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-pet">Pet e tipo de pelagem</label>
+          <input id="f-pet" name="pet" placeholder="Ex.: Shih Tzu com pelo longo" maxlength="70" required>
+        </div>
+        <div class="campo">
+          <label for="f-temperamento">Temperamento ou saúde (opcional)</label>
+          <input id="f-temperamento" name="temperamento" placeholder="Ex.: idoso, sensível ao soprador" maxlength="60">
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-detalhes">Observações e preferência de horário</label>
+          <textarea id="f-detalhes" name="detalhes" rows="3" maxlength="250" placeholder="Ex.: alguns nós atrás das orelhas; preferência por quinta de manhã" required></textarea>
+        </div>
+        <button type="submit" class="botao">Agendar horário</button>
+        <button type="button" class="botao botao--secundario" data-exemplo>Preencher com exemplo</button>
+        <p id="form-status" class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+        <div id="resultado" class="resultado" hidden>
+          <div class="campo campo--inteiro">
+            <label for="previa-mensagem">Prévia da mensagem</label>
+            <textarea id="previa-mensagem" rows="6" readonly></textarea>
+          </div>
+          <div class="acoes">
+            <button type="button" id="copiar-previa" class="botao botao--secundario">Copiar mensagem</button>
+            <a id="abrir-whats" class="botao" hidden target="_blank" rel="noopener">Abrir no WhatsApp</a>
+          </div>
+        </div>
+        <noscript>Ative o JavaScript para montar a prévia do agendamento.</noscript>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Manso</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Demonstração</p>
+        <p>Manso Banho e Tosa é uma marca fictícia criada como vitrine da Konnexy.</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <p><a href="../portfolio/index.html">Ver todas as 9 vitrines</a></p>
+        <p><a href="#inicio">Voltar ao topo</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Projeto real</p>
+        <p><a href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy.%20Vi%20a%20vitrine%20de%20Petshop%20e%20quero%20conversar%20sobre%20um%20site%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar com a Konnexy</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Ano</p>
+        <p>© <span data-ano>2026</span></p>
       </div>
     </div>
   </div>
+</footer>
 
-  <header class="wrap header">
-    <a class="brand" href="#inicio" aria-label="Manso Banho e Tosa, início">
-      <img src="./assets/mark.svg" alt="" width="40" height="40">
-      <span>MANSO<small>BANHO &amp; TOSA</small></span>
-    </a>
-    <nav aria-label="Navegação">
-      <a href="#cuidados">Cuidados</a>
-      <a href="#consulta">Agendamento <span class="arrow" aria-hidden="true"></span></a>
-    </nav>
-  </header>
+<button type="button" class="controle-movimento" aria-label="Alternar movimento da abertura" aria-pressed="true">Pausar movimento</button>
 
-  <main id="conteudo">
-    <div class="hero-reel motion-hero" id="inicio" data-motion-scene="pet-intro">
-      <section class="hero" aria-labelledby="hero-title" data-motion-stage>
-        <div class="hero-copy" data-motion-part="copy">
-          <p class="eyebrow"><span></span> 03 / BANHO E TOSA</p>
-          <h1 id="hero-title">Banho e tosa<br><em>no ritmo do seu pet.</em></h1>
-          <p>Conte o porte e o tipo de pelagem. Se o pet é filhote, idoso ou sensível ao soprador, avise a equipe antes da visita.</p>
-          <a class="button" href="#consulta">Consultar horário <span class="arrow" aria-hidden="true"></span></a>
-          <a class="process-jump" href="#guia">Escolher cuidado <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="motion-gallery">
-          <figure class="plate hero-photo">
-            <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/pet.webp"
-              srcset="../portfolio/covers/pet-640.webp 640w, ../portfolio/covers/pet-960.webp 960w, ../portfolio/covers/pet.webp 1536w"
-              sizes="100vw"
-              alt="Shih Tzu sentado sobre uma toalha em um estúdio de banho e tosa" width="1536" height="1024" fetchpriority="high" decoding="async">
-            <span class="motion-reveal" data-motion-part="reveal" data-motion-pending aria-hidden="true">
-              <img data-motion-src="../portfolio/covers/pet-reveal.webp" alt="" width="960" height="540" decoding="async">
-            </span>
-          </figure>
-        </div>
-        <p class="editorial-hint" aria-hidden="true">Role para acompanhar a escovação <span>↓</span></p>
-        <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
-      </section>
-    </div>
-
-    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
-      <div class="guide-head"><p class="studio-kicker">GUIA DE CUIDADO</p><h2 id="guia-title">Cuidado no ritmo de cada pet</h2><p>Porte, pelagem e sensibilidade ao soprador ajudam a preparar o atendimento antes da visita.</p></div>
-      <ul class="guide-list"><li><a href="#consulta" data-category="Banho e secagem"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Banho de rotina</strong><span>Para organizar banho e secagem.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Tosa higiênica ou da raça"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Tosa e acabamento</strong><span>Da higiene ao corte da raça.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Filhotes e pets idosos"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Adaptação e cuidado</strong><span>Para filhotes, idosos ou cães sensíveis.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
-    </section>
-    <div class="process">
-      <ol class="wrap">
-        <li><b>01</b> Conte sobre o pet</li>
-        <li><b>02</b> Escolha o cuidado</li>
-        <li><b>03</b> Combine o horário</li>
-      </ol>
-    </div>
-
-    <section id="cuidados" class="wrap parts" aria-labelledby="parts-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span></span> Linhas de cuidado</p>
-          <h2 id="parts-title">O que seu pet precisa?</h2>
-        </div>
-        <p>Escolha um cuidado para adiantar a conversa. Duração, valores e horários são confirmados pela equipe.</p>
-      </div>
-      <div class="catalog">
-        <a href="#consulta" data-category="Banho e secagem">
-          <span>01 / ROTINA</span>
-          <h3>Banho e secagem</h3>
-          <p>Água morna, produtos hipoalergênicos e escovação.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Tosa higiênica ou da raça">
-          <span>02 / ACABAMENTO</span>
-          <h3>Tosa higiênica ou da raça</h3>
-          <p>Corte na tesoura ou máquina adaptado ao conforto.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Hidratação e desembolo">
-          <span>03 / TRATAMENTO</span>
-          <h3>Hidratação e desembolo</h3>
-          <p>Recuperação de fios longos, nós e remoção de subpelo.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Filhotes e pets idosos">
-          <span>04 / ACOLHIMENTO</span>
-          <h3>Filhotes e pets idosos</h3>
-          <p>Manejo pausado com tempo estendido e menos ruído.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-      </div>
-    </section>
-
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="pet" data-cinema data-cinema-flow>
-      <div class="cinema-scene">
-        <figure class="hero-film cinema-film">
-          <video class="work-video" src="../portfolio/process-media/pet.mp4" poster="../portfolio/process-media/pet.webp" width="1280" height="720" preload="none" playsinline muted controls aria-label="Banho, escovação e tosa"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
-          <figcaption>
-            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
-            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
-            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
-          </figcaption>
-          <div class="work-progress" aria-hidden="true"></div>
-        </figure>
-        <header class="wrap work-heading">
-          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-          <h2 id="work-title">Do banho ao pelo escovado</h2>
-        </header>
-        <div class="wrap">
-          <ol class="work-steps" id="etapas-processo">
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Banhar</h3><p>O banho e o enxágue são feitos com cuidado, respeitando o ritmo do pet.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Escovar</h3><p>Depois da secagem, a escovação organiza a pelagem.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Finalizar</h3><p>Os últimos ajustes de tosa completam o cuidado antes da entrega ao tutor.</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-    <section id="consulta" class="quote" aria-labelledby="quote-title">
-      <div class="wrap quote-grid">
-        <div>
-          <p class="eyebrow"><span></span> Atendimento sob medida</p>
-          <h2 id="quote-title" tabindex="-1">Consulta de banho e tosa</h2>
-          <p>Saber se há nós no pelo ou sensibilidade ao soprador ajuda a reservar o tempo certo, sem pressa nem estresse.</p>
-          <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
-        </div>
-        <form id="quote-form" aria-describedby="form-note">
-          <div class="row">
-            <label for="pet">Pet e tipo de pelagem
-              <input id="pet" name="pet" placeholder="Ex.: Cão SRD, pelo médio / Shih Tzu" maxlength="70" required>
-            </label>
-            <label for="size">Porte
-              <select id="size" name="size" required>
-                <option value="">Selecione</option>
-                <option>Mini / Pequeno</option>
-                <option>Médio</option>
-                <option>Grande</option>
-                <option>Gigante</option>
-              </select>
-            </label>
-          </div>
-          <div class="row">
-            <label for="care">Temperamento ou saúde <small>(opcional)</small>
-              <input id="care" name="care" placeholder="Ex.: idoso, sensível ao soprador" maxlength="60">
-            </label>
-            <label for="category">Cuidado desejado
-              <select id="category" name="category">
-                <option value="">Selecione (opcional)</option>
-                <option>Banho e secagem</option>
-                <option>Tosa higiênica ou da raça</option>
-                <option>Hidratação e desembolo</option>
-                <option>Filhotes e pets idosos</option>
-                <option>Outro</option>
-              </select>
-            </label>
-          </div>
-          <label for="details">Observações e preferência de horário <small>(opcional)</small>
-            <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: alguns nós atrás das orelhas; preferência por quinta pela manhã"></textarea>
-          </label>
-          <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
-          <button type="button" class="secondary demo-example" data-example="{&quot;pet&quot;: &quot;Shih Tzu com pelo longo&quot;, &quot;size&quot;: &quot;Mini / Pequeno&quot;, &quot;care&quot;: &quot;Sensível ao soprador&quot;, &quot;category&quot;: &quot;Banho e secagem&quot;, &quot;details&quot;: &quot;Prefiro sábado de manhã.&quot;}" hidden>Testar com dados fictícios</button>
-          <p id="form-status" role="status"></p>
-          <div id="result" hidden>
-            <label for="message">Mensagem da consulta
-              <textarea id="message" rows="8" readonly></textarea>
-            </label>
-            <div class="actions">
-              <button type="button" class="secondary" id="copy">Copiar mensagem</button>
-              <a class="button" id="whatsapp" hidden rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true"></span></a>
-            </div>
-          </div>
-          <noscript>Ative o JavaScript para preparar sua consulta.</noscript>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <aside class="wrap studio-end" aria-label="Contato comercial da Konnexy">
-    <div><p class="studio-kicker">UM SITE PARA O SEU NEGÓCIO</p><h2>Gostou deste exemplo?</h2><p>A Konnexy adapta a vitrine à sua marca, ao seu catálogo e ao seu atendimento.</p></div>
-    <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20petshop.">Conversar com a Konnexy</a>
-  </aside>
-  <footer class="wrap footer">
-    <strong>MANSO <span>BANHO &amp; TOSA</span></strong>
-    <p>Marca fictícia. Demonstração de vitrine da Konnexy.</p>
-    <a href="#inicio">Voltar ao topo</a>
-  </footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

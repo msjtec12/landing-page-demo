@@ -2,213 +2,271 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Demonstração Konnexy de vitrine digital para estética automotiva, com avaliação por veículo e agendamento.">
-  <meta name="theme-color" content="#162026">
-  <title>Vértice Estética Automotiva | Demonstração Konnexy</title>
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="../portfolio/showcase.css">
-  <script src="./site.js" defer></script>
-  <script src="../portfolio/demo-example.js" defer></script>
-  <link rel="stylesheet" href="../portfolio/work-process.css">
-  <link rel="stylesheet" href="../portfolio/motion-engine.css">
-  <link rel="stylesheet" href="../portfolio/journey.css">
-  <script src="../portfolio/journey.js" defer></script>
-  <script src="../portfolio/motion-engine.js" defer></script>
-  <link rel="stylesheet" href="../portfolio/editorial.css">
-  <script src="../portfolio/work-process.js" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Vértice Estética Automotiva | Polimento e vitrificação (Demo Konnexy)</title>
+  <meta name="description" content="Vitrine demonstrativa de estética automotiva com abertura cinematográfica na rolagem, tratamentos em linhas e agendamento de avaliação.">
+  <meta property="og:title" content="Vértice Estética Automotiva">
+  <meta property="og:description" content="Lavagem técnica, polimento e vitrificação avaliados conforme o verniz do carro.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#0e1215">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
 </head>
-<body class="showcase editorial-demo" data-segment="detail">
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <div class="strip showcase-bar">
-    <div class="wrap showcase-bar-inner">
-      <a class="studio-lockup" href="../portfolio/index.html"><strong>konnexy<span>.</span></strong><small>Vitrines demonstrativas</small></a>
-      <div class="studio-actions">
-        <a href="../portfolio/index.html">Ver outras demos</a>
-        <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20est%C3%A9tica%20automotiva.">Quero um site assim</a>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="ribbon">
+  <div class="contem ribbon-inner">
+    <a href="../portfolio/index.html">← Vitrines Konnexy</a>
+    <span>Marca fictícia · Demo 02</span>
+  </div>
+</div>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Vértice Estética Automotiva, início">
+    <img src="assets/mark.svg" alt="" width="32" height="32" class="marca-logo">
+    <span class="marca-texto">Vértice</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#servicos">Tratamentos</a>
+    <a href="#etapas">Avaliação</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a href="#visita" class="botao botao--topo">Agendar avaliação</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="conteudo">
+
+  <section id="inicio" class="cine" style="--altura: 420svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="Pré-lavagem técnica sobre capô grafite sob iluminação de inspeção" width="1280" height="720" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.32" data-lado="esquerda">
+        <h1>Estética automotiva técnica com hora marcada</h1>
+        <p class="apoio">Lavagem neutra, polimento sob luz de inspeção e vitrificação avaliados conforme o verniz do carro.</p>
+        <div class="acoes">
+          <a href="#visita" class="botao">Agendar avaliação</a>
+          <a href="#servicos" class="botao botao--secundario">Ver tratamentos</a>
+        </div>
+      </div>
+
+      <div class="momento" data-de="0.38" data-ate="0.66" data-lado="esquerda">
+        <p class="destaque">Correção com politriz roto-orbital guiada por iluminação linear para nivelar marcas de lavagem</p>
+      </div>
+
+      <div class="momento" data-de="0.73" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Revestimento cerâmico aplicado por painel com cura controlada em box fechado</p>
+        <a href="#visita" class="botao">Agendar avaliação</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Critério técnico">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Leitura do verniz antes da politriz, pré-lavagem sem atrito e química neutra para cada material. <span class="tom">Sem pacotes padronizados para todo carro.</span></p>
+      <p>Cada pintura reage de um jeito conforme a espessura, a cor e o histórico de lavagens. A avaliação define o tempo real de estúdio.</p>
+    </div>
+  </section>
+
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/reflexo-ceramico.webp" alt="Aplicação manual de revestimento cerâmico em lateral de carro escuro com reflexo nítido" width="1280" height="720" loading="lazy">
+  </figure>
+
+  <section id="servicos" class="secao" data-secao="lista" data-amostra>
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>Tratamentos feitos no estúdio</h2>
+        <p>Lista ilustrativa desta demonstração. Duração de serviço e valores são confirmados após a avaliação do veículo.</p>
+        <a href="#visita" class="link">Agendar avaliação</a>
+      </div>
+      <div data-revelar>
+        <p class="lista-grupo">Pintura e exterior (amostra)</p>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Lavagem técnica detalhada</h3><p>Pré-lavagem com espuma neutra, descontaminação de rodas, caixas de roda e selante.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Lavagem técnica detalhada">Simular avaliação</a>
+          </li>
+          <li class="item">
+            <div><h3>Polimento técnico</h3><p>Nivelamento controlado para reduzir marcas circulares, riscos leves e oxidação.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Polimento técnico">Simular avaliação</a>
+          </li>
+          <li class="item">
+            <div><h3>Vitrificação cerâmica</h3><p>Camada hidrofóbica de proteção para verniz, vidros e plásticos externos.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Vitrificação cerâmica">Simular avaliação</a>
+          </li>
+        </ul>
+
+        <p class="lista-grupo">Cabine (amostra)</p>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Higienização interna</h3><p>Limpeza de carpetes, teto, plásticos foscos e dutos sem brilho oleoso.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Higienização interna">Simular avaliação</a>
+          </li>
+          <li class="item">
+            <div><h3>Limpeza e hidratação de couro</h3><p>Remoção de brilho acumulado e proteção fosca para bancos e volante.</p></div>
+            <a class="link item-acao" href="#visita" data-selecionar-item="Limpeza e hidratação de couro">Simular avaliação</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="etapas" class="secao" data-secao="passos">
+    <div class="contem">
+      <h2 data-revelar>Como funciona a primeira avaliação</h2>
+      <ol class="passos" data-revelar>
+        <li><h3>Enviar modelo e objetivo</h3><p>Você informa o carro, o porte e o que deseja corrigir ou proteger na pintura ou cabine.</p></li>
+        <li><h3>Inspecionar verniz sob luz</h3><p>Conferimos marcas de lavagem, retoques antigos e material dos bancos no box de inspeção.</p></li>
+        <li><h3>Executar no tempo do protocolo</h3><p>O veículo permanece em vaga reservada até a revisão final sob luz neutra.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="estudio" class="secao dupla" data-secao="dupla" data-amostra>
+    <div class="contem dupla-grade">
+      <figure class="dupla-foto" data-revelar>
+        <img src="assets/capo-inspecao.webp" alt="Capô de carro grafite recém-polido refletindo barras de iluminação do estúdio" width="960" height="640" loading="lazy">
+      </figure>
+      <div data-revelar>
+        <h2>Box individual com luz de inspeção</h2>
+        <p>O ambiente fechado evita poeira durante a cura de selantes e vitrificadores e permite enxergar imperfeições antes da entrega.</p>
+        <dl class="fatos">
+          <dt>Iluminação</dt><dd>Barras de inspeção em múltiplos ângulos</dd>
+          <dt>Química</dt><dd>Produtos neutros para verniz e acabamento fosco interno</dd>
+          <dt>Entrega</dt><dd>Conferência conjunta do carro na retirada (amostra)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Dúvidas antes de levar o carro</h2>
+      <div data-revelar>
+        <details class="pergunta">
+          <summary>Quanto tempo o carro fica no estúdio</summary>
+          <p>Depende do serviço e do porte. Uma lavagem detalhada leva horas; polimento técnico e vitrificação exigem diária reservada para cura.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Carro zero-quilômetro precisa de polimento</summary>
+          <p>Nem sempre. Muitas vezes uma descontaminação e um refino leve bastam antes de aplicar a proteção cerâmica.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Os bancos saem úmidos após a higienização</summary>
+          <p>Não. Trabalhamos com extração controlada e secagem assistida antes da entrega.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita" data-amostra>
+    <div class="contem visita-grade">
+      <div class="visita-dados" data-revelar>
+        <h2>Atendimento e agendamento</h2>
+        <p>Nesta vitrine fictícia, o formulário monta uma prévia de pedido para testar como o cliente solicita horário.</p>
+        <dl class="fatos">
+          <dt>Atendimento</dt><dd>Hora marcada por vaga em box (amostra)</dd>
+          <dt>Horário</dt><dd>Segunda a sábado, comercial (amostra)</dd>
+          <dt>Consulta</dt><dd>Prévia local sem envio automático</dd>
+        </dl>
+        <p class="aviso-demo">Modo demonstração: use dados fictícios. Configure o WhatsApp real em config.js.</p>
+      </div>
+
+      <form id="simulador-form" class="form" novalidate data-revelar>
+        <h3>Agendar avaliação do veículo</h3>
+        <div class="campo">
+          <label for="f-servico">Tratamento de interesse</label>
+          <select id="f-servico" name="servico" required>
+            <option value="">Selecione um tratamento</option>
+            <option>Lavagem técnica detalhada</option>
+            <option>Polimento técnico</option>
+            <option>Vitrificação cerâmica</option>
+            <option>Higienização interna</option>
+            <option>Limpeza e hidratação de couro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-porte">Porte do veículo</label>
+          <select id="f-porte" name="porte" required>
+            <option value="">Selecione o porte</option>
+            <option>Hatch / Compacto</option>
+            <option>Sedã</option>
+            <option>SUV / Caminhonete</option>
+            <option>Utilitário</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-veiculo">Modelo do veículo</label>
+          <input id="f-veiculo" name="veiculo" placeholder="Ex.: Jeep Compass" maxlength="70" required>
+        </div>
+        <div class="campo">
+          <label for="f-cor">Cor ou acabamento (opcional)</label>
+          <input id="f-cor" name="cor" placeholder="Ex.: Preto perolizado" maxlength="50">
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-detalhes">Estado atual ou objetivo</label>
+          <textarea id="f-detalhes" name="detalhes" rows="3" maxlength="250" placeholder="Ex.: marcas circulares de lavagem no capô e limpeza dos bancos" required></textarea>
+        </div>
+        <button type="submit" class="botao">Agendar avaliação</button>
+        <button type="button" class="botao botao--secundario" data-exemplo>Preencher com exemplo</button>
+        <p id="form-status" class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+        <div id="resultado" class="resultado" hidden>
+          <div class="campo campo--inteiro">
+            <label for="previa-mensagem">Prévia da mensagem</label>
+            <textarea id="previa-mensagem" rows="6" readonly></textarea>
+          </div>
+          <div class="acoes">
+            <button type="button" id="copiar-previa" class="botao botao--secundario">Copiar mensagem</button>
+            <a id="abrir-whats" class="botao" hidden target="_blank" rel="noopener">Abrir no WhatsApp</a>
+          </div>
+        </div>
+        <noscript>Ative o JavaScript para montar a prévia da avaliação.</noscript>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Vértice</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Demonstração</p>
+        <p>Vértice Estética Automotiva é uma marca fictícia criada como vitrine da Konnexy.</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <p><a href="../portfolio/index.html">Ver todas as 9 vitrines</a></p>
+        <p><a href="#inicio">Voltar ao topo</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Projeto real</p>
+        <p><a href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy.%20Vi%20a%20vitrine%20de%20Est%C3%A9tica%20Automotiva%20e%20quero%20conversar%20sobre%20um%20site%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar com a Konnexy</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Ano</p>
+        <p>© <span data-ano>2026</span></p>
       </div>
     </div>
   </div>
+</footer>
 
-  <header class="wrap header">
-    <a class="brand" href="#inicio" aria-label="Vértice Estética Automotiva, início">
-      <img src="./assets/mark.svg" alt="" width="40" height="40">
-      <span>VÉRTICE<small>ESTÉTICA AUTOMOTIVA</small></span>
-    </a>
-    <nav aria-label="Navegação">
-      <a href="#servicos">Serviços</a>
-      <a href="#consulta">Avaliação <span class="arrow" aria-hidden="true"></span></a>
-    </nav>
-  </header>
+<button type="button" class="controle-movimento" aria-label="Alternar movimento da abertura" aria-pressed="true">Pausar movimento</button>
 
-  <main id="conteudo">
-    <div class="hero-reel motion-hero" id="inicio" data-motion-scene="detail-intro">
-      <section class="hero" aria-labelledby="hero-title" data-motion-stage>
-        <div class="hero-copy" data-motion-part="copy">
-          <p class="eyebrow"><span></span> 02 / CUIDADO AUTOMOTIVO</p>
-          <h1 id="hero-title">O tratamento certo<br><em>para o seu carro.</em></h1>
-          <p>Comece pelo que quer resolver: recuperar o brilho, proteger a pintura ou cuidar do interior. A avaliação define o serviço.</p>
-          <a class="button" href="#consulta">Preparar avaliação <span class="arrow" aria-hidden="true"></span></a>
-          <a class="process-jump" href="#guia">Escolher tratamento <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="motion-gallery">
-          <figure class="plate hero-photo">
-            <img class="motion-product" data-motion-part="photo" src="../portfolio/covers/detail.webp"
-              srcset="../portfolio/covers/detail-640.webp 640w, ../portfolio/covers/detail-960.webp 960w, ../portfolio/covers/detail.webp 1536w"
-              sizes="100vw"
-              alt="Capô de carro grafite polido sob luzes de inspeção" width="1536" height="1024" fetchpriority="high" decoding="async">
-            <span class="motion-reveal" data-motion-part="reveal" data-motion-pending aria-hidden="true">
-              <img data-motion-src="../portfolio/covers/detail-reveal.webp" alt="" width="960" height="540" decoding="async">
-            </span>
-          </figure>
-        </div>
-        <p class="editorial-hint" aria-hidden="true">Role para revelar o polimento <span>↓</span></p>
-        <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
-      </section>
-    </div>
-
-    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
-      <div class="guide-head"><p class="studio-kicker">POR RESULTADO</p><h2 id="guia-title">Comece pelo resultado</h2><p>Marcas de lavagem, perda de brilho ou sujeira no interior? Escolha pelo que você percebe no carro.</p></div>
-      <ul class="guide-list"><li><a href="#consulta" data-category="Polimento técnico"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Recuperar o brilho</strong><span>Marcas de lavagem e perda de brilho.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Vitrificação"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Proteger a pintura</strong><span>Acabamento mais fácil de manter.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Higienização interna"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Renovar o interior</strong><span>Manchas, odores ou sujeira acumulada.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
-    </section>
-    <div class="process">
-      <ol class="wrap">
-        <li><b>01</b> Informe o veículo e porte</li>
-        <li><b>02</b> Descreva o estado atual</li>
-        <li><b>03</b> Agende a avaliação</li>
-      </ol>
-    </div>
-
-    <section id="servicos" class="wrap parts" aria-labelledby="parts-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span></span> Tratamentos</p>
-          <h2 id="parts-title">O que seu carro precisa?</h2>
-        </div>
-        <p>Escolha uma linha para adiantar sua avaliação. Tempo de estúdio, valores e agenda são confirmados pela equipe.</p>
-      </div>
-      <div class="catalog">
-        <a href="#consulta" data-category="Lavagem técnica">
-          <span>01 / EXTERIOR</span>
-          <h3>Lavagem técnica</h3>
-          <p>Pré-lavagem neutra, rodas, caixas de roda e selante.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Polimento técnico">
-          <span>02 / PINTURA</span>
-          <h3>Polimento técnico</h3>
-          <p>Correção de micro-riscos, marcas de lavagem e brilho.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Vitrificação">
-          <span>03 / PROTEÇÃO</span>
-          <h3>Vitrificação</h3>
-          <p>Revestimento cerâmico para verniz, vidros e plásticos.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Higienização interna">
-          <span>04 / CABINE</span>
-          <h3>Higienização interna</h3>
-          <p>Limpeza profunda de bancos, couro, teto e carpetes.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-      </div>
-    </section>
-
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="detail" data-cinema data-cinema-flow>
-      <div class="cinema-scene">
-        <figure class="hero-film cinema-film">
-          <video class="work-video" src="../portfolio/process-media/detail.mp4" poster="../portfolio/process-media/detail.webp" width="1280" height="720" preload="none" playsinline muted controls aria-label="Lavagem, polimento e proteção"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
-          <figcaption>
-            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
-            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
-            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
-          </figcaption>
-          <div class="work-progress" aria-hidden="true"></div>
-        </figure>
-        <header class="wrap work-heading">
-          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-          <h2 id="work-title">Do diagnóstico ao acabamento</h2>
-        </header>
-        <div class="wrap">
-          <ol class="work-steps" id="etapas-processo">
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Inspecionar a pintura</h3><p>A iluminação de inspeção ajuda a ver as marcas da superfície.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Tratar a superfície</h3><p>O tratamento é escolhido conforme o estado da pintura e o resultado desejado.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir o reflexo</h3><p>A peça é revisada sob luz para avaliar o acabamento.</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-    <section id="consulta" class="quote" aria-labelledby="quote-title">
-      <div class="wrap quote-grid">
-        <div>
-          <p class="eyebrow"><span></span> Avaliação sem fila</p>
-          <h2 id="quote-title" tabindex="-1">Consulta de avaliação</h2>
-          <p>Quanto mais detalhes sobre a pintura ou o interior, mais precisa fica a indicação do protocolo e do tempo de estúdio.</p>
-          <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
-        </div>
-        <form id="quote-form" aria-describedby="form-note">
-          <div class="row">
-            <label for="vehicle">Modelo do veículo
-              <input id="vehicle" name="vehicle" placeholder="Ex.: Jeep Compass" maxlength="70" required>
-            </label>
-            <label for="size">Porte
-              <select id="size" name="size" required>
-                <option value="">Selecione</option>
-                <option>Hatch / Compacto</option>
-                <option>Sedã</option>
-                <option>SUV / Caminhonete</option>
-                <option>Utilitário</option>
-              </select>
-            </label>
-          </div>
-          <div class="row">
-            <label for="color">Cor / acabamento <small>(opcional)</small>
-              <input id="color" name="color" placeholder="Ex.: Preto perolizado" maxlength="50">
-            </label>
-            <label for="category">Serviço de interesse
-              <select id="category" name="category">
-                <option value="">Selecione (opcional)</option>
-                <option>Lavagem técnica</option>
-                <option>Polimento técnico</option>
-                <option>Vitrificação</option>
-                <option>Higienização interna</option>
-                <option>Outro</option>
-              </select>
-            </label>
-          </div>
-          <label for="details">Estado atual ou objetivo
-            <textarea id="details" name="details" rows="3" maxlength="250" placeholder="Ex.: marcas circulares de lavagem no capô e hidratação dos bancos de couro" required></textarea>
-          </label>
-          <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
-          <button type="button" class="secondary demo-example" data-example="{&quot;vehicle&quot;: &quot;Jeep Compass&quot;, &quot;size&quot;: &quot;SUV / Caminhonete&quot;, &quot;color&quot;: &quot;Preto&quot;, &quot;category&quot;: &quot;Polimento técnico&quot;, &quot;details&quot;: &quot;Marcas de lavagem no capô.&quot;}" hidden>Testar com dados fictícios</button>
-          <p id="form-status" role="status"></p>
-          <div id="result" hidden>
-            <label for="message">Mensagem da consulta
-              <textarea id="message" rows="8" readonly></textarea>
-            </label>
-            <div class="actions">
-              <button type="button" class="secondary" id="copy">Copiar mensagem</button>
-              <a class="button" id="whatsapp" hidden rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true"></span></a>
-            </div>
-          </div>
-          <noscript>Ative o JavaScript para preparar sua consulta.</noscript>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <aside class="wrap studio-end" aria-label="Contato comercial da Konnexy">
-    <div><p class="studio-kicker">UM SITE PARA O SEU NEGÓCIO</p><h2>Gostou deste exemplo?</h2><p>A Konnexy adapta a vitrine à sua marca, ao seu catálogo e ao seu atendimento.</p></div>
-    <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20est%C3%A9tica%20automotiva.">Conversar com a Konnexy</a>
-  </aside>
-  <footer class="wrap footer">
-    <strong>VÉRTICE <span>ESTÉTICA AUTOMOTIVA</span></strong>
-    <p>Marca fictícia. Demonstração de vitrine da Konnexy.</p>
-    <a href="#inicio">Voltar ao topo</a>
-  </footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
