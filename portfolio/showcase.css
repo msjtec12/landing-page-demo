@@ -121,3 +121,5 @@
 [data-segment=optica]{--sector:#ead7bd;--sector-dark:#75421d}
 [data-segment=dental]{--sector:#d4ebe4;--sector-dark:#006053}
 [data-segment=fisio]{--sector:#eedff0;--sector-dark:#633d7c}
+[data-segment=cafe]{--sector:#ead8c7;--sector-dark:#6e3b1e}
+.portfolio-grid:has(> :nth-child(9):last-child) .demo-card:nth-child(-n+2){grid-column:span 2}
