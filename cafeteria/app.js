@@ -4,24 +4,8 @@
   const S = window.SITE || {};
   const mqCelular = window.matchMedia("(max-width: 760px)");
   const root = document.documentElement;
-
-  let movimentoDesligado = false;
-  try {
-    movimentoDesligado = sessionStorage.getItem("torra-clara:movimento") === "off";
-  } catch {}
-
-  const movimentoAtivo = () => !movimentoDesligado;
-
-  const btnMov = document.querySelector(".controle-movimento");
-  const atualizarBotaoMov = () => {
-    const ativo = movimentoAtivo();
-    root.dataset.movimento = ativo ? "on" : "off";
-    if (btnMov) {
-      btnMov.textContent = ativo ? "Pausar movimento" : "Ativar movimento";
-      btnMov.setAttribute("aria-pressed", String(ativo));
-    }
-  };
-  atualizarBotaoMov();
+  const movimentoAtivo = () => true;
+  root.dataset.movimento = "on";
 
   /* ── Montagem reversivel da imagem em 4 partes no scroll (sem video) ───── */
   const cine = document.querySelector(".cine");
@@ -130,30 +114,10 @@
     }
 
     window.addEventListener("scroll", agendar, { passive: true });
-    window.addEventListener("resize", () => { if (movimentoAtivo()) aplicarMontagem(atual); }, { passive: true });
+    window.addEventListener("resize", () => { aplicarMontagem(atual); }, { passive: true });
 
-    if (btnMov) {
-      btnMov.addEventListener("click", () => {
-        movimentoDesligado = movimentoAtivo();
-        try { sessionStorage.setItem("torra-clara:movimento", movimentoDesligado ? "off" : "on"); } catch {}
-        atualizarBotaoMov();
-        if (movimentoAtivo()) {
-          atual = progressoScroll();
-          aplicarMontagem(atual);
-          agendar();
-        } else {
-          if (raf) { cancelAnimationFrame(raf); raf = 0; }
-          limparEstilosMontagem();
-        }
-      });
-    }
-
-    if (movimentoAtivo()) {
-      atual = progressoScroll();
-      aplicarMontagem(atual);
-    } else {
-      limparEstilosMontagem();
-    }
+    atual = progressoScroll();
+    aplicarMontagem(atual);
   }
 
   /* ── Topo, menu mobile e revelacao discreta ───────────────────────────── */

@@ -2,37 +2,19 @@
 
 (() => {
   const pref = new EventTarget();
-  const key = 'konnexy-demo:motion';
-  let choice;
-  try { choice = sessionStorage.getItem(key); } catch {}
   Object.defineProperty(pref, 'matches', {
-    get: () => choice !== 'off'
+    get: () => true
   });
   window.konnexyMotion = pref;
 
   const root = document.documentElement;
-  const button = document.createElement('button');
-  button.className = 'journey-toggle';
-  button.type = 'button';
-  button.setAttribute('aria-label', 'Movimento das vitrines');
   const track = document.createElement('span');
   track.className = 'journey-track';
   track.setAttribute('aria-hidden', 'true');
   const fill = document.createElement('span');
   track.append(fill);
-  document.body.append(track, button);
-  const updateMode = () => {
-    root.dataset.kxMotion = pref.matches ? 'on' : 'off';
-    button.textContent = pref.matches ? 'Movimento ligado' : 'Ativar movimento';
-    button.setAttribute('aria-pressed', String(pref.matches));
-    pref.dispatchEvent(new Event('change'));
-  };
-  button.addEventListener('click', () => {
-    choice = pref.matches ? 'off' : 'on';
-    try { sessionStorage.setItem(key, choice); } catch {}
-    updateMode();
-  });
-  updateMode();
+  document.body.append(track);
+  root.dataset.kxMotion = 'on';
 
   const groups = [
     ['#guia', '.guide-head', '.guide-list li'],

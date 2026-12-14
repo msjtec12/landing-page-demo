@@ -2,40 +2,22 @@
   "use strict";
 
   const S = window.SITE || {};
-  const mqReduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mqCelular = window.matchMedia("(max-width: 760px)");
   const root = document.documentElement;
+  const topo = document.querySelector(".topo");
 
-  let escolhaUsuario = null;
-  try {
-    escolhaUsuario = sessionStorage.getItem("vertice:movimento");
-  } catch {}
-
-  const movimentoAtivo = () => {
-    if (escolhaUsuario === "off") return false;
-    if (escolhaUsuario === "on") return true;
-    return !mqReduzir.matches;
-  };
-
-  const btnMov = document.querySelector(".controle-movimento");
-  const atualizarBotaoMov = () => {
-    const ativo = movimentoAtivo();
-    root.dataset.movimento = ativo ? "on" : "off";
-    if (btnMov) {
-      btnMov.textContent = ativo ? "Pausar movimento" : "Ativar movimento";
-      btnMov.setAttribute("aria-pressed", String(ativo));
-    }
-  };
-  atualizarBotaoMov();
+  root.dataset.movimento = "on";
 
   /* ── Rolagem que toca o filme (Canvas 2D) ─────────────────────────────── */
   const cine = document.querySelector(".cine");
+  const palco = cine && cine.querySelector(".cine-palco");
   const canvas = cine && cine.querySelector(".cine-canvas");
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
     const total = S.frames.total;
-    const padrao = mqCelular.matches ? S.frames.mobile : S.frames.desktop;
-    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
+    let modoMobile = mqCelular.matches;
+    const padraoAtual = () => (modoMobile ? S.frames.mobile : S.frames.desktop);
+    const src = (i) => padraoAtual().replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
     const momentos = [...cine.querySelectorAll(".momento")];
 
@@ -44,7 +26,6 @@
     let desenhado = -1;
     let raf = 0;
     let visivel = true;
-    let filaIniciada = false;
     let ladoAtual = "";
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth > 0;
@@ -58,7 +39,6 @@
     };
 
     const desenhar = (i, forcar) => {
-      if (!movimentoAtivo()) return;
       const j = maisProximo(i);
       if (j < 0 || (j === desenhado && !forcar)) return;
       const img = quadros[j];
@@ -72,24 +52,23 @@
       canvas.classList.add("pronto");
     };
 
-    const carregar = (i) => {
-      if (quadros[i]) return quadros[i];
+    const carregar = (i, substituir) => {
+      if (quadros[i] && !substituir) return quadros[i];
       const img = new Image();
       img.decoding = "async";
       img.src = src(i);
       img.onload = () => {
-        if (movimentoAtivo() && (Math.round(atual) === i || desenhado === -1)) {
+        quadros[i] = img;
+        if (Math.round(atual) === i || desenhado === -1) {
           desenhar(i, true);
         }
       };
-      quadros[i] = img;
+      if (!quadros[i]) quadros[i] = img;
       return img;
     };
 
-    const iniciarPreload = () => {
-      if (filaIniciada || !movimentoAtivo()) return;
-      filaIniciada = true;
-      carregar(0);
+    const iniciarPreload = (substituir = false) => {
+      carregar(0, substituir);
       const fila = [];
       const vistos = new Set([0]);
       for (const passo of [8, 4, 2, 1]) {
@@ -102,12 +81,8 @@
       }
       let k = 0;
       const lote = () => {
-        if (!movimentoAtivo()) {
-          filaIniciada = false;
-          return;
-        }
         for (let n = 0; n < 6 && k < fila.length; n++) {
-          carregar(fila[k++]);
+          carregar(fila[k++], substituir);
         }
         if (k < fila.length) setTimeout(lote, 40);
       };
@@ -116,16 +91,26 @@
 
     const ajustar = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
-      canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
-      desenhado = -1;
-      if (movimentoAtivo()) desenhar(Math.round(atual), true);
+      const nw = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const nh = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw;
+        canvas.height = nh;
+        desenhado = -1;
+      }
+      if (mqCelular.matches !== modoMobile) {
+        modoMobile = mqCelular.matches;
+        if (!modoMobile) iniciarPreload(true);
+      }
+      desenhar(Math.round(atual), true);
     };
 
     const progresso = () => {
       const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - window.innerHeight;
-      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+      const topoH = topo ? topo.offsetHeight : 0;
+      const palcoH = palco ? palco.offsetHeight : window.innerHeight - topoH;
+      const curso = Math.max(1, cine.offsetHeight - palcoH);
+      return Math.min(1, Math.max(0, (topoH - r.top) / curso));
     };
 
     const atualizarMomentos = (p) => {
@@ -145,7 +130,7 @@
 
     const quadro = () => {
       raf = 0;
-      if (!visivel || !movimentoAtivo()) return;
+      if (!visivel) return;
       alvo = progresso() * (total - 1);
       atual += (alvo - atual) * 0.18;
       if (Math.abs(alvo - atual) < 0.04) atual = alvo;
@@ -157,7 +142,7 @@
     };
 
     const agendar = () => {
-      if (!raf && visivel && movimentoAtivo()) {
+      if (!raf && visivel) {
         raf = requestAnimationFrame(quadro);
       }
     };
@@ -165,55 +150,28 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         visivel = entry.isIntersecting;
-        if (visivel && movimentoAtivo()) agendar();
-        else if (!visivel && raf) {
+        if (visivel) agendar();
+        else if (raf) {
           cancelAnimationFrame(raf);
           raf = 0;
         }
       }).observe(cine);
     }
 
+    if ("ResizeObserver" in window && palco) {
+      new ResizeObserver(ajustar).observe(palco);
+    }
     window.addEventListener("scroll", agendar, { passive: true });
     window.addEventListener("resize", ajustar, { passive: true });
 
-    if (btnMov) {
-      btnMov.addEventListener("click", () => {
-        escolhaUsuario = movimentoAtivo() ? "off" : "on";
-        try {
-          sessionStorage.setItem("vertice:movimento", escolhaUsuario);
-        } catch {}
-        atualizarBotaoMov();
-        if (movimentoAtivo()) {
-          iniciarPreload();
-          ajustar();
-          atual = progresso() * (total - 1);
-          desenhar(Math.round(atual), true);
-          atualizarMomentos(atual / (total - 1));
-          agendar();
-        } else {
-          if (raf) {
-            cancelAnimationFrame(raf);
-            raf = 0;
-          }
-          canvas.classList.remove("pronto");
-          atualizarMomentos(0);
-        }
-      });
-    }
-
     ajustar();
-    if (movimentoAtivo()) {
-      iniciarPreload();
-      atual = progresso() * (total - 1);
-      atualizarMomentos(atual / (total - 1));
-      agendar();
-    } else {
-      atualizarMomentos(0);
-    }
+    iniciarPreload(false);
+    atual = progresso() * (total - 1);
+    atualizarMomentos(atual / (total - 1));
+    agendar();
   }
 
   /* ── Topo, menu do celular e revelação discreta ───────────────────────── */
-  const topo = document.querySelector(".topo");
   const aoRolar = () => topo && topo.classList.toggle("rolou", window.scrollY > 40);
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
@@ -242,7 +200,7 @@
   }
 
   const alvos = document.querySelectorAll("[data-revelar]");
-  if (!movimentoAtivo() || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     alvos.forEach((el) => el.classList.add("visto"));
   } else {
     const io = new IntersectionObserver((entries) => {

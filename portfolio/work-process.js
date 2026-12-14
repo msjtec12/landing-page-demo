@@ -9,8 +9,8 @@
   const fallback = scene.querySelector('.work-video-error');
   const steps = [...scene.querySelectorAll('.work-step')];
   const flow = section.hasAttribute('data-cinema-flow');
-  const motion = window.konnexyMotion ?? matchMedia('(prefers-reduced-motion: no-preference)');
-  const size = matchMedia('(min-width: 360px) and (min-height: 660px)');
+  const motion = { matches: true };
+  const size = matchMedia('(min-width: 320px)');
   const frameDuration = 1 / 24;
   const clamp = value => Math.max(0, Math.min(1, value));
   let nearby = false;
