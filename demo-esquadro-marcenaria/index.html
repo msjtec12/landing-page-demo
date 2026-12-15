@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="pt-BR" data-movimento="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Esquadro Marcenaria & Planejados · Peça orçamento pelo WhatsApp</title>
+  <meta name="description" content="Esquadro Marcenaria & Planejados, modelo demonstrativo Konnexy. Cozinhas, closets, painéis e móveis sob medida. Conte a ideia e as medidas pelo WhatsApp.">
+  <meta property="og:title" content="Esquadro Marcenaria & Planejados">
+  <meta property="og:description" content="No esquadro, sem folga. Peça orçamento pelo WhatsApp com a ideia e as medidas.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#1c1712">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg" fetchpriority="high">
+  <style>
+/* Tokens: grafite quente de oficina e madeira clara da plaina.
+   Caráter exato, de esquadro e prumo: Teko firme nos títulos, Archivo no texto. */
+:root {
+  --fundo: #1c1712;
+  --superficie: #261f18;
+  --superficie-2: #332a20;
+  --texto: #f4ecdd;
+  --texto-2: #d8c9ae;
+  --texto-3: #ab9a7d;
+  --linha: rgb(244 236 221 / 0.13);
+  --linha-forte: rgb(244 236 221 / 0.3);
+
+  --acento: #d99a45;
+  --acento-texto: #241503;
+  --foco: #eab267;
+
+  --whats: #1b8a4c;
+  --whats-hover: #17783f;
+  --whats-icone: #f4fbf6;
+
+  --mascara: #000;
+
+  --fonte-titulo: "Teko", "Arial Narrow", sans-serif;
+  --fonte-texto: "Archivo", "Segoe UI", sans-serif;
+
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px;
+  --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px; --e10: 128px;
+
+  --raio: 10px;
+  --raio-foto: 2px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --largura: 1280px;
+  --secao-y: clamp(96px, 14vh, 176px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --rapido: 160ms;
+  --medio: 600ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 clamp(16px, 1.05vw, 18px)/1.6 var(--fonte-texto);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  padding-bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--fonte-titulo); font-weight: 400; line-height: 1.08; margin: 0 0 var(--e5);
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+h1 { font-size: clamp(46px, 6.2vw, 100px); letter-spacing: 0.005em; text-transform: uppercase; }
+h2 { font-size: clamp(38px, 4.4vw, 66px); letter-spacing: 0.005em; text-transform: uppercase; }
+h3 { font-size: clamp(24px, 1.9vw, 29px); line-height: 1.25; margin-bottom: var(--e2); }
+p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; transition: none; }
+
+.contem { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Botões e links */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: 48px; padding: var(--e3) var(--e5);
+  font: 500 16px/1.2 var(--fonte-texto); text-decoration: none; cursor: pointer;
+  color: var(--acento-texto); background: var(--acento);
+  border: 1px solid transparent; border-radius: var(--raio);
+  transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease), border-color var(--rapido) var(--ease);
+}
+.botao:hover { background: color-mix(in srgb, var(--acento) 86%, var(--texto)); }
+.botao:active { transform: scale(0.98); }
+.botao--secundario { background: transparent; color: var(--texto); border-color: var(--linha-forte); }
+.botao--secundario:hover { background: var(--superficie); }
+.link {
+  color: var(--texto); text-decoration: underline; text-decoration-color: var(--linha-forte);
+  text-underline-offset: 0.25em; transition: text-decoration-color var(--rapido) var(--ease);
+}
+.link:hover { text-decoration-color: var(--acento); }
+.acoes { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
+
+/* Topo */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; gap: var(--e6);
+  padding: var(--e4) var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease);
+}
+.topo.rolou { background: var(--fundo); border-color: var(--linha); }
+.marca { text-decoration: none; display: flex; align-items: center; margin-right: auto; }
+.marca-texto { font-family: var(--fonte-titulo); font-size: 31px; line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; }
+.menu { display: flex; gap: var(--e6); align-items: center; font-size: 15px; }
+.menu a { text-decoration: none; color: var(--texto-2); transition: color var(--rapido) var(--ease); }
+.menu a:hover { color: var(--texto); }
+.botao--topo { min-height: 40px; padding: var(--e2) var(--e4); font-size: 15px; }
+.menu-botao {
+  display: none; font: 500 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer;
+  background: transparent; border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
+}
+.menu-botao:active { transform: scale(0.98); }
+
+/* Abertura cinematográfica: o filme toca com a rolagem */
+.cine { position: relative; height: var(--altura, 420svh); }
+.cine-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--fundo); }
+.cine-poster, .cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.js .cine-canvas:not(.pronto) { opacity: 0; }
+.cine-sombra { position: absolute; inset: 0; pointer-events: none; transition: opacity var(--medio) var(--ease); }
+.cine-sombra--topo { background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 70%, transparent), transparent 22%); }
+.cine-sombra--base { background: linear-gradient(to top, var(--fundo) 0%, color-mix(in srgb, var(--fundo) 72%, transparent) 30%, transparent 62%); }
+.cine-sombra--esquerda { background: linear-gradient(to right, color-mix(in srgb, var(--fundo) 78%, transparent) 0%, color-mix(in srgb, var(--fundo) 35%, transparent) 40%, transparent 64%); }
+.cine-sombra--direita { background: linear-gradient(to left, color-mix(in srgb, var(--fundo) 78%, transparent) 0%, color-mix(in srgb, var(--fundo) 35%, transparent) 40%, transparent 64%); opacity: 0; /* decorativo */ }
+.cine[data-lado="direita"] .cine-sombra--esquerda { opacity: 0; /* decorativo */ }
+.cine[data-lado="direita"] .cine-sombra--direita { opacity: 1; }
+
+.momento {
+  position: absolute; left: var(--gutter); bottom: clamp(48px, 12svh, 128px);
+  width: min(700px, calc(100% - 2 * var(--gutter)));
+}
+.momento--direita { left: auto; right: var(--gutter); }
+.momento .apoio { font-size: clamp(17px, 1.35vw, 21px); color: var(--texto); max-width: 34ch; margin-bottom: var(--e6); }
+.momento .destaque {
+  font-family: var(--fonte-titulo); text-transform: uppercase; font-size: clamp(33px, 3.5vw, 54px); line-height: 1.18;
+  color: var(--texto); margin: 0 0 var(--e5); text-wrap: balance;
+}
+.momento .destaque:last-child { margin-bottom: 0; }
+.previa-nota { font-size: 14px; color: var(--texto-3); margin: var(--e5) 0 0; }
+/* Sem JavaScript: só o primeiro momento aparece, sobre o pôster */
+html:not(.js) .cine { height: 100svh; }
+html:not(.js) .momento ~ .momento { display: none; }
+/* Com JavaScript: cada momento aparece na sua faixa da rolagem */
+.js .momento { opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
+.js .momento.ativo { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Seções */
+.secao { padding-block: var(--secao-y); position: relative; }
+.secao + .secao { border-top: 1px solid var(--linha); }
+.secao h2 { max-width: 18ch; }
+.js [data-revelar] { opacity: 0; transform: translateY(12px);
+  transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
+.js [data-revelar].visto { opacity: 1; transform: none; }
+
+.frase-grande {
+  font-family: var(--fonte-titulo); text-transform: uppercase; font-weight: 400; font-size: clamp(34px, 3.9vw, 58px);
+  line-height: 1.16; color: var(--texto); max-width: 26ch; margin: 0 0 var(--e6);
+}
+.frase-grande .tom { color: var(--texto-3); }
+.frase-texto { max-width: 56ch; }
+
+/* lista: serviços em linhas */
+.lista-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
+.lista-cabeca { position: sticky; top: 112px; }
+.itens { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e2) var(--e6);
+  padding: var(--e5) 0; border-bottom: 1px solid var(--linha);
+}
+.item h3 { margin: 0 0 var(--e1); }
+.item p { margin: 0; font-size: 16px; }
+.item-acao { white-space: nowrap; padding-top: var(--e1); font-size: 15px; }
+
+/* assinatura: a régua de medidas do marceneiro, traços curtos e longos */
+.regua { height: 14px; margin: 0 0 var(--e7); opacity: 0.55;
+  background:
+    repeating-linear-gradient(to right, var(--linha-forte) 0 1px, transparent 1px 96px) top left / 100% 14px no-repeat,
+    repeating-linear-gradient(to right, var(--linha-forte) 0 1px, transparent 1px 24px) top left / 100% 8px no-repeat;
+  border-top: 1px solid var(--linha-forte);
+}
+
+/* passos do atendimento: faixa alinhada e centralizada */
+.passos-titulo { text-align: center; margin-inline: auto; }
+.passos { list-style: none; margin: var(--e7) auto 0; padding: 0; max-width: 1080px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e7) var(--e6);
+  counter-reset: passo; text-align: center; align-items: start; }
+.passos li { counter-increment: passo; border-top: 2px solid var(--linha-forte); padding-top: var(--e5);
+  display: flex; flex-direction: column; align-items: center; }
+.passos li::before { content: counter(passo, decimal-leading-zero); display: block;
+  font-family: var(--fonte-titulo); font-size: 54px; line-height: 1; color: var(--acento);
+  margin-bottom: var(--e4); font-variant-numeric: lining-nums; }
+.passos h3 { text-transform: uppercase; letter-spacing: 0.02em; }
+.passos p { margin: 0; font-size: 16px; max-width: 30ch; }
+@media (max-width: 760px) {
+  .passos { grid-template-columns: minmax(0, 1fr); gap: var(--e6); max-width: 420px; }
+}
+
+/* perguntas */
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
+.pergunta { border-bottom: 1px solid var(--linha); }
+.pergunta:first-child { border-top: 1px solid var(--linha); }
+.pergunta summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--e5);
+  padding: var(--e5) 0; font-size: 18px; color: var(--texto);
+}
+.pergunta summary::-webkit-details-marker { display: none; }
+.pergunta summary::after { content: "+"; color: var(--texto-3); font-size: 22px; line-height: 1; transition: transform var(--rapido) var(--ease); }
+.pergunta[open] summary::after { transform: rotate(45deg); }
+.pergunta summary:hover { color: var(--acento); }
+.pergunta p { padding-bottom: var(--e5); margin: 0; max-width: 60ch; }
+
+/* visita: dados práticos e a ação */
+.visita-dados { max-width: 640px; }
+.fatos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e3) var(--e5); margin: var(--e6) 0; padding-top: var(--e5); border-top: 1px solid var(--linha); }
+.fatos dt { color: var(--texto-3); font-size: 15px; }
+.fatos dd { margin: 0; color: var(--texto); }
+
+/* Rodapé */
+.rodape { border-top: 1px solid var(--linha); padding-block: var(--e9) var(--e7); }
+.rodape-marca { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: clamp(52px, 9vw, 148px); line-height: 0.95; margin: 0 0 var(--e8); color: var(--texto); }
+.rodape-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--e6); color: var(--texto-2); font-size: 15px; }
+.rodape-grade p { margin: 0 0 var(--e1); }
+.rodape-grade a { color: var(--texto-2); }
+.rodape-titulo { color: var(--texto-3); }
+.rodape-previa { margin-top: var(--e7); font-size: 14px; color: var(--texto-3); max-width: 64ch; }
+
+/* WhatsApp flutuante */
+.whats {
+  position: fixed; right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  z-index: 60;
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--whats); color: var(--whats-icone);
+  transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease), opacity var(--medio) var(--ease);
+}
+.whats:hover { background: var(--whats-hover); }
+.whats:active { transform: scale(0.96); }
+.whats svg { width: 28px; height: 28px; }
+/* o botão de WhatsApp fica sempre visível, inclusive durante o filme */
+
+/* Celular e tablet */
+@media (max-width: 900px) {
+  .lista-grade, .perguntas-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
+  .lista-cabeca { position: static; }
+}
+@media (max-width: 760px) {
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+    gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--fundo); border-bottom: 1px solid var(--linha); }
+  .menu.aberto { display: flex; }
+  .menu-botao { display: inline-flex; }
+  .topo { gap: var(--e3); }
+  .botao--topo { display: none; }
+  .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(40px, 8svh, 72px); }
+  .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }
+  .cine-sombra--base { background: linear-gradient(to top, var(--fundo) 0%, color-mix(in srgb, var(--fundo) 70%, transparent) 38%, transparent 70%); }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .item-acao { padding-top: var(--e2); }
+}
+
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Esquadro Marcenaria e Planejados, início">
+    <span class="marca-texto">Esquadro</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#frentes">Frentes de trabalho</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="botao botao--topo" data-whats href="#contato">Pedir orçamento</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <!-- Abertura: plaina sobre a madeira na oficina, plano contínuo.
+       Cada momento de texto entra no seu terço do filme. -->
+  <section id="inicio" class="cine" style="--altura: 420svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.3" data-lado="esquerda">
+        <h1>No esquadro, sem folga</h1>
+        <p class="apoio">Cozinhas, closets e painéis sob medida. Conte a ideia e as medidas pelo WhatsApp.</p>
+        <div class="acoes">
+          <a class="botao" data-whats href="#contato">Pedir orçamento no WhatsApp</a>
+          <a href="#frentes" class="botao botao--secundario">Ver frentes de trabalho</a>
+        </div>
+        <p class="previa-nota">Modelo demonstrativo Konnexy</p>
+      </div>
+      <div class="momento momento--direita" data-de="0.38" data-ate="0.66" data-lado="direita">
+        <p class="destaque">A medida da parede manda no projeto</p>
+        <p class="apoio">Cada vão é medido antes do corte, para a porta fechar alinhada e a gaveta correr macia.</p>
+      </div>
+      <div class="momento" data-de="0.74" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Peça o orçamento com as medidas</p>
+        <p class="apoio">Foto do ambiente e medidas aproximadas já adiantam a primeira conversa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Sobre a Esquadro Marcenaria">
+    <div class="contem" data-revelar>
+      <div class="regua" aria-hidden="true"></div>
+      <p class="frase-grande">Móvel pronto sobra ou falta. <span class="tom">Planejado nasce do tamanho exato do vão.</span></p>
+      <p class="frase-texto">A Esquadro Marcenaria &amp; Planejados desenha, corta e instala móveis sob medida a partir da medida real do ambiente. O orçamento começa no WhatsApp, com foto do espaço e as medidas que você já tiver.</p>
+    </div>
+  </section>
+
+  <section id="frentes" class="secao" data-secao="lista" data-amostra>
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>Frentes de trabalho da oficina</h2>
+        <p>Não achou o seu móvel na lista, chame mesmo assim. Mande foto do ambiente e as medidas aproximadas.</p>
+        <a class="link" data-whats href="#contato">Pedir orçamento no WhatsApp</a>
+      </div>
+      <div data-revelar>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Cozinhas planejadas</h3><p>Armários, bancadas e torres para forno e geladeira, no desenho da sua parede.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Pedir orçamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Closets e guarda-roupas</h3><p>Cabideiros, gavetas e prateleiras divididos pelo jeito que você guarda a roupa.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Pedir orçamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Painéis e racks</h3><p>Painel de TV, rack e estante com passagem escondida para os fios.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Pedir orçamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Móveis sob medida</h3><p>Escrivaninhas, bancadas, nichos e o móvel que a loja pronta não vende.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Pedir orçamento</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="orcamento" class="secao" data-secao="passos">
+    <div class="contem">
+      <h2 class="passos-titulo" data-revelar>Como funciona o orçamento</h2>
+      <ol class="passos" data-revelar>
+        <li>
+          <h3>Conte a ideia e as medidas</h3>
+          <p>Foto do ambiente, medidas aproximadas e o que você quer guardar ou apoiar.</p>
+        </li>
+        <li>
+          <h3>Receba o projeto e o orçamento</h3>
+          <p>Desenho do móvel, materiais e valor fechado antes de qualquer corte.</p>
+        </li>
+        <li>
+          <h3>Combine a instalação</h3>
+          <p>Entrega e montagem no local, com ajuste fino de portas e gavetas.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="perguntas" data-amostra>
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Perguntas de quem vai planejar</h2>
+      <div data-revelar>
+        <details class="pergunta">
+          <summary>Preciso ter as medidas exatas para pedir orçamento?</summary>
+          <p>Não. Para a primeira conversa, foto do ambiente e medidas aproximadas bastam. A medida final é conferida no local antes do corte.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Vocês mostram o projeto antes de fechar?</summary>
+          <p>Sim. O orçamento vem com o desenho do móvel e os materiais indicados, para você aprovar divisões, portas e acabamento antes da produção.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Dá para aproveitar um móvel que já tenho?</summary>
+          <p>Muitas vezes dá: completar um armário, trocar frentes ou acrescentar um módulo. Mande foto do móvel atual que a oficina avalia na conversa.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quem faz a instalação?</summary>
+          <p>A própria oficina entrega e monta no local, com ajuste de portas, gavetas e alinhamento no dia combinado no orçamento.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="secao" data-secao="visita">
+    <div class="contem">
+      <div class="visita-dados" data-revelar>
+        <div class="regua" aria-hidden="true"></div>
+        <h2>Peça o orçamento com as medidas</h2>
+        <p>Este é um modelo demonstrativo da Konnexy, com uma marcenaria fictícia. O botão chama a Konnexy no WhatsApp para você pedir um site assim para a sua oficina.</p>
+        <dl class="fatos">
+          <dt>Modelo</dt><dd>Esquadro Marcenaria &amp; Planejados, marca fictícia de portfólio</dd>
+          <dt>Ação da página</dt><dd>Pedir orçamento contando a ideia e as medidas</dd>
+          <dt>WhatsApp</dt><dd><a class="link" data-whats href="#contato">(16) 99155-1200</a></dd>
+        </dl>
+        <div class="acoes">
+          <a class="botao" data-whats href="#contato">Quero um site assim</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Esquadro</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Modelo</p>
+        <p>Marcenaria fictícia de portfólio</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="#contato">WhatsApp (16) 99155-1200</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Trabalho</p>
+        <p>Cozinhas, closets, painéis e móveis sob medida</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Esquadro Marcenaria &amp; Planejados</p>
+        <p>© <span data-ano>2026</span></p>
+      </div>
+    </div>
+    <p class="rodape-previa">Modelo demonstrativo Konnexy. Marca, textos e perguntas são amostras de portfólio, sem preços, prazos ou avaliações reais. Vídeo de banco de imagens licenciado (Pexels, Everett Bumstead), só para ilustrar o modelo.</p>
+  </div>
+</footer>
+
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp" href="#contato">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+window.SITE = {
+  nome: "Esquadro Marcenaria & Planejados",
+  whatsapp: {
+    numero: "5516991551200",
+    mensagem: "Vi o modelo de marcenaria e quero um site assim"
+  },
+  frames: {
+    total: 128,
+    desktop: "assets/frames/desktop/f_{n}.webp",
+    mobile: "assets/frames/mobile/f_{n}.webp"
+  }
+};
+</script>
+<script>
+(function () {
+  var S = window.SITE || {};
+  var reduzir = false; /* movimento sempre ativo, inclusive no celular */
+  var celular = matchMedia("(max-width: 760px)").matches;
+
+  /* Rolagem que toca o filme */
+  var cine = document.querySelector(".cine");
+  var canvas = cine && cine.querySelector(".cine-canvas");
+  if (cine && canvas && S.frames && S.frames.total) {
+    var ctx = canvas.getContext("2d");
+    var total = S.frames.total;
+    var padrao = celular ? S.frames.mobile : S.frames.desktop;
+    var src = function (i) { return padrao.replace("{n}", String(i + 1).padStart(4, "0")); };
+    var quadros = new Array(total);
+    var momentos = Array.prototype.slice.call(cine.querySelectorAll(".momento"));
+    var alvo = 0, atual = 0, desenhado = -1;
+
+    var carregar = function (i) {
+      if (quadros[i]) return quadros[i];
+      var img = new Image();
+      img.decoding = "async";
+      img.src = src(i);
+      img.onload = function () { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
+      return (quadros[i] = img);
+    };
+
+    carregar(0);
+    if (!reduzir) {
+      var fila = [], vistos = {};
+      vistos[0] = true;
+      [8, 4, 2, 1].forEach(function (passo) {
+        for (var i = 0; i < total; i += passo) {
+          if (!vistos[i]) { vistos[i] = true; fila.push(i); }
+        }
+      });
+      var k = 0;
+      var lote = function () {
+        for (var n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]);
+        if (k < fila.length) setTimeout(lote, 40);
+      };
+      lote();
+    }
+
+    var pronto = function (i) { return quadros[i] && quadros[i].complete && quadros[i].naturalWidth; };
+    var maisProximo = function (i) {
+      for (var d = 0; d < total; d++) {
+        if (pronto(i - d)) return i - d;
+        if (pronto(i + d)) return i + d;
+      }
+      return -1;
+    };
+
+    var ajustar = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      desenhado = -1;
+      desenhar(Math.round(atual), true);
+    };
+
+    function desenhar(i, forcar) {
+      var j = maisProximo(i);
+      if (j < 0 || (j === desenhado && !forcar)) return;
+      var img = quadros[j];
+      var cw = canvas.width, ch = canvas.height;
+      var escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      var w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      desenhado = j;
+      canvas.classList.add("pronto");
+    }
+
+    var progresso = function () {
+      var r = cine.getBoundingClientRect();
+      var curso = cine.offsetHeight - window.innerHeight;
+      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+    };
+
+    var ladoAtual = "";
+    var atualizarMomentos = function (p) {
+      var lado = "esquerda";
+      momentos.forEach(function (m) {
+        var de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
+        var ativo = p >= de && (p < ate || (ate >= 1 && p >= 1));
+        m.classList.toggle("ativo", ativo);
+        if (ativo) lado = m.dataset.lado || lado;
+      });
+      if (lado !== ladoAtual) { cine.dataset.lado = lado; ladoAtual = lado; }
+    };
+
+    var quadro = function () {
+      alvo = progresso() * (total - 1);
+      atual += (alvo - atual) * 0.18;
+      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
+      desenhar(Math.round(atual));
+      atualizarMomentos(atual / (total - 1));
+      requestAnimationFrame(quadro);
+    };
+
+    var mq = matchMedia("(max-width: 760px)");
+    var trocarFonte = function () {
+      var novo = mq.matches ? S.frames.mobile : S.frames.desktop;
+      if (novo === padrao) return;
+      padrao = novo; quadros = new Array(total); desenhado = -1;
+      carregar(Math.round(atual));
+      for (var i = 0; i < total; i++) carregar(i);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", trocarFonte);
+    window.addEventListener("resize", ajustar);
+    if ("ResizeObserver" in window) new ResizeObserver(ajustar).observe(canvas);
+    ajustar();
+    if (reduzir) atualizarMomentos(0);
+    else requestAnimationFrame(quadro);
+  }
+
+  /* Topo, menu do celular, WhatsApp flutuante */
+  var topo = document.querySelector(".topo");
+  var whats = document.querySelector(".whats");
+  var aoRolar = function () {
+    if (topo) topo.classList.toggle("rolou", window.scrollY > 40);
+    if (whats) whats.classList.toggle("visivel", window.scrollY > window.innerHeight * 0.6);
+  };
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  var menu = document.querySelector(".menu");
+  var menuBotao = document.querySelector(".menu-botao");
+  if (menu && menuBotao) {
+    var fechar = function () {
+      menu.classList.remove("aberto");
+      menuBotao.setAttribute("aria-expanded", "false");
+      menuBotao.textContent = "Menu";
+    };
+    menuBotao.addEventListener("click", function () {
+      var abrir = !menu.classList.contains("aberto");
+      menu.classList.toggle("aberto", abrir);
+      menuBotao.setAttribute("aria-expanded", String(abrir));
+      menuBotao.textContent = abrir ? "Fechar" : "Menu";
+      if (abrir && topo) topo.classList.add("rolou");
+    });
+    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", fechar); });
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+  }
+
+  /* Entrada discreta das seções, uma vez */
+  var alvos = document.querySelectorAll("[data-revelar]");
+  if (reduzir || !("IntersectionObserver" in window)) {
+    alvos.forEach(function (el) { el.classList.add("visto"); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    alvos.forEach(function (el) { io.observe(el); });
+  }
+  document.querySelectorAll("[data-ano]").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* Links de WhatsApp */
+  if (S.whatsapp) {
+    var num = String(S.whatsapp.numero || "").replace(/\D/g, "");
+    var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(S.whatsapp.mensagem || "");
+    document.querySelectorAll("[data-whats]").forEach(function (a) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+})();
+</script>
+</body>
+</html>

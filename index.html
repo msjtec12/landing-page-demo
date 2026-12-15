@@ -1,206 +1,345 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Demonstração Konnexy de uma vitrine digital para autopeças, com consulta por veículo e retirada.">
-  <meta name="theme-color" content="#202923">
-  <title>Rédea Autopeças | Demonstração Konnexy</title>
-  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="./portfolio/showcase.css">
-  <script src="./site.js" defer></script>
-  <script src="./portfolio/demo-example.js" defer></script>
-  <link rel="stylesheet" href="./portfolio/work-process.css">
-  <link rel="stylesheet" href="./portfolio/motion-engine.css">
-  <link rel="stylesheet" href="./portfolio/journey.css">
-  <script src="./portfolio/journey.js" defer></script>
-  <script src="./portfolio/motion-engine.js" defer></script>
-  <link rel="stylesheet" href="./portfolio/editorial.css">
-  <script src="./portfolio/work-process.js" defer></script>
-</head>
-<body class="showcase editorial-demo" data-segment="auto">
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <div class="strip showcase-bar">
-    <div class="wrap showcase-bar-inner">
-      <a class="studio-lockup" href="./portfolio/index.html"><strong>konnexy<span>.</span></strong><small>Vitrines demonstrativas</small></a>
-      <div class="studio-actions">
-        <a href="./portfolio/index.html">Ver outras demos</a>
-        <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20autope%C3%A7as.">Quero um site assim</a>
-      </div>
-    </div>
-  </div>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Cinco modelos demonstrativos de sites da Konnexy para negócios locais: autopeças, estética automotiva, petshop, nail studio e marcenaria." />
+<link rel="icon" href="data:," />
+<title>Portfólio Konnexy — Modelos de Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --papel:#fbfbf9;
+    --tinta:#161a20;
+    --tinta-2:#4c545f;
+    --linha:#e3e1da;
+    --azul:#0b4fd6;
+    --verde:#128c4a;
+    --verde-escuro:#0d6e3a;
+    --raio:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--papel);color:var(--tinta);
+    font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 
-  <header class="wrap header">
-    <a class="brand" href="#inicio" aria-label="Rédea Autopeças, início">
-      <img src="./assets/mark.svg" alt="" width="40" height="40">
-      <span>RÉDEA<small>AUTOPEÇAS</small></span>
-    </a>
-    <nav aria-label="Navegação">
-      <a href="#pecas">Peças</a>
-      <a href="#consulta">Consulta <span class="arrow" aria-hidden="true"></span></a>
-    </nav>
+  /* ---------- topo ---------- */
+  header.topo{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding:26px 0 20px;border-bottom:1px solid var(--linha);
+  }
+  .marca{font-family:Archivo,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em}
+  .marca span{color:var(--azul)}
+  .topo .rotulo{font-size:15px;color:var(--tinta-2);text-align:right}
+
+  /* ---------- abertura ---------- */
+  .abertura{padding:56px 0 14px;max-width:820px}
+  .abertura h1{
+    font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.025em;
+    font-size:clamp(38px,6.4vw,68px);line-height:1.04;margin:0 0 20px;
+  }
+  .abertura h1 em{font-style:normal;color:var(--azul)}
+  .abertura p{font-size:clamp(17px,2.2vw,20px);color:var(--tinta-2);margin:0;max-width:640px}
+  .abertura .nota{margin-top:18px;font-size:14.5px;color:var(--tinta-2)}
+  .abertura .nota strong{color:var(--tinta);font-weight:600}
+
+  /* ---------- modelos ---------- */
+  .modelos{padding:34px 0 10px}
+  .modelo{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4.5vw,56px);
+    align-items:center;padding:44px 0;border-top:1px solid var(--linha);
+  }
+  .modelo:nth-child(even){grid-template-columns:1fr 1.35fr}
+  .modelo:nth-child(even) .capa{order:2}
+  .capa{
+    position:relative;border-radius:var(--raio);overflow:hidden;
+    aspect-ratio:16/10;background:#e8e6df;
+  }
+  .capa img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+  .modelo:hover .capa img{transform:scale(1.03)}
+  .texto .segmento{
+    font-size:15px;font-weight:600;
+    color:var(--acento,var(--azul));margin:0 0 8px;
+  }
+  .texto h2{
+    font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(27px,3.6vw,38px);line-height:1.12;margin:0 0 10px;
+  }
+  .texto .frase{font-size:18px;color:var(--tinta-2);margin:0 0 18px}
+  .texto .frase::before{content:"“"}
+  .texto .frase::after{content:"”"}
+  .acao{
+    display:flex;gap:10px;align-items:flex-start;margin:0 0 24px;
+    padding:14px 16px;background:#fff;border:1px solid var(--linha);border-radius:12px;
+    font-size:15.5px;
+  }
+  .acao svg{flex:none;margin-top:2px;color:var(--acento,var(--azul))}
+  .acao b{font-weight:600}
+  .cores{display:flex;gap:7px;margin:0 0 24px;padding:0;list-style:none}
+  .cores li{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.14)}
+  .ver{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;
+    background:var(--tinta);color:#fff;text-decoration:none;
+    font-family:Archivo,sans-serif;font-weight:700;font-size:16px;
+    padding:13px 24px;border-radius:999px;transition:background .25s ease,transform .25s ease;
+  }
+  .ver:hover{background:var(--acento,var(--azul))}
+  .ver:active{transform:scale(.98)}
+  .ver svg{transition:transform .25s ease}
+  .ver:hover svg{transform:translateX(3px)}
+
+  /* ---------- fechamento ---------- */
+  .fechamento{
+    margin:56px 0 0;background:var(--tinta);color:#f4f4f1;border-radius:26px;
+    padding:clamp(34px,6vw,64px);
+  }
+  .fechamento h2{
+    font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin:0 0 14px;max-width:640px;
+  }
+  .fechamento p{color:#c6ccd4;margin:0 0 8px;max-width:600px;font-size:17.5px}
+  .preco{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:26px 0 30px;
+    padding:22px 0;border-top:1px solid #2c333d;border-bottom:1px solid #2c333d;
+  }
+  .preco .valor{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(32px,5vw,44px);letter-spacing:-.02em}
+  .preco .detalhe{color:#c6ccd4;font-size:16px}
+  .acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .whats{
+    display:inline-flex;align-items:center;gap:10px;min-height:54px;
+    background:var(--verde);color:#fff;text-decoration:none;
+    font-family:Archivo,sans-serif;font-weight:700;font-size:17px;
+    padding:15px 28px;border-radius:999px;transition:background .25s ease,transform .25s ease;
+  }
+  .whats:hover{background:var(--verde-escuro)}
+  .whats:active{transform:scale(.98)}
+  .direct{color:#c6ccd4;font-size:15.5px}
+  .direct a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+
+  footer{padding:36px 0 110px;color:var(--tinta-2);font-size:13.5px;line-height:1.7}
+  footer p{margin:0 0 6px;max-width:760px}
+  footer .marca-rodape{font-family:Archivo,sans-serif;font-weight:800;font-size:17px;color:var(--tinta)}
+  footer .marca-rodape span{color:var(--azul)}
+
+  /* barra fixa no celular */
+  .barra{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--papel);border-top:1px solid var(--linha);
+  }
+  .barra a{
+    display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;
+    background:var(--verde);color:#fff;text-decoration:none;border-radius:999px;
+    font-family:Archivo,sans-serif;font-weight:700;font-size:16.5px;
+  }
+
+  /* entrada suave */
+  .surge.prepara{transform:translateY(18px)}
+  .surge{transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+  .surge.dentro{transform:none}
+
+  @media (max-width:820px){
+    .modelo,.modelo:nth-child(even){grid-template-columns:1fr;gap:22px;padding:36px 0}
+    .modelo:nth-child(even) .capa{order:0}
+    .capa{aspect-ratio:4/3}
+    .abertura{padding-top:40px}
+    .barra{display:block}
+    footer{padding-bottom:130px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topo">
+    <div class="marca">Konnexy<span>.</span></div>
+    <div class="rotulo">Modelos de sites</div>
   </header>
 
-  <main id="conteudo">
-    <div class="hero-reel motion-hero" id="inicio" data-motion-scene="auto-intro">
-      <section class="hero" aria-labelledby="hero-title" data-motion-stage>
-        <div class="hero-copy" data-motion-part="copy">
-          <p class="eyebrow"><span></span> 01 / A PEÇA CERTA</p>
-          <h1 id="hero-title">Encontre a peça certa<br><em>para o seu carro.</em></h1>
-          <p>Comece pelo veículo e pela peça. O balcão confirma aplicação, disponibilidade e retirada.</p>
-          <a class="button" href="#consulta">Consultar disponibilidade <span class="arrow" aria-hidden="true"></span></a>
-          <a class="process-jump" href="#guia">Peças e aplicações <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="motion-gallery">
-          <figure class="plate hero-photo">
-            <img class="motion-product" data-motion-part="photo" src="./portfolio/covers/auto.webp"
-              srcset="./portfolio/covers/auto-640.webp 640w, ./portfolio/covers/auto-960.webp 960w, ./portfolio/covers/auto.webp 1536w"
-              sizes="100vw"
-              alt="Disco dianteiro, pinça de freio e filtro sobre um balcão de oficina" width="1536" height="1024" fetchpriority="high" decoding="async">
-            <span class="motion-reveal" data-motion-part="reveal" aria-hidden="true"></span>
-          </figure>
-        </div>
-        <p class="editorial-hint" aria-hidden="true">Role para ver o disco por dentro <span>↓</span></p>
-        <span class="motion-track" aria-hidden="true"><span data-motion-part="progress"></span></span>
-      </section>
-    </div>
+  <section class="abertura">
+    <h1>Seu site pronto em <em>1 dia</em>.</h1>
+    <p>Cinco modelos demonstrativos para negócios locais, cada um montado em volta da ação que o visitante vem fazer — consultar, avaliar, agendar, orçar — com o caminho até o WhatsApp sempre à vista. Você escolhe o modelo, a gente adapta pro seu negócio e entrega em 1 dia.</p>
+    <p class="nota">Abra um modelo, role a página e sinta o ritmo. <strong>O seu negócio entra no lugar</strong>: nome, cores, fotos e serviços reais.</p>
+  </section>
 
-    <section id="guia" class="wrap sector-guide" aria-labelledby="guia-title">
-      <div class="guide-head"><p class="studio-kicker">GUIA DE COMPRA</p><h2 id="guia-title">Explore as linhas de peças</h2><p>Leve as informações certas para o balcão: modelo, ano e a peça que você procura.</p></div>
-      <ul class="guide-list"><li><a href="#consulta" data-category="Freios"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>01</small><strong>Freios</strong><span>Discos, pastilhas e componentes.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Filtros e revisão"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>02</small><strong>Filtros</strong><span>Óleo, ar e cabine.</span></span><span class="arrow" aria-hidden="true"></span></a></li><li><a href="#consulta" data-category="Suspensão"><span class="sector-swatch" aria-hidden="true"></span><span class="guide-text"><small>03</small><strong>Suspensão</strong><span>Amortecedores, buchas e bieletas.</span></span><span class="arrow" aria-hidden="true"></span></a></li></ul>
-    </section>
-    <div class="process">
-      <ol class="wrap">
-        <li><b>01</b> Informe o veículo</li>
-        <li><b>02</b> Confirme a aplicação</li>
-        <li><b>03</b> Combine a retirada</li>
-      </ol>
-    </div>
+  <main class="modelos">
 
-    <section id="pecas" class="wrap parts" aria-labelledby="parts-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow"><span></span> Linhas de peças</p>
-          <h2 id="parts-title">O que você procura?</h2>
-        </div>
-        <p>Escolha uma linha para adiantar sua consulta. Produtos, valores e disponibilidade são confirmados pelo balcão.</p>
+    <!-- Links públicos dos modelos (data-modelo = slug do artefato). -->
+    <article class="modelo surge" style="--acento:#c2511f">
+      <div class="capa">
+        <img src="assets/redea.webp" alt="Mãos de mecânico montando um cabeçote de motor em uma oficina" width="1920" height="1080" />
       </div>
-      <div class="catalog">
-        <a href="#consulta" data-category="Freios">
-          <span>01 / SEGURANÇA</span>
-          <h3>Freios</h3>
-          <p>Pastilhas, discos e componentes.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Filtros e revisão">
-          <span>02 / MANUTENÇÃO</span>
-          <h3>Filtros e revisão</h3>
-          <p>Filtros de ar, óleo e cabine.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Suspensão">
-          <span>03 / RODAGEM</span>
-          <h3>Suspensão</h3>
-          <p>Amortecedores, buchas e bieletas.</p>
-          <b class="arrow" aria-hidden="true"></b>
-        </a>
-        <a href="#consulta" data-category="Ignição e elétrica">
-          <span>04 / PARTIDA</span>
-          <h3>Ignição e elétrica</h3>
-          <p>Velas, bobinas e baterias.</p>
-          <b class="arrow" aria-hidden="true"></b>
+      <div class="texto">
+        <p class="segmento">Autopeças</p>
+        <h2>Rédea Autopeças</h2>
+        <p class="frase">A peça certa, sem voltar na loja</p>
+        <p class="acao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span><b>Ação principal:</b> consultar a peça informando veículo, ano e peça — direto no WhatsApp.</span>
+        </p>
+        <ul class="cores" aria-label="Identidade em grafite e laranja queimado">
+          <li style="background:#26292e"></li><li style="background:#c2511f"></li><li style="background:#e8e2d8"></li>
+        </ul>
+        <a class="ver" href="./demo-redea-autopecas/" target="_blank" rel="noopener" data-modelo="demo-redea-autopecas">Ver modelo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-    </section>
+    </article>
 
-    <section class="work-process" id="processo" aria-labelledby="work-title" data-work-process="auto" data-cinema data-cinema-flow>
-      <div class="cinema-scene">
-        <figure class="hero-film cinema-film">
-          <video class="work-video" src="portfolio/process-media/auto.mp4" poster="portfolio/process-media/auto.webp" width="1280" height="720" preload="none" playsinline muted controls aria-label="Peças e compatibilidade"></video>
-          <p class="work-video-error" hidden>O vídeo não carregou. <a href="#etapas-processo">Veja as etapas do processo.</a></p>
-          <figcaption>
-            <span class="hero-film-label">DEMONSTRAÇÃO ILUSTRATIVA</span>
-            <span class="hero-film-hint">Role para avançar <span aria-hidden="true">↓</span></span>
-            <button type="button" class="work-video-toggle" hidden>Reproduzir vídeo</button>
-          </figcaption>
-          <div class="work-progress" aria-hidden="true"></div>
-        </figure>
-        <header class="wrap work-heading">
-          <p class="studio-kicker">BASTIDORES / 3 ETAPAS</p>
-          <h2 id="work-title">Da referência à peça conferida</h2>
-        </header>
-        <div class="wrap">
-          <ol class="work-steps" id="etapas-processo">
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">01</span><h3>Identificar o veículo</h3><p>Modelo, ano e motorização orientam a busca da peça.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">02</span><h3>Cruzar a aplicação</h3><p>O balcão compara referência e medidas com o catálogo.</p></li>
-            <li class="work-step"><span class="work-step-number" aria-hidden="true">03</span><h3>Conferir e separar</h3><p>A peça compatível é separada; a loja confirma disponibilidade e retirada.</p></li>
-          </ol>
-        </div>
+    <article class="modelo surge" style="--acento:#3f7ea6">
+      <div class="capa">
+        <img src="assets/vertice.webp" alt="Microfibra deslizando sobre a pintura preta e brilhante de um carro" width="1920" height="1080" loading="lazy" />
       </div>
-    </section>
-    <section id="consulta" class="quote" aria-labelledby="quote-title">
-      <div class="wrap quote-grid">
-        <div>
-          <p class="eyebrow"><span></span> Do celular para o balcão</p>
-          <h2 id="quote-title" tabindex="-1">Consulta de balcão</h2>
-          <p>Quanto mais detalhes, mais fácil conferir o encaixe. Se já souber o código da peça, inclua na descrição.</p>
-          <p id="form-note" class="notice">Modo demonstração: use dados fictícios. A consulta gera uma mensagem para conferir e copiar, sem enviar para ninguém.</p>
-        </div>
-        <form id="quote-form" aria-describedby="form-note">
-          <div class="row">
-            <label for="vehicle">Marca e modelo
-              <input id="vehicle" name="vehicle" placeholder="Ex.: Fiat Uno" maxlength="70" required>
-            </label>
-            <label for="year">Ano
-              <input id="year" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Ex.: 2018" required>
-            </label>
-          </div>
-          <div class="row">
-            <label for="engine">Motor <small>(se souber)</small>
-              <input id="engine" name="engine" placeholder="Ex.: 1.0 Fire" maxlength="50">
-            </label>
-            <label for="category">Linha da peça
-              <select id="category" name="category">
-                <option value="">Selecione (opcional)</option>
-                <option>Freios</option>
-                <option>Filtros e revisão</option>
-                <option>Suspensão</option>
-                <option>Ignição e elétrica</option>
-                <option>Outra</option>
-              </select>
-            </label>
-          </div>
-          <label for="part">Peça ou código
-            <textarea id="part" name="part" rows="3" maxlength="250" placeholder="Ex.: pastilhas de freio dianteiras" required></textarea>
-          </label>
-          <button class="button" type="submit" disabled>Preparar consulta <span class="arrow" aria-hidden="true"></span></button>
-          <button type="button" class="secondary demo-example" data-example="{&quot;vehicle&quot;: &quot;Fiat Uno&quot;, &quot;year&quot;: &quot;2018&quot;, &quot;engine&quot;: &quot;1.0 Fire&quot;, &quot;category&quot;: &quot;Freios&quot;, &quot;part&quot;: &quot;Pastilhas dianteiras&quot;}" hidden>Testar com dados fictícios</button>
-          <p id="form-status" role="status"></p>
-          <div id="result" hidden>
-            <label for="message">Mensagem da consulta
-              <textarea id="message" rows="8" readonly></textarea>
-            </label>
-            <div class="actions">
-              <button type="button" class="secondary" id="copy">Copiar mensagem</button>
-              <a class="button" id="whatsapp" hidden rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true"></span></a>
-            </div>
-          </div>
-          <noscript>Ative o JavaScript para preparar sua consulta.</noscript>
-        </form>
+      <div class="texto">
+        <p class="segmento">Estética automotiva</p>
+        <h2>Vértice Estética Automotiva</h2>
+        <p class="frase">O brilho volta à pintura</p>
+        <p class="acao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span><b>Ação principal:</b> pedir avaliação mandando fotos do carro pelo WhatsApp.</span>
+        </p>
+        <ul class="cores" aria-label="Identidade em preto, grafite e azul gelo">
+          <li style="background:#101216"></li><li style="background:#3a4048"></li><li style="background:#b9d6e8"></li>
+        </ul>
+        <a class="ver" href="./demo-vertice-estetica-automotiva/" target="_blank" rel="noopener" data-modelo="demo-vertice-estetica-automotiva">Ver modelo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-    </section>
+    </article>
+
+    <article class="modelo surge" style="--acento:#b35a36">
+      <div class="capa">
+        <img src="assets/manso.webp" alt="Cachorro de pelo molhado durante o banho, olhando para cima com calma" width="1920" height="1080" loading="lazy" />
+      </div>
+      <div class="texto">
+        <p class="segmento">Petshop · Banho e tosa</p>
+        <h2>Manso Banho &amp; Tosa</h2>
+        <p class="frase">Banho sem pressa, pet sem estresse</p>
+        <p class="acao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span><b>Ação principal:</b> agendar o banho contando o porte e a raça do pet.</span>
+        </p>
+        <ul class="cores" aria-label="Identidade em verde musgo, creme e terracota">
+          <li style="background:#4a5d3a"></li><li style="background:#f1e8d8"></li><li style="background:#b35a36"></li>
+        </ul>
+        <a class="ver" href="./demo-manso-banho-e-tosa/" target="_blank" rel="noopener" data-modelo="demo-manso-banho-e-tosa">Ver modelo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="modelo surge" style="--acento:#7a2233">
+      <div class="capa">
+        <img src="assets/traco-fino.webp" alt="Manicure trabalhando em detalhe nas unhas de uma cliente" width="1920" height="1080" loading="lazy" />
+      </div>
+      <div class="texto">
+        <p class="segmento">Nail studio</p>
+        <h2>Traço Fino Nail Studio</h2>
+        <p class="frase">Um traço fino, unha por unha</p>
+        <p class="acao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span><b>Ação principal:</b> agendar horário escolhendo o serviço — alongamento, gel, nail art ou manutenção.</span>
+        </p>
+        <ul class="cores" aria-label="Identidade em off-white, preto e vinho">
+          <li style="background:#f4f1ec"></li><li style="background:#17151a"></li><li style="background:#7a2233"></li>
+        </ul>
+        <a class="ver" href="./demo-traco-fino-nail-studio/" target="_blank" rel="noopener" data-modelo="demo-traco-fino-nail-studio">Ver modelo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="modelo surge" style="--acento:#9a6a3b">
+      <div class="capa">
+        <img src="assets/esquadro.webp" alt="Plaina deslizando sobre madeira em uma marcenaria" width="1920" height="1080" loading="lazy" />
+      </div>
+      <div class="texto">
+        <p class="segmento">Marcenaria &amp; planejados</p>
+        <h2>Esquadro Marcenaria &amp; Planejados</h2>
+        <p class="frase">No esquadro, sem folga</p>
+        <p class="acao">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg>
+          <span><b>Ação principal:</b> pedir orçamento enviando as medidas do ambiente.</span>
+        </p>
+        <ul class="cores" aria-label="Identidade em madeira e grafite">
+          <li style="background:#9a6a3b"></li><li style="background:#2b2e33"></li><li style="background:#ece5da"></li>
+        </ul>
+        <a class="ver" href="./demo-esquadro-marcenaria/" target="_blank" rel="noopener" data-modelo="demo-esquadro-marcenaria">Ver modelo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
   </main>
 
-  <aside class="wrap studio-end" aria-label="Contato comercial da Konnexy">
-    <div><p class="studio-kicker">UM SITE PARA O SEU NEGÓCIO</p><h2>Gostou deste exemplo?</h2><p>A Konnexy adapta a vitrine à sua marca, ao seu catálogo e ao seu atendimento.</p></div>
-    <a class="studio-contact" href="https://wa.me/5516991551200?text=Ol%C3%A1%2C%20Konnexy%21%20Vi%20as%20vitrines%20demonstrativas%20e%20quero%20conversar%20sobre%20um%20site%20para%20autope%C3%A7as.">Conversar com a Konnexy</a>
-  </aside>
-  <footer class="wrap footer">
-    <strong>RÉDEA <span>AUTOPEÇAS</span></strong>
-    <p>Marca fictícia. Demonstração de vitrine da Konnexy.</p>
-    <a href="#inicio">Voltar ao topo</a>
+  <section class="fechamento surge">
+    <h2>Quer um site assim para o seu negócio?</h2>
+    <p>Mesma estrutura, com a cara da sua empresa: seus serviços, suas fotos e o botão caindo no seu WhatsApp. Pronto em 1 dia.</p>
+    <div class="preco">
+      <span class="detalhe">Sites a partir de</span>
+      <span class="valor">R$ 597</span>
+      <span class="detalhe">+ R$ 59,90/mês</span>
+    </div>
+    <div class="acoes">
+      <a class="whats" href="https://wa.me/5516991551200?text=Vi%20os%20modelos%20de%20sites%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.97 6.45 17.51 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.21 8.23-8.21 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.4 5.81c0 4.53-3.69 8.21-8.2 8.21Z"/></svg>
+        Pedir meu site no WhatsApp
+      </a>
+      <span class="direct">ou envie <strong>SITE</strong> no Direct do <a href="https://www.instagram.com/konnexy.web/" target="_blank" rel="noopener">@konnexy.web</a></span>
+    </div>
+  </section>
+
+  <footer>
+    <p class="marca-rodape">Konnexy<span>.</span></p>
+    <p>Rédea Autopeças, Vértice Estética Automotiva, Manso Banho &amp; Tosa, Traço Fino Nail Studio e Esquadro Marcenaria &amp; Planejados são marcas fictícias, criadas só para demonstrar os modelos.</p>
+    <p>Imagens de banco licenciado (Pexels): Artem Podrez, Pavel Danilyuk, Tima Miroshnichenko, Max Costa e Everett Bumstead.</p>
   </footer>
+
+</div>
+
+<div class="barra">
+  <a href="https://wa.me/5516991551200?text=Vi%20os%20modelos%20de%20sites%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.97 6.45 17.51 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.21 8.23-8.21 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.4 5.81c0 4.53-3.69 8.21-8.2 8.21Z"/></svg>
+    Quero um site assim
+  </a>
+</div>
+
+<script>
+  // Entrada suave dos blocos conforme a rolagem.
+  (function () {
+    var els = document.querySelectorAll('.surge');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('dentro'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.remove('prepara'); e.target.classList.add('dentro'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight) el.classList.add('prepara');
+      io.observe(el);
+    });
+  })();
+
+  // Botões "Ver modelo" abrem o link público do modelo em nova aba.
+  document.querySelectorAll('a.ver').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (a.getAttribute('href') === '#') ev.preventDefault();
+    });
+  });
+</script>
 </body>
 </html>

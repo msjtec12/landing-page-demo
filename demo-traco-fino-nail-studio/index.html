@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="pt-BR" data-movimento="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Traço Fino Nail Studio · Agende seu horário</title>
+  <meta name="description" content="Traço Fino Nail Studio, modelo demonstrativo Konnexy. Alongamento, esmaltação em gel, nail art e manutenção com horário marcado pelo WhatsApp.">
+  <meta property="og:title" content="Traço Fino Nail Studio">
+  <meta property="og:description" content="Um traço fino, unha por unha. Agende seu horário pelo WhatsApp.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#f5f1ea">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg" fetchpriority="high">
+  <style>
+/* Tokens: papel off-white, preto de tinta e vinho de esmalte.
+   Caráter preciso e editorial: Libre Bodoni nos títulos, Public Sans no texto.
+   Assinatura: o fio vinho fino que acompanha a marca e os passos. */
+:root {
+  --fundo: #f5f1ea;
+  --superficie: #ede5d9;
+  --texto: #191512;
+  --texto-2: #4c453d;
+  --texto-3: #776c5f;
+  --linha: rgb(25 21 18 / 0.14);
+  --linha-forte: rgb(25 21 18 / 0.34);
+
+  --acento: #641c2b;
+  --acento-hover: #521624;
+  --acento-texto: #f8f3ec;
+  --foco: #641c2b;
+
+  --whats: #1b8a4c;
+  --whats-hover: #17783f;
+  --whats-icone: #f4fbf6;
+
+  --fonte-titulo: "Libre Bodoni", "Didot", "Bodoni MT", serif;
+  --fonte-texto: "Public Sans", "Segoe UI", sans-serif;
+
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px;
+  --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px; --e10: 128px;
+
+  --raio: 10px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --largura: 1280px;
+  --secao-y: clamp(96px, 14vh, 176px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --rapido: 160ms;
+  --medio: 600ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 clamp(16px, 1.05vw, 18px)/1.6 var(--fonte-texto);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  padding-bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--fonte-titulo); font-weight: 400; line-height: 1.08; margin: 0 0 var(--e5);
+  text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+}
+h1 { font-size: clamp(46px, 6.6vw, 100px); letter-spacing: -0.01em; }
+h2 { font-size: clamp(36px, 4.4vw, 64px); letter-spacing: -0.008em; }
+h3 { font-size: clamp(22px, 1.8vw, 27px); line-height: 1.2; margin-bottom: var(--e2); }
+p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; transition: none; }
+
+.contem { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Botões e links */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: 48px; padding: var(--e3) var(--e5);
+  font: 500 16px/1.2 var(--fonte-texto); text-decoration: none; cursor: pointer;
+  color: var(--acento-texto); background: var(--acento);
+  border: 1px solid transparent; border-radius: var(--raio);
+  transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease), border-color var(--rapido) var(--ease);
+}
+.botao:hover { background: var(--acento-hover); }
+.botao:active { transform: scale(0.98); }
+.botao--secundario { background: transparent; color: var(--texto); border-color: var(--linha-forte); }
+.botao--secundario:hover { background: var(--superficie); }
+.link {
+  color: var(--texto); text-decoration: underline; text-decoration-color: var(--linha-forte);
+  text-underline-offset: 0.25em; transition: text-decoration-color var(--rapido) var(--ease), color var(--rapido) var(--ease);
+}
+.link:hover { color: var(--acento); text-decoration-color: var(--acento); }
+.acoes { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
+
+/* Topo */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; gap: var(--e6);
+  padding: var(--e4) var(--gutter);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 78%, transparent), transparent);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease);
+}
+.topo.rolou { background: var(--fundo); border-color: var(--linha); }
+.marca { text-decoration: none; display: flex; align-items: baseline; gap: var(--e3); margin-right: auto; min-height: 40px; }
+.marca-texto { font-family: var(--fonte-titulo); font-size: 27px; line-height: 1; }
+.marca-texto::after { content: ""; display: block; height: 2px; margin-top: 5px; background: var(--acento); }
+.marca-sub { font-size: 14px; color: var(--texto-2); }
+.menu { display: flex; gap: var(--e6); align-items: center; font-size: 15px; }
+.menu a { text-decoration: none; color: var(--texto-2); padding-block: var(--e2); transition: color var(--rapido) var(--ease); }
+.menu a:hover { color: var(--acento); }
+.botao--topo { min-height: 40px; padding: var(--e2) var(--e4); font-size: 15px; }
+.menu-botao {
+  display: none; font: 500 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer; min-height: 40px;
+  background: transparent; border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
+}
+.menu-botao:active { transform: scale(0.98); }
+
+/* Abertura cinematográfica: o filme toca com a rolagem */
+.cine { position: relative; height: var(--altura, 420svh); }
+.cine-palco { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--superficie); }
+.cine-poster, .cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.js .cine-canvas:not(.pronto) { opacity: 0; }
+.cine-sombra { position: absolute; inset: 0; pointer-events: none; transition: opacity var(--medio) var(--ease); }
+.cine-sombra--topo { background: linear-gradient(to bottom, color-mix(in srgb, var(--fundo) 62%, transparent), transparent 20%); }
+.cine-sombra--base { background: linear-gradient(to top, var(--fundo) 0%, color-mix(in srgb, var(--fundo) 84%, transparent) 34%, transparent 66%); }
+.cine-sombra--esquerda { background: linear-gradient(to right, color-mix(in srgb, var(--fundo) 72%, transparent) 0%, color-mix(in srgb, var(--fundo) 30%, transparent) 42%, transparent 66%); }
+.cine-sombra--direita { background: linear-gradient(to left, color-mix(in srgb, var(--fundo) 72%, transparent) 0%, color-mix(in srgb, var(--fundo) 30%, transparent) 42%, transparent 66%); opacity: 0; /* decorativo */ }
+.cine[data-lado="direita"] .cine-sombra--esquerda { opacity: 0; /* decorativo */ }
+.cine[data-lado="direita"] .cine-sombra--direita { opacity: 1; }
+
+.momento {
+  position: absolute; left: var(--gutter); bottom: clamp(48px, 12svh, 128px);
+  width: min(640px, calc(100% - 2 * var(--gutter)));
+}
+.momento--direita { left: auto; right: var(--gutter); }
+.momento .apoio { font-size: clamp(17px, 1.35vw, 21px); color: var(--texto-2); max-width: 34ch; margin-bottom: var(--e6); }
+.momento .destaque {
+  font-family: var(--fonte-titulo); font-size: clamp(34px, 3.6vw, 56px); line-height: 1.12;
+  color: var(--texto); margin: 0 0 var(--e5); text-wrap: balance;
+}
+.momento .destaque:last-child { margin-bottom: 0; }
+.previa-nota { font-size: 14px; color: var(--texto-3); margin: var(--e5) 0 0; }
+html:not(.js) .cine { height: 100svh; }
+html:not(.js) .momento ~ .momento { display: none; }
+.js .momento { opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
+.js .momento.ativo { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Seções */
+.secao { padding-block: var(--secao-y); position: relative; }
+.secao + .secao { border-top: 1px solid var(--linha); }
+.secao h2 { max-width: 18ch; }
+.js [data-revelar] { opacity: 0; transform: translateY(12px);
+  transition: opacity var(--medio) var(--ease), transform var(--medio) var(--ease); }
+.js [data-revelar].visto { opacity: 1; transform: none; }
+
+.frase-grande {
+  font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.14; color: var(--texto); max-width: 24ch; margin: 0 0 var(--e6);
+}
+.frase-grande .tom { color: var(--acento); }
+.frase-texto { max-width: 56ch; }
+
+/* Serviços em linhas */
+.lista-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
+.lista-cabeca { position: sticky; top: 112px; }
+.lista-cabeca .link { display: inline-block; padding-block: 10px; }
+.itens { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e2) var(--e6);
+  padding: var(--e5) 0; border-bottom: 1px solid var(--linha);
+}
+.item h3 { margin: 0 0 var(--e1); transition: color var(--rapido) var(--ease); }
+.item:hover h3 { color: var(--acento); }
+.item p { margin: 0; font-size: 16px; }
+.item-acao { white-space: nowrap; padding-top: var(--e2); padding-bottom: var(--e2); font-size: 15px; }
+
+/* Passos do agendamento: faixa alinhada e centralizada */
+.passos-titulo { text-align: center; margin-inline: auto; }
+.passos { list-style: none; margin: var(--e7) auto 0; padding: 0; max-width: 1080px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e7) var(--e6);
+  counter-reset: passo; text-align: center; align-items: start; }
+.passos li { counter-increment: passo; border-top: 2px solid var(--acento); padding-top: var(--e5);
+  display: flex; flex-direction: column; align-items: center; }
+.passos li::before { content: counter(passo, decimal-leading-zero); display: block;
+  font-family: var(--fonte-titulo); font-size: 46px; line-height: 1; color: var(--acento);
+  margin-bottom: var(--e4); font-variant-numeric: lining-nums; }
+.passos p { margin: 0; font-size: 16px; max-width: 30ch; }
+@media (max-width: 760px) {
+  .passos { grid-template-columns: minmax(0, 1fr); gap: var(--e6); max-width: 420px; }
+}
+
+/* Perguntas */
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
+.pergunta { border-bottom: 1px solid var(--linha); }
+.pergunta:first-child { border-top: 1px solid var(--linha); }
+.pergunta summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--e5);
+  padding: var(--e5) 0; font-size: 18px; color: var(--texto); min-height: 48px;
+}
+.pergunta summary::-webkit-details-marker { display: none; }
+.pergunta summary::after { content: "+"; color: var(--acento); font-size: 22px; line-height: 1; transition: transform var(--rapido) var(--ease); }
+.pergunta[open] summary::after { transform: rotate(45deg); }
+.pergunta summary:hover { color: var(--acento); }
+.pergunta p { padding-bottom: var(--e5); margin: 0; max-width: 60ch; }
+
+/* Contato */
+.visita-dados { max-width: 640px; }
+.fatos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e3) var(--e5); margin: var(--e6) 0; padding-top: var(--e5); border-top: 1px solid var(--linha); }
+.fatos dt { color: var(--texto-3); font-size: 15px; }
+.fatos dd { margin: 0; color: var(--texto); }
+.fatos a { padding-block: var(--e1); }
+
+/* Rodapé */
+.rodape { border-top: 1px solid var(--linha); padding-block: var(--e9) var(--e7); }
+.rodape-marca { font-family: var(--fonte-titulo); font-size: clamp(52px, 9.5vw, 156px); line-height: 0.98; margin: 0 0 var(--e8); color: var(--texto); }
+.rodape-marca .fio { display: block; width: min(320px, 60%); height: 3px; background: var(--acento); margin-top: var(--e5); }
+.rodape-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--e6); color: var(--texto-2); font-size: 15px; }
+.rodape-grade p { margin: 0 0 var(--e1); }
+.rodape-grade a { color: var(--texto-2); padding-block: var(--e1); display: inline-block; }
+.rodape-titulo { color: var(--texto-3); }
+.rodape-previa { margin-top: var(--e7); font-size: 14px; color: var(--texto-3); max-width: 64ch; }
+
+/* WhatsApp flutuante, sempre visível */
+.whats {
+  position: fixed; right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  z-index: 60;
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--whats); color: var(--whats-icone);
+  transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease);
+}
+.whats:hover { background: var(--whats-hover); }
+.whats:active { transform: scale(0.96); }
+.whats svg { width: 28px; height: 28px; }
+
+@media (max-width: 900px) {
+  .lista-grade, .perguntas-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
+  .lista-cabeca { position: static; }
+}
+@media (max-width: 760px) {
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+    gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--fundo); border-bottom: 1px solid var(--linha); }
+  .menu.aberto { display: flex; }
+  .menu a { padding-block: var(--e3); }
+  .menu-botao { display: inline-flex; align-items: center; }
+  .topo { gap: var(--e3); }
+  .botao--topo { display: none; }
+  .marca-sub { display: none; }
+  .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(40px, 8svh, 72px); }
+  .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }
+  .cine-sombra--base { background: linear-gradient(to top, var(--fundo) 0%, color-mix(in srgb, var(--fundo) 86%, transparent) 42%, transparent 74%); }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .item-acao { padding-top: var(--e2); }
+}
+
+@media print {
+  .js [data-revelar] { opacity: 1; transform: none; }
+  .cine { height: 100svh; }
+  .momento ~ .momento { display: none; }
+  .js .momento--primeiro { opacity: 1; transform: none; }
+  .whats, .menu-botao { display: none; }
+}
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Traço Fino Nail Studio, início">
+    <span class="marca-texto">Traço Fino</span>
+    <span class="marca-sub">nail studio</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a>
+    <a href="#agendamento">Agendamento</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="botao botao--topo" data-whats href="#contato">Agendar horário</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <!-- Abertura: manicure em plano contínuo, detalhe da unha e do pincel.
+       Cada momento de texto entra no seu terço do filme. -->
+  <section id="inicio" class="cine" style="--altura: 420svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.3" data-lado="esquerda">
+        <h1>Um traço fino, unha por unha</h1>
+        <p class="apoio">Alongamento, esmaltação em gel e nail art com horário marcado pelo WhatsApp.</p>
+        <div class="acoes">
+          <a class="botao" data-whats href="#contato">Agendar no WhatsApp</a>
+          <a href="#servicos" class="botao botao--secundario">Ver os serviços</a>
+        </div>
+        <p class="previa-nota">Modelo demonstrativo Konnexy</p>
+      </div>
+      <div class="momento momento--direita" data-de="0.38" data-ate="0.66" data-lado="direita">
+        <p class="destaque">O pincel decide no milímetro</p>
+        <p class="apoio">Cutícula limpa, borda alinhada e desenho feito à mão, sem pressa na cadeira.</p>
+      </div>
+      <div class="momento" data-de="0.74" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Agende e saia com a unha pronta</p>
+        <p class="apoio">Escolha o serviço, confirme o horário e chegue sabendo quanto tempo reservar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Sobre o Traço Fino Nail Studio">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Unha bem feita se vê de perto. <span class="tom">O resto é o traço.</span></p>
+      <p class="frase-texto">O Traço Fino é para quem repara no acabamento: alongamento com curvatura natural, gel que dura a semana e nail art desenhada no pincel fino. O agendamento é pelo WhatsApp, com o serviço escolhido antes de sentar na cadeira.</p>
+    </div>
+  </section>
+
+  <section id="servicos" class="secao" data-secao="lista" data-amostra>
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>Serviços do studio</h2>
+        <p>Escolha o serviço e chame no WhatsApp para confirmar o horário. Se tiver uma referência de desenho, mande a foto junto.</p>
+        <a class="link" data-whats href="#contato">Agendar no WhatsApp</a>
+      </div>
+      <div data-revelar>
+        <ul class="itens">
+          <li class="item">
+            <div><h3>Alongamento</h3><p>Fibra ou gel moldado no formato que combina com a sua mão, com acabamento fino na ponta.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Agendar alongamento</a>
+          </li>
+          <li class="item">
+            <div><h3>Esmaltação em gel</h3><p>Cor uniforme, brilho de esmalte novo e secagem na cabine, sem esperar secar.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Agendar esmaltação</a>
+          </li>
+          <li class="item">
+            <div><h3>Nail art</h3><p>Francesinha, traço fino e desenho à mão, do mais discreto ao desenho completo.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Agendar nail art</a>
+          </li>
+          <li class="item">
+            <div><h3>Manutenção</h3><p>Reposição do crescimento, correção de quebra e troca da cor no mesmo atendimento.</p></div>
+            <a class="link item-acao" data-whats href="#contato">Agendar manutenção</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="agendamento" class="secao" data-secao="passos">
+    <div class="contem">
+      <h2 class="passos-titulo" data-revelar>Como funciona o agendamento</h2>
+      <ol class="passos" data-revelar>
+        <li>
+          <h3>Escolha o serviço</h3>
+          <p>Alongamento, gel, nail art ou manutenção, direto na conversa do WhatsApp.</p>
+        </li>
+        <li>
+          <h3>Agende o horário</h3>
+          <p>Você confirma dia e hora e já sabe quanto tempo o atendimento leva.</p>
+        </li>
+        <li>
+          <h3>Saia com a unha pronta</h3>
+          <p>Acabamento conferido unha por unha antes de você levantar da cadeira.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="perguntas" data-amostra>
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Perguntas de quem vai agendar</h2>
+      <div data-revelar>
+        <details class="pergunta">
+          <summary>Preciso mandar referência do desenho?</summary>
+          <p>Ajuda. Mande a foto da nail art que você quer na conversa do agendamento que o studio confirma se o desenho cabe no tempo do horário.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quanto tempo leva o alongamento?</summary>
+          <p>É o serviço mais demorado da cadeira. Na confirmação do horário, o studio informa quanto tempo reservar para o serviço escolhido.</p>
+        </details>
+        <details class="pergunta">
+          <summary>De quanto em quanto tempo faço manutenção?</summary>
+          <p>Depende do crescimento da sua unha. No atendimento, o studio indica o retorno ideal e já deixa o próximo horário marcado, se você quiser.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Posso remarcar pelo WhatsApp?</summary>
+          <p>Pode. Avise na mesma conversa do agendamento que o studio procura outro horário na agenda.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="secao" data-secao="visita">
+    <div class="contem">
+      <div class="visita-dados" data-revelar>
+        <h2>Agende seu horário</h2>
+        <p>Modelo demonstrativo da Konnexy, com um nail studio fictício. O botão chama a Konnexy no WhatsApp para pedir um site assim.</p>
+        <dl class="fatos">
+          <dt>Modelo</dt><dd>Traço Fino Nail Studio, marca fictícia de portfólio</dd>
+          <dt>Ação da página</dt><dd>Agendar horário escolhendo o serviço</dd>
+          <dt>WhatsApp</dt><dd><a class="link" data-whats href="#contato">(16) 99155-1200</a></dd>
+        </dl>
+        <div class="acoes">
+          <a class="botao" data-whats href="#contato">Quero um site assim</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Traço Fino<span class="fio" aria-hidden="true"></span></p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Modelo</p>
+        <p>Nail studio fictício de portfólio</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="#contato">WhatsApp (16) 99155-1200</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Atendimento</p>
+        <p>Alongamento, esmaltação em gel, nail art e manutenção</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Traço Fino Nail Studio</p>
+        <p>© <span data-ano>2026</span></p>
+      </div>
+    </div>
+    <p class="rodape-previa">Modelo demonstrativo Konnexy. Marca, textos, serviços e perguntas são amostras de portfólio, sem preços ou avaliações reais. Vídeo de banco de imagens licenciado (Pexels, Max Costa), só para ilustrar o modelo.</p>
+  </div>
+</footer>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Agendar no WhatsApp" href="#contato">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+window.SITE = {
+  nome: "Traço Fino Nail Studio",
+  whatsapp: {
+    numero: "5516991551200",
+    mensagem: "Vi o modelo de nail studio e quero um site assim"
+  },
+  frames: {
+    total: 128,
+    desktop: "assets/frames/desktop/f_{n}.webp",
+    mobile: "assets/frames/mobile/f_{n}.webp"
+  }
+};
+</script>
+<script>
+(function () {
+  var S = window.SITE || {};
+  var reduzir = false; /* movimento sempre ativo, inclusive no celular */
+  var celular = matchMedia("(max-width: 760px)").matches;
+
+  /* Rolagem que toca o filme */
+  var cine = document.querySelector(".cine");
+  var canvas = cine && cine.querySelector(".cine-canvas");
+  if (cine && canvas && S.frames && S.frames.total) {
+    var ctx = canvas.getContext("2d");
+    var total = S.frames.total;
+    var padrao = celular ? S.frames.mobile : S.frames.desktop;
+    var src = function (i) { return padrao.replace("{n}", String(i + 1).padStart(4, "0")); };
+    var quadros = new Array(total);
+    var momentos = Array.prototype.slice.call(cine.querySelectorAll(".momento"));
+    var alvo = 0, atual = 0, desenhado = -1;
+
+    var carregar = function (i) {
+      if (quadros[i]) return quadros[i];
+      var img = new Image();
+      img.decoding = "async";
+      img.src = src(i);
+      img.onload = function () { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
+      return (quadros[i] = img);
+    };
+
+    carregar(0);
+    if (!reduzir) {
+      var fila = [], vistos = {};
+      vistos[0] = true;
+      [8, 4, 2, 1].forEach(function (passo) {
+        for (var i = 0; i < total; i += passo) {
+          if (!vistos[i]) { vistos[i] = true; fila.push(i); }
+        }
+      });
+      var k = 0;
+      var lote = function () {
+        for (var n = 0; n < 3 && k < fila.length; n++) carregar(fila[k++]);
+        if (k < fila.length) setTimeout(lote, 90);
+      };
+      lote();
+    }
+
+    var pronto = function (i) { return quadros[i] && quadros[i].complete && quadros[i].naturalWidth; };
+    var maisProximo = function (i) {
+      for (var d = 0; d < total; d++) {
+        if (pronto(i - d)) return i - d;
+        if (pronto(i + d)) return i + d;
+      }
+      return -1;
+    };
+
+    var ajustar = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      desenhado = -1;
+      desenhar(Math.round(atual), true);
+    };
+
+    function desenhar(i, forcar) {
+      var j = maisProximo(i);
+      if (j < 0 || (j === desenhado && !forcar)) return;
+      var img = quadros[j];
+      var cw = canvas.width, ch = canvas.height;
+      var escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      var w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      desenhado = j;
+      canvas.classList.add("pronto");
+    }
+
+    var progresso = function () {
+      var r = cine.getBoundingClientRect();
+      var curso = cine.offsetHeight - window.innerHeight;
+      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+    };
+
+    var ladoAtual = "";
+    var atualizarMomentos = function (p) {
+      var lado = "esquerda";
+      momentos.forEach(function (m) {
+        var de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
+        var ativo = p >= de && (p < ate || (ate >= 1 && p >= 1));
+        m.classList.toggle("ativo", ativo);
+        if (ativo) lado = m.dataset.lado || lado;
+      });
+      if (lado !== ladoAtual) { cine.dataset.lado = lado; ladoAtual = lado; }
+    };
+
+    var quadro = function () {
+      alvo = progresso() * (total - 1);
+      atual += (alvo - atual) * 0.18;
+      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
+      desenhar(Math.round(atual));
+      atualizarMomentos(atual / (total - 1));
+      requestAnimationFrame(quadro);
+    };
+
+    var mq = matchMedia("(max-width: 760px)");
+    var trocarFonte = function () {
+      var novo = mq.matches ? S.frames.mobile : S.frames.desktop;
+      if (novo === padrao) return;
+      padrao = novo; quadros = new Array(total); desenhado = -1;
+      carregar(Math.round(atual));
+      for (var i = 0; i < total; i++) carregar(i);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", trocarFonte);
+    window.addEventListener("resize", ajustar);
+    if ("ResizeObserver" in window) new ResizeObserver(ajustar).observe(canvas);
+    ajustar();
+    if (reduzir) atualizarMomentos(0);
+    else requestAnimationFrame(quadro);
+  }
+
+  /* Topo e menu do celular */
+  var topo = document.querySelector(".topo");
+  var aoRolar = function () {
+    if (topo) topo.classList.toggle("rolou", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  var menu = document.querySelector(".menu");
+  var menuBotao = document.querySelector(".menu-botao");
+  if (menu && menuBotao) {
+    var fechar = function () {
+      menu.classList.remove("aberto");
+      menuBotao.setAttribute("aria-expanded", "false");
+      menuBotao.textContent = "Menu";
+    };
+    menuBotao.addEventListener("click", function () {
+      var abrir = !menu.classList.contains("aberto");
+      menu.classList.toggle("aberto", abrir);
+      menuBotao.setAttribute("aria-expanded", String(abrir));
+      menuBotao.textContent = abrir ? "Fechar" : "Menu";
+      if (abrir && topo) topo.classList.add("rolou");
+    });
+    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", fechar); });
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+  }
+
+  /* Entrada discreta das seções, uma vez */
+  var alvos = document.querySelectorAll("[data-revelar]");
+  if (reduzir || !("IntersectionObserver" in window)) {
+    alvos.forEach(function (el) { el.classList.add("visto"); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    alvos.forEach(function (el) { io.observe(el); });
+    /* Rede de segurança: nenhum conteúdo fica escondido se o observador falhar */
+    setTimeout(function () {
+      alvos.forEach(function (el) { el.classList.add("visto"); });
+    }, 2500);
+  }
+  document.querySelectorAll("[data-ano]").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* Links de WhatsApp */
+  if (S.whatsapp) {
+    var num = String(S.whatsapp.numero || "").replace(/\D/g, "");
+    var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(S.whatsapp.mensagem || "");
+    document.querySelectorAll("[data-whats]").forEach(function (a) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+})();
+</script>
+</body>
+</html>
