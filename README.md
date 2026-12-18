@@ -3,7 +3,7 @@
 Site estático: índice do portfólio na raiz e um demo por pasta
 (`demo-redea-autopecas/`, `demo-vertice-estetica-automotiva/`,
 `demo-manso-banho-e-tosa/`, `demo-traco-fino-nail-studio/`,
-`demo-esquadro-marcenaria/`), cada um com seu `index.html` e os
+`demo-esquadro-marcenaria/`, `demo-raizes-do-campo/`), cada um com seu `index.html` e os
 frames do filme de abertura em `assets/frames/` (desktop e mobile).
 
 ## Subir no GitHub

@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "fps": 12,
+  "desktop": {
+    "path": "/frames/desktop/",
+    "pattern": "f_{i}.webp",
+    "pad": 4,
+    "count": 120,
+    "width": 1600,
+    "height": 900
+  },
+  "mobile": {
+    "path": "/frames/mobile/",
+    "pattern": "f_{i}.webp",
+    "pad": 4,
+    "count": 120,
+    "width": 540,
+    "height": 960
+  },
+  "posterDesktop": "/frames/poster-desktop.webp",
+  "posterMobile": "/frames/poster-mobile.webp",
+  "keyframes": [
+    "/frames/key-1.webp",
+    "/frames/key-2.webp",
+    "/frames/key-3.webp"
+  ]
+}
