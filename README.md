@@ -3,7 +3,8 @@
 Site estático: índice do portfólio na raiz e um demo por pasta
 (`demo-redea-autopecas/`, `demo-vertice-estetica-automotiva/`,
 `demo-manso-banho-e-tosa/`, `demo-traco-fino-nail-studio/`,
-`demo-esquadro-marcenaria/`, `demo-raizes-do-campo/`, `demo-lume-estetica-avancada/`), cada um com seu `index.html` e os
+`demo-esquadro-marcenaria/`, `demo-raizes-do-campo/`, `demo-lume-estetica-avancada/`,
+`demo-lente-fotografia/`, `demo-casa-aurora-eventos/`), cada um com seu `index.html` e os
 ativos da página em `assets/` (incluindo frames em `assets/frames/` nos modelos com vídeo em scroll). Prévias dedicadas a clientes ficam em pastas `previa-*/` acessíveis apenas por link direto, sem exibição no índice público.
 
 ## Subir no GitHub

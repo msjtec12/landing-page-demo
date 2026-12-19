@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR" data-movimento="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Casa Aurora Eventos — modelo demonstrativo de site para salão de festas: casamentos, 15 anos, aniversários e eventos corporativos.">
+<link rel="icon" href="icon.webp" type="image/webp">
+<meta property="og:title" content="Casa Aurora Eventos — Salão de Festas & Jardim">
+<meta property="og:description" content="Casamentos, 15 anos, aniversários e eventos corporativos com salão climatizado, jardim para cerimônia e estrutura completa.">
+<meta property="og:image" content="assets/hero-salao-noite.jpg">
+<link rel="preload" as="image" href="assets/hero-salao-noite.jpg" fetchpriority="high">
+<title>Casa Aurora Eventos — Salão de Festas (modelo demonstrativo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16100d; --bg2:#1f1712; --card:#241a14; --line:rgba(216,178,110,.22);
+  --ink:#f4ead9; --muted:#c9b8a3; --gold:#d8b26e; --gold2:#b98c45; --rose:#c97b63;
+  --wa:#25d366; --radius:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+h2{font-size:clamp(2rem,5.4vw,3.2rem)}
+h2 em{color:var(--gold);font-style:italic}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold)}
+.lead{color:var(--muted);max-width:62ch;margin-top:.8rem;font-size:1.05rem}
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:52px;padding:.8rem 1.5rem;border-radius:999px;
+  font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#0b2e18}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a1c08}
+.btn-ghost{background:rgba(22,16,13,.82);border-color:rgba(244,234,217,.45);color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(22,16,13,.96);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand-mark{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold)}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;white-space:nowrap;font-weight:600;letter-spacing:.02em;display:block;line-height:1}
+.brand small{color:var(--muted);letter-spacing:.28em;text-transform:uppercase;font-size:.58rem}
+.demo-badge{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2a1c08;
+  background:var(--gold);padding:.32rem .7rem;border-radius:999px;white-space:nowrap}
+.nav .btn{min-height:44px;padding:.55rem 1.15rem}
+@media(max-width:640px){.nav .btn{display:none}.brand small{display:none}.hero-in{padding-bottom:6rem}.demo-badge{font-size:.58rem;letter-spacing:.06em;padding:.28rem .5rem}.brand b{font-size:1.05rem}.brand-mark{width:34px;height:34px;font-size:1rem}.brand{gap:.5rem}.nav{gap:.6rem}}
+@media(max-width:360px){.demo-badge{font-size:.52rem;padding:.24rem .42rem;letter-spacing:.03em}.brand b{font-size:.96rem}.hero-stats{gap:.5rem}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;will-change:transform;transform:translate3d(0,var(--py,0px),0) scale(1.08)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kenBurns 26s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.18) translate(-1.6%,-2.2%)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,16,13,.55),rgba(22,16,13,.08) 38%,rgba(22,16,13,.88) 88%,var(--bg))}
+.hero-in{position:relative;z-index:2;padding:8.5rem 0 3.2rem;width:min(1160px,92%);margin-inline:auto}
+.hero h1{font-size:clamp(2.9rem,8.5vw,5.6rem);max-width:13ch;margin:.7rem 0 1rem;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:52ch;color:#ead9c2;font-size:clamp(1.02rem,2.6vw,1.2rem)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(244,234,217,.25)}
+.hero-stats b{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,4.5vw,2.3rem);color:var(--gold);display:block;line-height:1}
+.hero-stats span{color:var(--muted);font-size:.86rem}
+.note{font-size:.78rem;color:var(--muted);margin-top:.9rem}
+
+/* date checker */
+.checker{background:linear-gradient(160deg,var(--bg2),var(--card));border:1px solid var(--line);border-radius:24px;
+  padding:clamp(1.4rem,4vw,2.4rem);display:grid;gap:1.6rem}
+@media(min-width:900px){.checker{grid-template-columns:1fr 1.25fr;align-items:center}}
+.checker h2{font-size:clamp(1.9rem,4.5vw,2.7rem)}
+form{display:grid;gap:.9rem}
+@media(min-width:640px){form{grid-template-columns:1fr 1fr}form .full{grid-column:1/-1}}
+label{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:grid;gap:.4rem}
+input,select{min-height:52px;border-radius:12px;border:1px solid var(--line);background:#171008;color:var(--ink);
+  padding:.7rem .9rem;font:inherit;font-size:1rem;width:100%;color-scheme:dark}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+form .btn{justify-content:center;width:100%}
+.form-hint{font-size:.85rem;color:var(--muted)}
+
+/* structure */
+.grid-estrutura{display:grid;gap:1.1rem;margin-top:2.4rem}
+@media(min-width:760px){.grid-estrutura{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid-estrutura{grid-template-columns:repeat(4,1fr)}}
+.estrutura-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.estrutura-card img{height:212px;width:100%;object-fit:cover;margin-top:-21px;transform:translateY(var(--py,0px)) scale(1.12)}
+.estrutura-card div{padding:1.1rem 1.2rem 1.3rem}
+.estrutura-card h3{font-size:1.45rem;margin-bottom:.35rem}
+.estrutura-card p{color:var(--muted);font-size:.95rem}
+.capacidade{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.capacidade span{border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.92rem;color:var(--muted)}
+.capacidade b{color:var(--gold)}
+
+/* event types */
+.tipos{background:var(--bg2)}
+.grid-tipos{display:grid;gap:1.1rem;margin-top:2.4rem}
+@media(min-width:640px){.grid-tipos{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid-tipos{grid-template-columns:repeat(4,1fr)}}
+.tipo{position:relative;border-radius:var(--radius);overflow:hidden;min-height:380px;display:flex;align-items:flex-end;
+  text-decoration:none;border:1px solid var(--line)}
+.tipo img{position:absolute;left:0;top:-24px;width:100%;height:calc(100% + 48px);object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1);transform:translateY(var(--py,0px)) scale(1.05)}
+.tipo:hover img{transform:translateY(var(--py,0px)) scale(1.13)}
+.tipo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(16,10,7,.92))}
+.tipo div{position:relative;z-index:2;padding:1.3rem}
+.tipo h3{font-size:1.8rem}
+.tipo p{color:#e6d5ba;font-size:.93rem;margin:.3rem 0 .7rem}
+.tipo strong{color:var(--gold);font-size:.9rem}
+
+/* packages */
+.grid-pacotes{display:grid;gap:1.1rem;margin-top:2.4rem;align-items:stretch}
+@media(min-width:900px){.grid-pacotes{grid-template-columns:repeat(3,1fr)}}
+.pacote{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.8rem;display:flex;flex-direction:column}
+.pacote.destaque{border-color:var(--gold);background:linear-gradient(170deg,#2e2013,var(--card));position:relative}
+.pacote .tag{position:absolute;top:-14px;left:1.6rem;background:var(--gold);color:#2a1c08;font-weight:700;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px}
+.pacote h3{font-size:1.9rem}
+.pacote .preco{margin:.8rem 0 .2rem;color:var(--muted);font-size:.9rem}
+.pacote .preco b{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--gold);line-height:1}
+.pacote ul{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;gap:.55rem;color:var(--muted);font-size:.96rem}
+.pacote li{display:flex;gap:.6rem}
+.pacote li::before{content:"✦";color:var(--gold);flex:none}
+.pacote .btn{margin-top:auto;justify-content:center}
+.ilustrativo{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
+
+/* gallery */
+.galeria{background:var(--bg2)}
+.masonry{columns:2;column-gap:.9rem;margin-top:2.4rem}
+@media(min-width:900px){.masonry{columns:3}}
+.masonry button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  margin-bottom:.9rem;cursor:pointer;background:none;break-inside:avoid}
+.masonry img{width:100%;transition:transform .5s}
+.masonry button:hover img{transform:scale(1.04)}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,6,4,.94);display:none;place-items:center;padding:1rem}
+.lightbox.open{display:grid}
+.lightbox img{max-height:86svh;max-width:100%;border-radius:14px}
+.lightbox button{position:absolute;top:1rem;right:1rem;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
+
+/* testimonials */
+.grid-depo{display:grid;gap:1.1rem;margin-top:2.4rem}
+@media(min-width:900px){.grid-depo{grid-template-columns:repeat(3,1fr)}}
+.depo{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+.depo .stars{color:var(--gold);letter-spacing:.2em}
+.depo p{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;line-height:1.35;margin:.8rem 0 1rem}
+.depo footer{color:var(--muted);font-size:.9rem}
+.depo footer b{color:var(--ink)}
+
+/* faq */
+.faq-list{margin-top:2.2rem;display:grid;gap:.8rem;max-width:820px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 1.3rem}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;
+  font-weight:600;list-style:none;padding:.6rem 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.5rem;flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 1.2rem}
+
+/* final */
+.final{position:relative;padding:0;overflow:hidden}
+.final-bg{position:absolute;inset:-14% 0;will-change:transform;transform:translate3d(0,var(--py,0px),0)}
+.final-bg img{width:100%;height:100%;object-fit:cover;animation:kenBurns 30s ease-in-out infinite alternate-reverse}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(22,16,13,.55) 40%,rgba(22,16,13,.9))}
+.final-in{position:relative;z-index:2;text-align:center;padding:clamp(4.5rem,10vw,7rem) 0}
+.final-in h2{font-size:clamp(2.4rem,7vw,4.2rem);max-width:18ch;margin:.6rem auto 1rem}
+.final-in p{color:#ead9c2;max-width:52ch;margin:0 auto 1.8rem}
+
+footer.site{padding:2.6rem 0 calc(2.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;color:var(--muted);font-size:.92rem}
+footer.site .serif{font-size:1.6rem;color:var(--ink)}
+.konnexy{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.konnexy b{color:var(--gold)}
+
+.float-wa{position:fixed;right:1rem;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);
+  display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.45);
+  bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.float-wa svg{width:30px;height:30px;fill:#0b2e18}
+
+/* cinematic scroll */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--gold2),var(--gold),var(--rose))}
+body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
+  box-shadow:inset 0 0 18vmax rgba(8,4,2,.38)}
+.hero-in{will-change:transform,opacity}
+.hero-in>*{animation:heroIn 1.15s cubic-bezier(.22,1,.36,1) both}
+.hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}
+.hero-in>*:nth-child(4){animation-delay:.38s}.hero-in>*:nth-child(5){animation-delay:.55s}
+.hero-in>*:nth-child(6){animation-delay:.68s}
+@keyframes heroIn{from{opacity:0;transform:translateY(38px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.scroll-cue{position:absolute;right:6.2rem;bottom:8.5rem;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  color:rgba(244,234,217,.75);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;writing-mode:vertical-rl}
+.scroll-cue::after{content:"";width:1px;height:64px;background:linear-gradient(180deg,var(--gold),transparent);
+  transform-origin:top;animation:cueDrop 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cueDrop{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){.scroll-cue{display:none}}
+section h2::after{content:"";display:block;width:76px;height:2px;margin-top:1rem;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1) .25s}
+section h2.in::after,section .in h2::after{transform:scaleX(1)}
+.final h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center}
+.reveal{opacity:0;transform:translateY(48px) scale(.985);filter:blur(6px);
+  transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Casa Aurora Eventos — início">
+      <span class="brand-mark">A</span>
+      <span><b>Casa Aurora</b><small>Eventos</small></span>
+    </a>
+    <span class="demo-badge">Modelo demonstrativo</span>
+    <a class="btn btn-wa" href="https://wa.me/5516991551200?text=Ol%C3%A1!%20Quero%20consultar%20uma%20data%20na%20Casa%20Aurora%20Eventos." target="_blank" rel="noopener">Consultar data</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg"><img src="assets/hero-salao-noite.jpg" alt="Salão de festas à noite com mesas postas, velas e luminárias pendentes (imagem ilustrativa)"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Salão de festas &amp; jardim para eventos</p>
+    <h1>Sua festa merece um cenário à altura da <em>memória</em>.</h1>
+    <p>Casamentos, 15 anos, aniversários e eventos corporativos em um espaço que une salão climatizado, jardim para cerimônia e estrutura completa — você só precisa trazer os convidados.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="#consultar">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.77 9.77 0 0 1-4.99-1.37l-.36-.21-3.71.97 1-3.62-.24-.37a9.77 9.77 0 1 1 8.31 4.6m8.3-18.1A11.8 11.8 0 0 0 12.04.2C5.5.2.16 5.54.16 12.08c0 2.1.55 4.15 1.6 5.96L.06 24l6.1-1.6a11.85 11.85 0 0 0 5.88 1.5h.01c6.54 0 11.87-5.34 11.87-11.88 0-3.18-1.24-6.16-3.58-8.33"/></svg>
+        Consultar minha data
+      </a>
+      <a class="btn btn-ghost" href="#pacotes">Ver pacotes</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>250</b><span>convidados no salão</span></div>
+      <div><b>2</b><span>ambientes: salão + jardim</span></div>
+      <div><b>80</b><span>vagas de estacionamento</span></div>
+    </div>
+    <p class="note">Espaço fictício criado para demonstração. Imagens ilustrativas.</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Role para descobrir</div>
+</section>
+
+<section id="consultar">
+  <div class="wrap">
+    <div class="checker">
+      <div>
+        <p class="eyebrow">Agenda aberta</p>
+        <h2>Sua data ainda está <em>livre?</em></h2>
+        <p class="lead">Sábados de casamento e 15 anos fecham com meses de antecedência. Conte a data e o tamanho da festa: a mensagem chega pronta no nosso WhatsApp e respondemos com a disponibilidade e o orçamento.</p>
+      </div>
+      <form id="form-data">
+        <label>Tipo de evento
+          <select id="f-tipo">
+            <option>Casamento</option>
+            <option>Aniversário de 15 anos</option>
+            <option>Aniversário</option>
+            <option>Evento corporativo</option>
+            <option>Outro evento</option>
+          </select>
+        </label>
+        <label>Data pretendida
+          <input type="date" id="f-data">
+        </label>
+        <label>Nº de convidados
+          <select id="f-convidados">
+            <option>Até 80</option>
+            <option selected>De 81 a 150</option>
+            <option>De 151 a 250</option>
+            <option>Mais de 250</option>
+          </select>
+        </label>
+        <label>Pacote de interesse
+          <select id="f-pacote">
+            <option>Ainda não sei — quero orientação</option>
+            <option>Essencial</option>
+            <option>Aurora</option>
+            <option>Completo</option>
+            <option>Só o espaço (locação)</option>
+          </select>
+        </label>
+        <div class="full">
+          <button class="btn btn-wa" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.77 9.77 0 0 1-4.99-1.37l-.36-.21-3.71.97 1-3.62-.24-.37a9.77 9.77 0 1 1 8.31 4.6m8.3-18.1A11.8 11.8 0 0 0 12.04.2C5.5.2.16 5.54.16 12.08c0 2.1.55 4.15 1.6 5.96L.06 24l6.1-1.6a11.85 11.85 0 0 0 5.88 1.5h.01c6.54 0 11.87-5.34 11.87-11.88 0-3.18-1.24-6.16-3.58-8.33"/></svg>
+            Enviar e consultar no WhatsApp
+          </button>
+          <p class="form-hint" style="margin-top:.7rem">Sem compromisso: você recebe disponibilidade da data, valores e pode agendar uma visita ao espaço.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="estrutura" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">A estrutura</p>
+    <h2 class="reveal">Tudo pronto para a festa <em>acontecer</em></h2>
+    <p class="lead reveal">Nada de improvisar fornecedor por fornecedor: o espaço já nasce montado para receber, servir e celebrar — do “sim” no jardim à última música na pista.</p>
+    <div class="grid-estrutura">
+      <article class="estrutura-card reveal">
+        <img src="assets/salao-mesa-longa.jpg" alt="Mesa longa posta com velas e luzes no salão (imagem ilustrativa)" loading="lazy">
+        <div><h3>Salão climatizado</h3><p>Pé-direito alto, iluminação cênica e pista de dança integrada. Conforto para até 250 convidados sentados.</p></div>
+      </article>
+      <article class="estrutura-card reveal">
+        <img src="assets/jardim-cerimonia.jpg" alt="Cerimônia ao ar livre com arco de flores no jardim (imagem ilustrativa)" loading="lazy">
+        <div><h3>Jardim para cerimônia</h3><p>Gramado e arco floral para o “sim” ao pôr do sol — e plano B coberto se o tempo virar.</p></div>
+      </article>
+      <article class="estrutura-card reveal">
+        <img src="assets/mesa-flores-velas.jpg" alt="Detalhe de mesa posta com flores e velas (imagem ilustrativa)" loading="lazy">
+        <div><h3>Cozinha de apoio</h3><p>Estrutura completa para buffet próprio ou parceiro, com copa, freezer e área de montagem separada dos convidados.</p></div>
+      </article>
+      <article class="estrutura-card reveal">
+        <img src="assets/jardim-noite-luzes.jpg" alt="Mesas no jardim à noite sob cordões de luz (imagem ilustrativa)" loading="lazy">
+        <div><h3>Estacionamento e camarim</h3><p>80 vagas no local, camarim para noivos/debutante e gerador para a festa não parar por nada.</p></div>
+      </article>
+    </div>
+    <div class="capacidade reveal">
+      <span><b>250</b> convidados sentados</span>
+      <span><b>400</b> em formato coquetel</span>
+      <span><b>6h</b> de festa + montagem</span>
+      <span>Acessibilidade total</span>
+      <span>Gerador próprio</span>
+    </div>
+  </div>
+</section>
+
+<section class="tipos" id="eventos">
+  <div class="wrap">
+    <p class="eyebrow reveal">Tipos de evento</p>
+    <h2 class="reveal">Um espaço, <em>quatro</em> grandes noites</h2>
+    <div class="grid-tipos">
+      <a class="tipo" href="#consultar" data-tipo="Casamento">
+        <img src="assets/casamento-arco-flores.jpg" alt="Arco de flores coloridas para cerimônia de casamento (imagem ilustrativa)" loading="lazy">
+        <div><h3>Casamentos</h3><p>Cerimônia no jardim, recepção no salão e a foto que vai para a parede.</p><strong>Consultar data →</strong></div>
+      </a>
+      <a class="tipo" href="#consultar" data-tipo="Aniversário de 15 anos">
+        <img src="assets/hero-salao-noite.jpg" alt="Salão decorado com luminárias para festa de 15 anos (imagem ilustrativa)" loading="lazy">
+        <div><h3>15 anos</h3><p>Pista cheia, valsa no centro do salão e camarim só para a debutante.</p><strong>Consultar data →</strong></div>
+      </a>
+      <a class="tipo" href="#consultar" data-tipo="Aniversário">
+        <img src="assets/aniversario-decoracao.jpg" alt="Mesas decoradas com balões coloridos para aniversário (imagem ilustrativa)" loading="lazy">
+        <div><h3>Aniversários</h3><p>Do infantil ao de 60: decoração livre e espaço para a família inteira.</p><strong>Consultar data →</strong></div>
+      </a>
+      <a class="tipo" href="#consultar" data-tipo="Evento corporativo">
+        <img src="assets/corporativo-jantar.jpg" alt="Jantar corporativo com mesas redondas e lustres (imagem ilustrativa)" loading="lazy">
+        <div><h3>Corporativo</h3><p>Confraternizações, premiações e lançamentos com palco, som e telão.</p><strong>Consultar data →</strong></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <p class="eyebrow reveal">Pacotes</p>
+    <h2 class="reveal">Escolha o tamanho da <em>sua festa</em></h2>
+    <p class="lead reveal">Do espaço pronto para você montar do seu jeito ao pacote com buffet, decoração e equipe. Valores ilustrativos deste modelo — o orçamento real sai da sua data e nº de convidados.</p>
+    <div class="grid-pacotes">
+      <article class="pacote">
+        <h3>Essencial</h3>
+        <p class="preco">a partir de<br><b>R$ 2.900</b></p>
+        <ul>
+          <li>Locação do salão + jardim por 6h</li>
+          <li>Mesas, cadeiras e toalhas</li>
+          <li>Cozinha de apoio e camarim</li>
+          <li>Estacionamento para convidados</li>
+          <li>Equipe de apoio no dia</li>
+        </ul>
+        <button class="btn btn-ghost" data-pacote="Essencial">Quero o Essencial</button>
+      </article>
+      <article class="pacote destaque">
+        <span class="tag">Mais procurado</span>
+        <h3>Aurora</h3>
+        <p class="preco">a partir de<br><b>R$ 4.900</b></p>
+        <ul>
+          <li>Tudo do Essencial</li>
+          <li>Decoração base + iluminação cênica</li>
+          <li>Som, DJ e pista de dança</li>
+          <li>Cerimonial do dia</li>
+          <li>Degustação para 2 pessoas</li>
+        </ul>
+        <button class="btn btn-gold" data-pacote="Aurora">Quero o Aurora</button>
+      </article>
+      <article class="pacote">
+        <h3>Completo</h3>
+        <p class="preco">a partir de<br><b>R$ 7.900</b></p>
+        <ul>
+          <li>Tudo do Aurora</li>
+          <li>Buffet completo para convidados</li>
+          <li>Bolo, doces e mesa de café</li>
+          <li>Foto e filmagem do evento</li>
+          <li>Assessoria desde a assinatura</li>
+        </ul>
+        <button class="btn btn-ghost" data-pacote="Completo">Quero o Completo</button>
+      </article>
+    </div>
+    <p class="ilustrativo">* Pacotes e valores ilustrativos, criados para este modelo demonstrativo. Parcelamento e condições são definidos no orçamento.</p>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <p class="eyebrow reveal">Galeria</p>
+    <h2 class="reveal">Imagine sua festa <em>aqui</em></h2>
+    <div class="masonry">
+      <button data-full="assets/hero-salao-noite.jpg" aria-label="Ampliar foto do salão"><img src="assets/hero-salao-noite.jpg" alt="Salão com luminárias pendentes e mesas postas (imagem ilustrativa)" loading="lazy"></button>
+      <button data-full="assets/jardim-cerimonia.jpg" aria-label="Ampliar foto da cerimônia no jardim"><img src="assets/jardim-cerimonia.jpg" alt="Cerimônia no jardim com arco de flores (imagem ilustrativa)" loading="lazy"></button>
+      <button data-full="assets/mesa-flores-velas.jpg" aria-label="Ampliar foto de detalhe de mesa"><img src="assets/mesa-flores-velas.jpg" alt="Detalhe de mesa com flores e vela (imagem ilustrativa)" loading="lazy"></button>
+      <button data-full="assets/jardim-noite-luzes.jpg" aria-label="Ampliar foto do jardim à noite"><img src="assets/jardim-noite-luzes.jpg" alt="Jardim à noite com mesas e cordões de luz (imagem ilustrativa)" loading="lazy"></button>
+      <button data-full="assets/salao-mesa-longa.jpg" aria-label="Ampliar foto da mesa longa"><img src="assets/salao-mesa-longa.jpg" alt="Mesa longa posta com velas e flores (imagem ilustrativa)" loading="lazy"></button>
+      <button data-full="assets/corporativo-jantar.jpg" aria-label="Ampliar foto de evento corporativo"><img src="assets/corporativo-jantar.jpg" alt="Jantar corporativo no salão (imagem ilustrativa)" loading="lazy"></button>
+    </div>
+    <p class="ilustrativo">Imagens ilustrativas de referência visual para este modelo.</p>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="wrap">
+    <p class="eyebrow reveal">Quem já celebrou</p>
+    <h2 class="reveal">Histórias que começaram com <em>uma data</em></h2>
+    <div class="grid-depo">
+      <article class="depo reveal">
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p>“Casamos no jardim ao pôr do sol e a festa seguiu no salão sem ninguém perceber a transição. Os convidados falam daquela noite até hoje.”</p>
+        <footer><b>Marina &amp; Felipe</b> · casamento, 180 convidados</footer>
+      </article>
+      <article class="depo reveal">
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p>“Os 15 anos da minha filha foram exatamente como ela sonhou: pista cheia a noite toda e uma equipe que cuidou de tudo sem eu precisar pedir.”</p>
+        <footer><b>Renata C.</b> · aniversário de 15 anos</footer>
+      </article>
+      <article class="depo reveal">
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p>“Fizemos a confraternização da empresa para 220 pessoas. Palco, som e jantar impecáveis — já reservamos a data do ano que vem.”</p>
+        <footer><b>Equipe de RH</b> · evento corporativo</footer>
+      </article>
+    </div>
+    <p class="ilustrativo">Depoimentos ilustrativos deste modelo demonstrativo.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal">Perguntas frequentes</p>
+    <h2 class="reveal">Antes de <em>reservar</em></h2>
+    <div class="faq-list">
+      <details><summary>Com quanto tempo de antecedência devo reservar?</summary>
+        <p>Sábados de casamento e 15 anos costumam fechar de 8 a 12 meses antes. Sextas, domingos e datas de semana têm mais disponibilidade — e condições melhores. Consulte sua data no formulário acima.</p></details>
+      <details><summary>Posso levar meu próprio buffet e decoração?</summary>
+        <p>Pode. No pacote Essencial você monta a festa com seus fornecedores usando nossa cozinha de apoio. Nos pacotes Aurora e Completo, cuidamos de tudo para você.</p></details>
+      <details><summary>E se chover no dia da cerimônia no jardim?</summary>
+        <p>O salão comporta a cerimônia completa com o mesmo layout de cadeiras. A decisão pode ser tomada no próprio dia, sem custo extra.</p></details>
+      <details><summary>Qual é o horário da festa?</summary>
+        <p>São 6 horas de evento, com acesso para montagem a partir da manhã. Horas extras podem ser contratadas no orçamento.</p></details>
+      <details><summary>Posso visitar o espaço antes de decidir?</summary>
+        <p>Claro — recomendamos. Chame no WhatsApp com sua data pretendida e agendamos uma visita guiada, inclusive com o salão montado em dia de evento.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final-bg" aria-hidden="true"><img src="assets/jardim-noite-luzes.jpg" alt="" loading="lazy"></div>
+  <div class="wrap final-in">
+    <p class="eyebrow">Agenda aberta</p>
+    <h2>A melhor data é a que ainda está <em>livre</em>.</h2>
+    <p>Conte o tipo de festa, a data e quantos convidados você espera. Respondemos no WhatsApp com disponibilidade, valores e convite para conhecer o espaço.</p>
+    <a class="btn btn-wa" href="#consultar">Consultar minha data agora</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="serif">Casa Aurora Eventos</p>
+    <p>Salão de festas &amp; jardim para casamentos, 15 anos, aniversários e corporativo.<br>
+    WhatsApp (16) 99155-1200</p>
+    <div class="konnexy">
+      <p><b>Modelo demonstrativo</b> criado pela <b>Konnexy</b> — um site como este, com a cara do seu espaço, <b>pronto em 1 dia</b>.<br>
+      Espaço, pacotes, valores e depoimentos fictícios; imagens ilustrativas.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5516991551200?text=Ol%C3%A1!%20Quero%20consultar%20uma%20data%20na%20Casa%20Aurora%20Eventos." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.77 9.77 0 0 1-4.99-1.37l-.36-.21-3.71.97 1-3.62-.24-.37a9.77 9.77 0 1 1 8.31 4.6m8.3-18.1A11.8 11.8 0 0 0 12.04.2C5.5.2.16 5.54.16 12.08c0 2.1.55 4.15 1.6 5.96L.06 24l6.1-1.6a11.85 11.85 0 0 0 5.88 1.5h.01c6.54 0 11.87-5.34 11.87-11.88 0-3.18-1.24-6.16-3.58-8.33"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button id="lightbox-close" aria-label="Fechar foto">×</button>
+  <img id="lightbox-img" alt="Foto ampliada da galeria (imagem ilustrativa)">
+</div>
+
+<script>
+var WA = '5516991551200';
+var header = document.getElementById('header');
+var reducedMotion = false;
+
+function goToForm(){
+  document.getElementById('consultar').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('[data-tipo]').forEach(function(el){
+  el.addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('f-tipo').value = el.getAttribute('data-tipo');
+    goToForm();
+  });
+});
+document.querySelectorAll('[data-pacote]').forEach(function(el){
+  el.addEventListener('click', function(){
+    document.getElementById('f-pacote').value = el.getAttribute('data-pacote');
+    goToForm();
+  });
+});
+
+document.getElementById('form-data').addEventListener('submit', function(e){
+  e.preventDefault();
+  var tipo = document.getElementById('f-tipo').value;
+  var dataVal = document.getElementById('f-data').value;
+  var conv = document.getElementById('f-convidados').value;
+  var pacote = document.getElementById('f-pacote').value;
+  var dataTxt = 'ainda não defini a data';
+  if (dataVal) {
+    var p = dataVal.split('-');
+    dataTxt = p[2] + '/' + p[1] + '/' + p[0];
+  }
+  var msg = 'Olá! Quero consultar uma data na Casa Aurora Eventos.\n' +
+    '• Tipo de evento: ' + tipo + '\n' +
+    '• Data pretendida: ' + dataTxt + '\n' +
+    '• Convidados: ' + conv + '\n' +
+    '• Pacote de interesse: ' + pacote + '\n' +
+    'Podem me passar a disponibilidade e o orçamento?';
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lightbox-img');
+document.querySelectorAll('.masonry button').forEach(function(b){
+  b.addEventListener('click', function(){
+    lbImg.src = b.getAttribute('data-full');
+    lb.classList.add('open');
+  });
+});
+function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+document.getElementById('lightbox-close').addEventListener('click', closeLb);
+lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+
+/* cinematic scroll: auto-reveal targets, staggered per group */
+var revealTargets = document.querySelectorAll(
+  '.checker > div:first-child,.estrutura-card,.tipo,.pacote,.masonry button,.depo,.faq-list details,.capacidade,.final-in > *');
+revealTargets.forEach(function(el){ el.classList.add('reveal'); });
+var groupCounts = new Map();
+document.querySelectorAll('.reveal').forEach(function(el){
+  var parent = el.parentElement;
+  var n = groupCounts.get(parent) || 0;
+  groupCounts.set(parent, n + 1);
+  el.style.setProperty('--d', ((n % 4) * 0.11) + 's');
+});
+if (reducedMotion || !('IntersectionObserver' in window)) {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+} else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+}
+
+/* parallax: hero, final background and card images, rAF-throttled */
+var progressBar = document.getElementById('scroll-progress');
+var heroBg = document.querySelector('.hero-bg');
+var heroIn = document.querySelector('.hero-in');
+var finalSection = document.querySelector('.final');
+var finalBg = document.querySelector('.final-bg');
+var parallaxImgs = document.querySelectorAll('.estrutura-card img, .tipo img');
+var ticking = false;
+function updateScroll(){
+  ticking = false;
+  var y = window.scrollY;
+  var vh = window.innerHeight;
+  header.classList.toggle('scrolled', y > 40);
+  var max = document.documentElement.scrollHeight - vh;
+  progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+  if (reducedMotion) return;
+  if (y < vh * 1.25) {
+    heroBg.style.setProperty('--py', (y * 0.3) + 'px');
+    heroIn.style.transform = 'translateY(' + (-y * 0.07) + 'px)';
+    heroIn.style.opacity = Math.max(0, 1 - y / (vh * 0.85));
+  }
+  var fr = finalSection.getBoundingClientRect();
+  if (fr.bottom > 0 && fr.top < vh) {
+    var fOff = (fr.top + fr.height / 2 - vh / 2) / vh;
+    finalBg.style.setProperty('--py', (fOff * -46) + 'px');
+  }
+  parallaxImgs.forEach(function(img){
+    var r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    var off = (r.top + r.height / 2 - vh / 2) / vh;
+    var lim = img.closest('.estrutura-card') ? 10 : 20;
+    img.style.setProperty('--py', Math.max(-lim, Math.min(lim, off * -lim)) + 'px');
+  });
+}
+function requestScroll(){
+  if (!ticking){ ticking = true; requestAnimationFrame(updateScroll); }
+}
+addEventListener('scroll', requestScroll, {passive:true});
+addEventListener('resize', requestScroll);
+updateScroll();
+</script>
+</body>
+</html>
