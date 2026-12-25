@@ -5,12 +5,36 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/estetica-automotiva(/.*)?", "destination": "/demo-vertice-estetica-automotiva/", "permanent": false },
-    { "source": "/petshop(/.*)?", "destination": "/demo-manso-banho-e-tosa/", "permanent": false },
-    { "source": "/nail-designer(/.*)?", "destination": "/demo-traco-fino-nail-studio/", "permanent": false },
-    { "source": "/moveis-planejados(/.*)?", "destination": "/demo-esquadro-marcenaria/", "permanent": false },
-    { "source": "/portfolio(/.*)?", "destination": "/", "permanent": false },
-    { "source": "/(cafeteria|oticas|dentistas|fisioterapia)(/.*)?", "destination": "/", "permanent": false }
+    {
+      "source": "/estetica-automotiva(/.*)?",
+      "destination": "/demo-vertice-estetica-automotiva/",
+      "permanent": false
+    },
+    {
+      "source": "/petshop(/.*)?",
+      "destination": "/demo-manso-banho-e-tosa/",
+      "permanent": false
+    },
+    {
+      "source": "/nail-designer(/.*)?",
+      "destination": "/demo-traco-fino-nail-studio/",
+      "permanent": false
+    },
+    {
+      "source": "/moveis-planejados(/.*)?",
+      "destination": "/demo-esquadro-marcenaria/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio(/.*)?",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/(cafeteria|oticas|dentistas|fisioterapia)(/.*)?",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "git": {
     "deploymentEnabled": {
@@ -29,5 +53,16 @@
       "feat/rolagem-vitrines-otica-saude": false,
       "feat/filmes-hero-novas-vitrines": false
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/demo-raizes-do-campo/index.txt",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }
