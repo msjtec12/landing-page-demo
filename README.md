@@ -35,3 +35,11 @@ ativos da página em `assets/` (incluindo frames em `assets/frames/` nos modelos
 
 Para atualizar depois, basta alterar os arquivos e dar `git push`:
 a Vercel publica a nova versão automaticamente.
+
+## SEO e controle de indexação
+
+- Somente o catálogo oficial `https://demo.konnexy.com.br/` está destinado à indexação e consta no sitemap.
+- Os nove modelos fictícios têm `noindex` e são rastreáveis para que buscadores possam ler a diretiva; cada compartilhamento social informa que o modelo é ilustrativo. Não são páginas de empresas reais nem recebem dados estruturados LocalBusiness ou avaliações fictícias.
+- As prévias individuais permanecem fora do índice e do sitemap. `noindex` não é autenticação: um link direto continua acessível. Caso seja preciso restringir acesso, usar proteção própria antes de publicar.
+- Atualizar canonical e Open Graph com a URL pública e uma imagem real existente. Não mudar os redirecionamentos de demos antigos. Para Raízes do Campo, manter metadados do HTML exportado e do payload RSC (`index.txt` e inline) sincronizados ao regenerar a exportação.
+- Antes de publicar: validar navegação, imagens e formulários em mobile e desktop; conferir `robots.txt`, sitemap, canonical, metadados sociais, HTML sem JS e noindex; testar a URL de produção após autorização. Search Console/PageSpeed e resultado de indexação só podem ser confirmados em produção com acesso e medição.
